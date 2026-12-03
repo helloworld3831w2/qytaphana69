@@ -895,15 +895,17 @@ document.addEventListener('click',e=>{
 /* ================================================================== PDF VIEWER (PDF.js)
    Big scanned books (up to 160 MB) froze the browser's built-in viewer because it loads the whole file.
    PDF.js asks the server only for the pages on screen (HTTP Range) and renders them in a worker. */
-const PDFJS_VER='4.10.38',PDFJS_BASE=`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VER}/build/`;
+// PDF.js lives in vendor/pdfjs so the reader also works without internet; the CDN is a fallback.
+const PDFJS_VER='4.10.38',PDFJS_LOCAL=new URL('vendor/pdfjs/',location.href).href,PDFJS_CDN=`https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VER}/build/`;
 const PDF_POS_KEY='kitaphana-pdf-pos';
 let pdfjsP=null,pdfWorkerURL=null;
 function loadPdfjs(){
-  if(!pdfjsP)pdfjsP=import(PDFJS_BASE+'pdf.min.mjs').then(lib=>{
-    // module worker created from a blob, so the cross-origin worker script is allowed
-    pdfWorkerURL=URL.createObjectURL(new Blob([`import "${PDFJS_BASE}pdf.worker.min.mjs";`],{type:'text/javascript'}));
+  const from=(base,ext)=>import(base+'pdf.min'+ext).then(lib=>{
+    // module worker created from a blob, so a cross-origin worker script is allowed too
+    pdfWorkerURL=URL.createObjectURL(new Blob([`import "${base}pdf.worker.min${ext}";`],{type:'text/javascript'}));
     return lib;
-  }).catch(e=>{pdfjsP=null;throw e;});
+  });
+  if(!pdfjsP)pdfjsP=from(PDFJS_LOCAL,'.js').catch(()=>from(PDFJS_CDN,'.mjs')).catch(e=>{pdfjsP=null;throw e;});
   return pdfjsP;
 }
 /* ---- PDF text mode helpers ----
