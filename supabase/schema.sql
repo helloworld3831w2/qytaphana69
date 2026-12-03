@@ -168,3 +168,12 @@ create policy "lists update" on public.class_lists for update
 drop policy if exists "lists delete" on public.class_lists;
 create policy "lists delete" on public.class_lists for delete
   using ((owner = auth.uid() and public.is_teacher()) or public.is_librarian());
+
+-- ====================================================================
+-- 7. Explicit table access for the site (newer Supabase projects do not grant it automatically).
+--    Row Level Security above still decides which rows each person may see or change.
+grant usage on schema public to anon, authenticated;
+grant select on public.profiles to authenticated;
+grant select, insert, update, delete on public.user_state to authenticated;
+grant select on public.lib_books, public.lib_news, public.lib_settings, public.class_lists to anon, authenticated;
+grant insert, update, delete on public.lib_books, public.lib_news, public.lib_settings, public.class_lists to authenticated;
