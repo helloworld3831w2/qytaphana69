@@ -1,0 +1,57 @@
+/* DEMO ONLY — shows the librarian and teacher panels without a real server.
+   Replaces Supabase with an in-memory stand-in: nothing is saved anywhere, a reload resets everything.
+   Opened through demo-panel.html; the real site (index.html) never loads this file. */
+(function(){
+  const params=new URLSearchParams(location.search);
+  const role=['librarian','teacher','reader'].includes(params.get('role'))?params.get('role'):'librarian';
+  const uid='00000000-0000-0000-0000-0000000000d0';
+  const today=new Date().toISOString().slice(0,10);
+  const DB={
+    profiles:[{id:uid,username:role==='librarian'?'kitaphanashy':role==='teacher'?'mugalim':'oqushy',role}],
+    user_state:[],lib_books:[],lib_settings:[],
+    lib_news:[{id:'demo-news-1',type:'meeting',date:today,title:{ru:'Пример новости из панели',kk:'Панельден қосылған жаңалық мысалы',en:'Example news added in the panel'},text:{ru:'Так выглядит новость, которую библиотекарь добавил через панель.',kk:'Кітапханашы панель арқылы қосқан жаңалық осылай көрінеді.',en:'This is how a news item added through the panel looks.'},image_url:null,link:null,published:true}],
+    class_lists:[{id:'demo-list-1',owner:role==='teacher'?uid:'someone-else',grade:5,class_letter:'А',title:'Пример: летнее чтение',teacher_name:'Учитель (пример)',note:'Так выглядит список, который учитель собрал для своего класса.',book_ids:['s017','s011','s018'],published:true,updated_at:new Date().toISOString()}]
+  };
+  const DEF={class_lists:{owner:uid,published:true,book_ids:[],note:'',teacher_name:'',class_letter:''},lib_books:{in_library:true,hidden:false,about:{},author:'',section:'II',lang:'kk'},lib_news:{published:true,text:{}}};
+  const user={id:uid,email:role+'@demo.local',user_metadata:{username:DB.profiles[0].username}};
+  function q(table){
+    const st={op:'select',filters:[],single:false,row:null};
+    const run=()=>{
+      const rows=DB[table];const match=r=>st.filters.every(([k,v])=>r[k]===v);
+      if(st.op==='select'){let out=rows.filter(match).map(r=>({...r}));
+        if(table==='class_lists')out=out.filter(r=>r.published||r.owner===uid||role==='librarian');
+        if(table==='lib_news')out=out.filter(r=>r.published||role==='librarian').sort((a,b)=>String(b.date).localeCompare(a.date));
+        return {data:st.single?(out[0]||null):out,error:null};}
+      if(role==='reader'&&table!=='user_state')return {data:null,error:{message:'demo: no rights'}};
+      if(st.op==='insert'){const r={id:crypto.randomUUID(),...(DEF[table]||{}),...st.row};rows.push(r);return {data:[r],error:null};}
+      if(st.op==='update'){rows.filter(match).forEach(r=>Object.assign(r,st.row));return {data:null,error:null};}
+      if(st.op==='delete'){DB[table]=rows.filter(r=>!match(r));return {data:null,error:null};}
+      if(st.op==='upsert'){const key=table==='lib_settings'?'key':table==='user_state'?'user_id':'id';const ex=rows.find(r=>r[key]===st.row[key]);if(ex)Object.assign(ex,st.row);else rows.push({...st.row});return {data:null,error:null};}
+    };
+    const api={select(){return api;},order(){return api;},eq(k,v){st.filters.push([k,v]);return api;},maybeSingle(){st.single=true;return api;},
+      insert(r){st.op='insert';st.row=r;return api;},update(r){st.op='update';st.row=r;return api;},delete(){st.op='delete';return api;},upsert(r){st.op='upsert';st.row=r;return api;},
+      then(res,rej){return Promise.resolve().then(run).then(res,rej);}};
+    return api;
+  }
+  const files={};
+  window.supabase={createClient(){return {
+    auth:{onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}};},async getSession(){return {data:{session:{user}}};},async signOut(){return {};},
+      async signInWithPassword(){return {error:{message:'demo'}};},async signUp(){return {error:{message:'demo'}};}},
+    from:q,rpc:async()=>({data:true,error:null}),
+    storage:{from(){return {async upload(path,file){files[path]=URL.createObjectURL(file)+'#'+path;return {data:{path},error:null};},getPublicUrl(path){return {data:{publicUrl:files[path]}};}};}}
+  };}};
+  window.SUPABASE_CONFIG={url:'https://demo.invalid',anonKey:'demo'};
+
+  /* demo bar */
+  const names={librarian:'Библиотекарь',teacher:'Учитель',reader:'Ученик'};
+  const start={librarian:'#/admin',teacher:'#/teacher',reader:'#/'};
+  addEventListener('DOMContentLoaded',()=>{
+    const bar=document.createElement('div');bar.className='demo-bar';
+    bar.innerHTML=`<b>ДЕМО</b><span>Вы смотрите как: <strong>${names[role]}</strong>. Ничего не сохраняется — после перезагрузки всё сбросится.</span>
+      <nav>${Object.keys(names).map(r=>`<a href="?role=${r}${start[r]}" class="${r===role?'is-on':''}">${names[r]}</a>`).join('')}</nav>`;
+    document.body.append(bar);
+    // skip the opening animation in the demo
+    const skip=()=>{const art=document.querySelector('.mk-art');if(document.body.classList.contains('intro')&&art){art.click();}};
+    setTimeout(skip,400);
+  });
+})();

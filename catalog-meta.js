@@ -1,0 +1,227 @@
+/* Editorial metadata for the catalog.
+   Keys are the 3-digit number at the start of a school-collection file name (see catalog-data.js).
+   Everything here is curated by hand and can be edited by the librarian. */
+window.CATALOG_META = {
+  /* Scans whose first page is plain text: the site draws a typographic cover instead. */
+  plainCovers: ['003','005','006','010','015','023','024','027','029','039','040','041','042','043','045','046','047','048','050','051','052','058','059','063','064','066','067','069','070','074'],
+  /* Use a better scan from a grouped duplicate file. */
+  coverOverride: { '034': 'assets/covers-hd/035-Книга-_Икигаи-_.jpg' },
+  /* High-resolution covers rendered from the PDFs (760 px wide). */
+  hdCovers: 'assets/covers-hd/',
+
+  /* Recommended school grades (ориентировочно, по программе литературы). */
+  grades: {
+    '5-7':  ['043','036','042','018','075','006','064','015'],
+    '8-9':  ['048','066','045','020','070','021','017','010','032'],
+    '10-11':['011','012','013','014','067','074','016','025','044','009','041']
+  },
+
+  /* Home page selections */
+  hero: ['044','011','017','034','020'],
+  trending: ['043','017','034','006','011','067','009','019','036','044'],
+  newArrivals: ['075','074','073','072','069','068'],
+  librarianPick: { main: '017', more: ['036','043','025'] },
+
+  /* Short annotations (RU · KK · EN). */
+  about: {
+    '038': {ru:'Воспоминания Ли Куан Ю, первого премьер-министра Сингапура, о том, как небольшая бедная страна за одно поколение стала одной из самых развитых.',kk:'Сингапурдың тұңғыш премьер-министрі Ли Куан Юдің шағын кедей елдің бір ұрпақ ішінде дамыған мемлекетке айналуы туралы естеліктері.',en:'Memoirs of Lee Kuan Yew, Singapore’s first prime minister, on how a small poor country became one of the most developed in a single generation.'},
+    '002': {ru:'Практическое руководство о том, как готовиться к переговорам, договариваться и находить решения, выгодные обеим сторонам.',kk:'Келіссөзге дайындалу, келісу және екі жаққа да тиімді шешім табу туралы практикалық нұсқаулық.',en:'A practical guide to preparing for negotiations and finding solutions that work for both sides.'},
+    '029': {ru:'Знаменитая поэма Жубана Молдагалиева об истории и судьбе казахского народа.',kk:'Жұбан Молдағалиевтің қазақ халқының тарихы мен тағдыры туралы атақты поэмасы.',en:'Zhuban Moldagaliyev’s famous poem about the history and fate of the Kazakh people.'},
+    '041': {ru:'Первый том собрания сочинений поэта Магжана Жумабаева.',kk:'Ақын Мағжан Жұмабаев шығармалар жинағының бірінші томы.',en:'Volume one of the collected works of the poet Magzhan Zhumabayev.'},
+    '054': {ru:'«Педагогика» Магжана Жумабаева (1922) — один из первых учебников педагогики на казахском языке.',kk:'Мағжан Жұмабаевтың «Педагогикасы» (1922) — қазақ тіліндегі алғашқы педагогика оқулықтарының бірі.',en:'Magzhan Zhumabayev’s “Pedagogy” (1922), one of the first pedagogy textbooks in Kazakh.'},
+    '056': {ru:'Книга для учителей о рефлексивном обучении: как анализировать уроки и улучшать преподавание.',kk:'Мұғалімдерге арналған рефлексивті оқыту туралы кітап: сабақты талдау және оқытуды жетілдіру.',en:'A book for teachers on reflective teaching: analysing lessons and improving practice.'},
+    '061': {ru:'Книга о Томирис — царице массагетов, победившей персидского царя Кира.',kk:'Парсы патшасы Кирді жеңген массагеттер патшайымы Томирис туралы кітап.',en:'A book about Tomyris, queen of the Massagetae, who defeated the Persian king Cyrus.'},
+    '064': {ru:'Произведения Ыбырая Алтынсарина — классика казахской детской литературы.',kk:'Ыбырай Алтынсарин шығармалары — қазақ балалар әдебиетінің классикасы.',en:'Works by Ybyrai Altynsarin, a classic of Kazakh children’s literature.'},
+    '068': {ru:'Исторический роман о Кабанбай-батыре, прозванном «Дарабоз».',kk:'«Дарабоз» атанған Қабанбай батыр туралы тарихи роман.',en:'A historical novel about Kabanbai Batyr, known as “Daraboz”.'},
+    '024': {ru:'Книга Григория Петрова о Финляндии: как образование и труд помогли небольшой стране построить сильное общество.',kk:'Григорий Петровтың Финляндия туралы кітабы: білім мен еңбек шағын елге мықты қоғам құруға қалай көмектесті.',en:'Grigory Petrov’s book about Finland: how education and work helped a small country build a strong society.'},
+    '063': {ru:'Книга Григория Петрова о Финляндии: как образование и труд помогли небольшой стране построить сильное общество.',kk:'Григорий Петровтың Финляндия туралы кітабы: білім мен еңбек шағын елге мықты қоғам құруға қалай көмектесті.',en:'Grigory Petrov’s book about Finland: how education and work helped a small country build a strong society.'},
+    '011': {ru:'Роман-эпопея о юности и становлении поэта Абая Кунанбаева на фоне жизни казахской степи XIX века.',kk:'Абай Құнанбайұлының жастық шағы мен ақын ретінде қалыптасуы туралы, XIX ғасырдағы қазақ даласының өмірін бейнелейтін роман-эпопея.',en:'An epic novel about the youth of the poet Abai Kunanbayev and life on the Kazakh steppe in the 19th century.'},
+    '012': {ru:'Вторая книга эпопеи: Абай взрослеет, ищет свой голос и всё смелее спорит с несправедливостью.',kk:'Эпопеяның екінші кітабы: Абай есейіп, өз үнін іздейді және әділетсіздікке батыл қарсы тұрады.',en:'Book two of the epic: Abai grows up, finds his voice and stands up to injustice.'},
+    '013': {ru:'Третья книга «Пути Абая» — зрелые годы поэта, ученики, новые идеи и тяжёлые испытания.',kk:'«Абай жолының» үшінші кітабы — ақынның кемел шағы, шәкірттері, жаңа идеялар мен ауыр сынақтар.',en:'Book three of “The Path of Abai”: the poet’s mature years, his students and hard trials.'},
+    '014': {ru:'Заключительная книга эпопеи о жизни Абая и его времени.',kk:'Абайдың өмірі мен заманы туралы эпопеяның қорытынды кітабы.',en:'The final book of the epic about Abai and his time.'},
+    '017': {ru:'Притча о пастухе Сантьяго, который отправляется за сокровищем и по дороге понимает, как важно слушать своё сердце и идти за мечтой.',kk:'Қазына іздеп сапарға шыққан бақташы Сантьяго туралы астарлы әңгіме: жүрегіңді тыңдап, арманыңа ұмтылудың маңызы туралы.',en:'A parable about Santiago, a shepherd who travels in search of treasure and learns to listen to his heart.'},
+    '043': {ru:'Весёлая и трогательная повесть о неугомонном школьнике Кожа, который никак не может перестать попадать в истории. По ней снят знаменитый фильм.',kk:'Үнемі қызық оқиғаға тап болатын тентек оқушы Қожа туралы күлкілі әрі әсерлі повесть. Желісімен атақты фильм түсірілген.',en:'A funny, touching story about Kozha, a restless schoolboy who keeps getting into trouble. It became a famous film.'},
+    '036': {ru:'Рассказ о волчонке, выросшем среди людей, но так и не ставшем ручным: история о природе, свободе и жестокости.',kk:'Адамдар арасында өссе де, қолға үйренбеген бөлтірік туралы әңгіме: табиғат, еркіндік және қатыгездік туралы.',en:'A story about a wolf cub raised among people that never becomes tame — about nature, freedom and cruelty.'},
+    '006': {ru:'История волка-полукровки на Аляске времён золотой лихорадки: путь от дикости и недоверия к преданности.',kk:'Алтын безгегі кезіндегі Аляскада өскен будан қасқыр туралы: тағылықтан сенім мен адалдыққа дейінгі жол.',en:'A half-wolf’s journey in Gold Rush Alaska, from wildness and distrust to loyalty.'},
+    '018': {ru:'Повесть о Дюйшене, который открыл в далёком аиле первую школу, и о его ученице Алтынай, чью жизнь он изменил.',kk:'Алыстағы ауылда алғашқы мектеп ашқан Дүйшен мен оның өмірін өзгерткен шәкірті Алтынай туралы повесть.',en:'The story of Düishen, who opened the first school in a remote village, and his student Altynai.'},
+    '048': {ru:'Ранний рассказ Мухтара Ауэзова о трагической судьбе беззащитной девушки Газизы.',kk:'Мұхтар Әуезовтің қорғансыз қыз Ғазизаның қайғылы тағдыры туралы алғашқы әңгімелерінің бірі.',en:'An early story by Mukhtar Auezov about the tragic fate of a defenceless girl, Gaziza.'},
+    '066': {ru:'Поэма о легендарном скакуне Кулагере и его хозяине — певце Акане-сери.',kk:'Аңыз тұлпар Құлагер мен оның иесі Ақан сері туралы поэма.',en:'A poem about the legendary racehorse Kulager and his owner, the singer Akan Seri.'},
+    '045': {ru:'Первый казахский роман (1910) о девушке Жамал, которую выдают замуж против её воли.',kk:'Еркінен тыс күйеуге берілген Жамал туралы алғашқы қазақ романы (1910).',en:'The first Kazakh novel (1910), about Zhamal, a girl married off against her will.'},
+    '067': {ru:'Роман о сильной и мудрой женщине Улпан, жене бия Есенея, опередившей своё время.',kk:'Өз заманынан озық туған ақылды да қайратты әйел — Есен бидің жары Ұлпан туралы роман.',en:'A novel about Ulpan, a strong and wise woman ahead of her time.'},
+    '034': {ru:'Японская идея «икигай» — смысл, ради которого хочется просыпаться утром, и маленькие радости каждого дня.',kk:'«Икигай» — таңертең тұруға себеп болатын мән мен күнделікті кішкентай қуаныштар туралы жапон философиясы.',en:'The Japanese idea of ikigai — a reason to get up in the morning and small daily joys.'},
+    '009': {ru:'Как человек разумный за несколько десятков тысяч лет прошёл путь от охоты и собирательства до мира технологий.',kk:'Ақылды адамның аңшылық пен терімшіліктен технологиялар әлеміне дейінгі жолы туралы.',en:'How Homo sapiens went from hunting and gathering to the world of technology.'},
+    '028': {ru:'Семь привычек, которые помогают ставить цели, договариваться с людьми и управлять своим временем.',kk:'Мақсат қоюға, адамдармен келісуге және уақытты басқаруға көмектесетін жеті дағды.',en:'Seven habits that help you set goals, work with people and manage your time.'},
+    '075': {ru:'Филеас Фогг заключает пари и отправляется в кругосветное путешествие ровно за 80 дней.',kk:'Филеас Фогг бәс тігіп, әлемді дәл 80 күнде айналып шығуға аттанады.',en:'Phileas Fogg makes a bet and sets off around the world in exactly 80 days.'},
+    '025': {ru:'Роман-хроника о мосте через реку Дрину и судьбах людей, живших рядом с ним на протяжении четырёх веков.',kk:'Дрина өзені үстіндегі көпір мен төрт ғасыр бойы оның маңында өмір сүрген адамдар тағдыры туралы роман-шежіре.',en:'A chronicle of a bridge on the Drina and the people who lived beside it over four centuries.'},
+    '044': {ru:'Детектив и история любви среди стамбульских художников-миниатюристов XVI века.',kk:'XVI ғасырдағы Стамбұл миниатюрашы суретшілері арасындағы детектив пен махаббат хикаясы.',en:'A mystery and love story among the miniature painters of 16th-century Istanbul.'},
+    '021': {ru:'Автобиографическая повесть о детстве, семье и родной земле, где формируется характер.',kk:'Балалық шақ, отбасы және мінез қалыптасатын туған жер туралы өмірбаяндық повесть.',en:'An autobiographical story about childhood, family and the land where character is formed.'},
+    '010': {ru:'Повесть о панфиловцах и Бауыржане Момышулы в битве за Москву осенью 1941 года.',kk:'1941 жылғы күзде Мәскеу түбіндегі шайқастағы панфиловшылар мен Бауыржан Момышұлы туралы повесть.',en:'A novel about Panfilov’s men and Baurzhan Momyshuly in the 1941 battle for Moscow.'},
+    '020': {ru:'Повесть о трагической любви девушки Шуги.',kk:'Шұға есімді қыздың қайғылы махаббаты туралы повесть.',en:'A novella about the tragic love of a girl named Shuga.'},
+    '016': {ru:'Исторический роман о казахском ханстве на рубеже XVI–XVII веков.',kk:'XVI–XVII ғасырлар тоғысындағы Қазақ хандығы туралы тарихи роман.',en:'A historical novel about the Kazakh Khanate at the turn of the 17th century.'},
+    '074': {ru:'Исторический роман о XVIII веке и хане Абулхаире.',kk:'XVIII ғасыр мен Әбілқайыр хан туралы тарихи роман.',en:'A historical novel about the 18th century and Khan Abulkhair.'}
+  },
+
+  librarianNotes: {
+    '017': {ru:'Короткая, но из тех, что перечитывают в разном возрасте. Отличный выбор, если давно ничего не читал.',kk:'Қысқа, бірақ әр жаста қайта оқитын кітап. Көптен бері ештеңе оқымаған болсаң — тамаша таңдау.',en:'Short, yet one you will reread at different ages. A great pick if you haven’t read in a while.'},
+    '036': {ru:'Для тех, кто любит истории о природе.',kk:'Табиғат туралы әңгімелерді ұнататындарға.',en:'For readers who love nature stories.'},
+    '043': {ru:'Самая смешная книга фонда — проверено пятиклассниками.',kk:'Қордағы ең күлкілі кітап — бесінші сыныптар тексерген.',en:'The funniest book on our shelves — tested by fifth-graders.'},
+    '025': {ru:'Для старшеклассников, которым интересна история.',kk:'Тарихқа қызығатын жоғары сынып оқушыларына.',en:'For senior students who love history.'}
+  },
+
+  /* Page counts measured from the PDF files in books/ (only where the count was unambiguous).
+     Used by «Что почитать?» to estimate reading time. Books without a count are not guessed. */
+  pages: {'003':15,'004':62,'006':100,'007':407,'017':106,'018':48,'020':18,'021':140,'025':24,'034':103,'036':33,'039':353,'042':111,'046':27,'048':30,'051':5,'057':281,'058':27,'062':24,'063':72,'067':288,'068':365,'069':200},
+
+  /* Genre facet. Default genre comes from the catalog section; these lists refine section II. */
+  genreOverride: {
+    poetry: ['029','047','066'],
+    historical: ['016','061','068','074']
+  },
+
+  /* Book of the day rotates daily through books that have an annotation. */
+  bookOfDayPool: ['017','043','036','011','006','018','067','075','025','044','066','045','048','034','021','010'],
+
+  /* Collections. `books` = file numbers of the school collection; `query` = rule over the whole catalog. */
+  collections: [
+    {id:'kazakh-classics',kind:'theme',title:{ru:'Казахская классика',kk:'Қазақ классикасы',en:'Kazakh classics'},lead:{ru:'Книги, с которых начинается казахская литература XX века.',kk:'XX ғасыр қазақ әдебиеті басталатын кітаптар.',en:'The books that shaped 20th-century Kazakh literature.'},books:['011','012','013','014','045','048','066','067','020','036','070']},
+    {id:'school-life',kind:'theme',title:{ru:'О школе и детстве',kk:'Мектеп пен балалық шақ туралы',en:'School and growing up'},lead:{ru:'Истории про учеников, учителей и взросление.',kk:'Оқушылар, ұстаздар және есею туралы хикаялар.',en:'Stories about students, teachers and growing up.'},books:['043','018','032','021']},
+    {id:'history',kind:'genre',title:{ru:'Исторические романы',kk:'Тарихи романдар',en:'Historical novels'},lead:{ru:'Ханы, батыры и сражения — история Казахстана в художественной прозе.',kk:'Хандар, батырлар мен шайқастар — көркем прозадағы Қазақстан тарихы.',en:'Khans, heroes and battles — Kazakh history in fiction.'},books:['016','074','061','068','010']},
+    {id:'poetry',kind:'genre',title:{ru:'Поэзия',kk:'Поэзия',en:'Poetry'},lead:{ru:'Поэмы и стихи из школьного фонда.',kk:'Мектеп қорындағы поэмалар мен өлеңдер.',en:'Poems from the school collection.'},query:{genre:'poetry'}},
+    {id:'growth',kind:'theme',title:{ru:'Саморазвитие и нон-фикшн',kk:'Өзін-өзі дамыту және танымдық',en:'Self-growth & non-fiction'},lead:{ru:'Про привычки, цели и то, как устроен мир.',kk:'Әдеттер, мақсаттар және әлемнің құрылысы туралы.',en:'About habits, goals and how the world works.'},books:['034','028','009','002','038']},
+    {id:'fairy-tales',kind:'genre',title:{ru:'Сказки',kk:'Ертегілер',en:'Fairy tales'},lead:{ru:'Казахские, русские и зарубежные сказки — в фонде и онлайн.',kk:'Қазақ, орыс және шетел ертегілері — қорда және онлайн.',en:'Kazakh, Russian and world fairy tales — on the shelf and online.'},query:{section:'I'}},
+    {id:'world-online',kind:'theme',title:{ru:'Мировая классика онлайн',kk:'Әлем классикасы онлайн',en:'World classics online'},lead:{ru:'Этих книг нет в школьном фонде, но их можно бесплатно прочитать у источника.',kk:'Бұл кітаптар мектеп қорында жоқ, бірақ дереккөзде тегін оқуға болады.',en:'Not in the school collection, but free to read at the source.'},query:{group:'II-foreign',kind:'online'}},
+    {id:'age-5-7',kind:'age',title:{ru:'Для 5–7 классов',kk:'5–7 сыныптарға',en:'For grades 5–7'},lead:{ru:'Ориентировочный список — уточняй у учителя.',kk:'Шамамен берілген тізім — мұғалімнен нақтыла.',en:'An approximate list — check with your teacher.'},query:{grade:'5-7'}},
+    {id:'age-8-9',kind:'age',title:{ru:'Для 8–9 классов',kk:'8–9 сыныптарға',en:'For grades 8–9'},lead:{ru:'Ориентировочный список — уточняй у учителя.',kk:'Шамамен берілген тізім — мұғалімнен нақтыла.',en:'An approximate list — check with your teacher.'},query:{grade:'8-9'}},
+    {id:'age-10-11',kind:'age',title:{ru:'Для 10–11 классов',kk:'10–11 сыныптарға',en:'For grades 10–11'},lead:{ru:'Ориентировочный список — уточняй у учителя.',kk:'Шамамен берілген тізім — мұғалімнен нақтыла.',en:'An approximate list — check with your teacher.'},query:{grade:'10-11'}},
+    {id:'mood-adventure',kind:'mood',title:{ru:'Настроение: в путь',kk:'Көңіл күй: сапарға',en:'Mood: adventure'},lead:{ru:'Дороги, погони и испытания.',kk:'Жол, қуғын және сынақтар.',en:'Roads, chases and trials.'},query:{mood:'adventure'}},
+    {id:'mood-cozy',kind:'mood',title:{ru:'Настроение: уютное',kk:'Көңіл күй: жайлы',en:'Mood: cozy'},lead:{ru:'Тёплые истории на вечер.',kk:'Кешке арналған жылы хикаялар.',en:'Warm stories for an evening.'},query:{mood:'cozy'}},
+    {id:'mood-learn',kind:'mood',title:{ru:'Настроение: узнать новое',kk:'Көңіл күй: жаңа білім',en:'Mood: learn something'},lead:{ru:'Книги, после которых знаешь больше.',kk:'Оқығаннан кейін көбірек білетін кітаптар.',en:'Books that leave you knowing more.'},query:{mood:'learn'}},
+    {id:'mood-wonder',kind:'mood',title:{ru:'Настроение: удивиться',kk:'Көңіл күй: таңғалу',en:'Mood: wonder'},lead:{ru:'Притчи, легенды и необычные миры.',kk:'Астарлы әңгімелер, аңыздар және ерекше әлемдер.',en:'Parables, legends and unusual worlds.'},query:{mood:'wonder'}}
+  ],
+  /* Mood rules (kept from the original book finder): title fragments of school-collection books. */
+  moods: {
+    adventure:['Қар қызы','Дарабоз','Қараш-қараш','Құлагер','Белый клык','80 күнде'],
+    cozy:['Менің атым Қожа','Жусан иісі','Шұғаның белгісі','Ұшқан ұя','Ұлпан','Алғашқы ұстаз'],
+    learn:['Адамзаттың қысқаша тарихы','Жасампаз жандардың 7 дағдысы','Икигай','Нәтижелі келіссөз','Педагогика'],
+    wonder:['Мейірімді Асқар','Алхимик','Қар қызы','Дринадағы көпір','Үркер']
+  },
+  /* «Рекомендуем прочитать» on the home page: file numbers of real books from the school collection (books/). */
+  homeRecommend: [
+    {school:'017'},
+    {school:'011'},
+    {school:'018'},
+    {school:'034'}
+  ],
+
+  /* Online books that can be read right on the site: text is loaded live from Wikisource (public domain / CC BY-SA).
+     [wiki, page]: en = en.wikisource.org, ru = ru.wikisource.org, mul = wikisource.org (has Kazakh texts). */
+  onlineRead: {
+    "Grimms’ Fairy Tales":["en","Grimm's Household Tales, Volume 1"],
+    "The Red Fairy Book":["en","The Red Fairy Book"],
+    "Alice’s Adventures in Wonderland":["en","Alice's Adventures in Wonderland (1866)"],
+    "The Adventures of Pinocchio":["en","The Adventures of Pinocchio (1904)"],
+    "The Wonderful Wizard of Oz":["en","The Wonderful Wizard of Oz"],
+    "Aesop’s Fables":["en","Three Hundred Æsop's Fables"],
+    "English Fairy Tales":["en","English Fairy Tales"],
+    "Қазақ ертегілері":["mul","Category:Қазақ халық ертегілері"],
+    "Война и мир":["ru","Война и мир (Толстой)"],
+    "Анна Каренина":["ru","Анна Каренина (Толстой)"],
+    "Преступление и наказание":["ru","Преступление и наказание (Достоевский)"],
+    "Братья Карамазовы":["ru","Братья Карамазовы (Достоевский)"],
+    "Мёртвые души":["ru","Мёртвые души (Гоголь)"],
+    "Вишнёвый сад":["ru","Вишнёвый сад (Чехов)"],
+    "Pride and Prejudice":["en","Pride and Prejudice (1813)"],
+    "The Adventures of Sherlock Holmes":["en","The Adventures of Sherlock Holmes (1892, US)"],
+    "The Secret Garden":["en","The Secret Garden"],
+    "Little Women":["en","Little Women"],
+    "Treasure Island":["en","Treasure Island (1883)"],
+    "The Jungle Book":["en","The Jungle Book (Century edition)"],
+    "A Christmas Carol":["en","A Christmas Carol (1915)"],
+    "The Call of the Wild":["en","The Call of the Wild (London)"],
+    "Around the World in Eighty Days":["en","Around the World in Eighty Days (Towle)"],
+    "The Time Machine":["en","The Time Machine (Heinemann text)"],
+    "Anne of Green Gables":["en","Anne of Green Gables (1908)"],
+    "Black Beauty":["en","Black Beauty"],
+    "The Hound of the Baskervilles":["en","The Hound of the Baskervilles (Newnes, 1902)"],
+    "The Wind in the Willows":["en","The Wind in the Willows (1908)"],
+    "The Prince and the Pauper":["en","The Prince and the Pauper"],
+    "The Railway Children":["en","The Railway Children"],
+    "A Dictionary of Music and Musicians":["en","A Dictionary of Music and Musicians"],
+    "Dictionary of Greek and Roman Antiquities":["en","A Dictionary of Greek and Roman Antiquities"],
+    "Encyclopaedia Britannica · public-domain editions":["en","1911 Encyclopædia Britannica"],
+    "The New Student’s Reference Work":["en","The New Student's Reference Work"],
+    "The Catholic Encyclopedia":["en","Catholic Encyclopedia (1913)"],
+    "The Nuttall Encyclopaedia":["en","The Nuttall Encyclopædia"],
+    "The Outline of History":["en","The Outline of History"],
+    "Bulfinch’s Mythology":["en","The Age of Fable"],
+    "A Short History of the World":["en","A Short History of the World"],
+    "The Story of Mankind":["en","The Story of Mankind"],
+    "The Atlantic Monthly · archive":["en","The Atlantic Monthly"]
+  },
+  /* Russian translations of English online books (public domain, ru.wikisource.org). Titles marked «ДО» use pre-1918 spelling.
+     For «Russian Fairy Tales» (Ralston's English translation) the Russian original — Afanasyev's collection — is used. */
+  onlineReadRu: {
+    "Alice’s Adventures in Wonderland":"Приключения Алисы в стране чудес (Кэрролл; Рождественская)",
+    "The Adventures of Pinocchio":"Приключения Пиноккио (Коллоди)",
+    "Aesop’s Fables":"Басни Эзопа",
+    "Treasure Island":"Остров сокровищ (Стивенсон; Е. К.)/1886 (ВТ)",
+    "The Jungle Book":"Книга джунглей",
+    "The Secret Garden":"Таинственный сад (Бёрнетт)",
+    "The Call of the Wild":"Зов предков (Лондон; Вершинина)",
+    "The Prince and the Pauper":"Принц и нищий (Твен; Ясинский)",
+    "Little Women":"Маленькие женщины или Детство четырех сестер (Олкотт)/ДО",
+    "A Christmas Carol":"Рождественская песнь в прозе (Диккенс; Пушешников)/ДО",
+    "The Hound of the Baskervilles":"Собака Баскервилей (Дойль; Ломиковская)",
+    "The Time Machine":"Машина времени (Уэллс; Морозова)",
+    "Russian Fairy Tales: A Choice Collection":"Народные русские сказки (Афанасьев)"
+  },
+  /* Online books whose PDF was copied into books/online/ from adebiportal.kz (public domain) — they open in the site reader. */
+  onlineFiles: {
+    "Абайдың қара сөздері":"online/abai-qara-sozderi.pdf",
+    "Міржақып Дулатов шығармалары":"online/dulatov-shygarmalary.pdf",
+    "Алты томдық шығармалар жинағы · 2-том":"online/aimauytov-2-tom.pdf",
+    "«Қазақ» газеті · цифрлық топтама":"online/qazaq-gazeti.pdf"
+  },
+  /* Online items that are also in the school collection: «read» opens the school file. */
+  onlineToSchool: {"Абай жолы · 1-кітап":"011","Тар кезең":"059"},
+
+  /* «Путь чтения»: reading levels. Assigned by the content of each work (what it is about and who it was written for),
+     not by genre or title alone. Approximate — the librarian can move a book by editing these lists.
+     School books are file numbers ('043'), online books are titles from online-catalog.js.
+     Books not listed here have no level yet and are shown as such. */
+  levels: {
+    junior: ['042','051','064',
+      "Қазақ ертегілері","Russian Fairy Tales: A Choice Collection","Russian Fairy Tales from the Skazki of Polevoi","Grimms’ Fairy Tales","The Red Fairy Book","Alice’s Adventures in Wonderland","The Adventures of Pinocchio","The Wonderful Wizard of Oz","Aesop’s Fables","English Fairy Tales"],
+    middle: ['006','015','018','021','032','036','043','075',
+      "Treasure Island","The Jungle Book","The Secret Garden","Black Beauty","The Call of the Wild","Around the World in Eighty Days","The Wind in the Willows","The Prince and the Pauper","The Railway Children","Little Women","Anne of Green Gables","A Christmas Carol","St. Nicholas Magazine · archive"],
+    senior: ['009','010','011','012','013','014','016','017','020','025','029','041','045','048','066','067','068','070','074',
+      "Абай жолы · 1-кітап","Абайдың қара сөздері","Міржақып Дулатов шығармалары","Pride and Prejudice","The Adventures of Sherlock Holmes","The Hound of the Baskervilles","The Time Machine","Война и мир","Преступление и наказание","Мёртвые души","Вишнёвый сад","A Short History of the World","The Story of Mankind","Bulfinch’s Mythology"],
+    adult: ['002','003','019','024','028','034','038','044','054','056','057','063',
+      "Анна Каренина","Братья Карамазовы","The Outline of History","A Dictionary of the English Language","A Dictionary of Music and Musicians","Dictionary of Greek and Roman Antiquities","The Century Dictionary","Encyclopaedia Britannica · public-domain editions","The New Student’s Reference Work","The Catholic Encyclopedia","The Nuttall Encyclopaedia","The Atlantic Monthly · archive","Chronicling America · historical newspapers","«Қазақ» газеті · цифрлық топтама"]
+  },
+
+  /* School identity (from the school building sign). */
+  school: {
+    name: {ru:'Мектеп-гимназия №69 имени Кемеля Акишева',kk:'Кемел Ақышев атындағы №69 мектеп-гимназия',en:'Kemel Akishev School-Gymnasium No. 69'},
+    libraryOf: {ru:'Библиотека мектеп-гимназии №69 имени Кемеля Акишева',kk:'Кемел Ақышев атындағы №69 мектеп-гимназияның кітапханасы',en:'The library of Kemel Akishev School-Gymnasium No. 69'},
+    photo: 'assets/photos/school-69.webp'
+  },
+
+  /* About the library — FILLED IN BY THE SCHOOL. Leave null until the data is confirmed.
+     Examples of the expected shape:
+       hours: [['08:30','17:00'],['08:30','17:00'],['08:30','17:00'],['08:30','17:00'],['08:30','16:00'],null,null]   // Mon…Sun, null = closed
+       rules: {ru:['Книги выдаются на 14 дней.', '…'], kk:[…], en:[…]}
+       contacts: {room:'2 этаж, каб. 201', phone:'+7 …', email:'library@…'}
+       librarian: {name:'…', role:{ru:'Библиотекарь',kk:'Кітапханашы',en:'Librarian'}} */
+  library: { hours: null, rules: null, contacts: null, librarian: null },
+
+  /* News and events — DEMO examples (demo:true shows a «Пример» label). Replace or delete freely.
+     type: library | school | meeting | contest. date: YYYY-MM-DD. image is optional. */
+  news: [
+    {demo:true,type:'library',date:'2026-12-01',image:'https://images.unsplash.com/photo-1544456203-0af5a69f5789?w=1100&q=70&auto=format&fit=crop',title:{ru:'Новый учебный год — новые истории',kk:'Жаңа оқу жылы — жаңа оқиғалар',en:'A new school year, new stories'},text:{ru:'Собрали книги, которые помогут начать год с любопытством и вдохновением.',kk:'Жылды қызығушылықпен бастауға көмектесетін кітаптарды жинадық.',en:'Books to help you start the year with curiosity and inspiration.'},link:'#/collections'},
+    {demo:true,type:'meeting',date:'2026-12-08',title:{ru:'Книжный клуб: выбираем первую книгу',kk:'Кітап клубы: алғашқы кітапты таңдаймыз',en:'Book club: picking our first read'},text:{ru:'После уроков в библиотеке. Приходи со своей идеей.',kk:'Сабақтан кейін кітапханада. Өз идеяңмен кел.',en:'After classes in the library. Bring your idea.'}},
+    {demo:true,type:'contest',date:'2026-12-15',title:{ru:'Конкурс отзывов «Моя книга года»',kk:'«Жыл кітабы» пікір байқауы',en:'Review contest “My book of the year”'},text:{ru:'Напиши короткий отзыв о прочитанной книге и принеси библиотекарю.',kk:'Оқыған кітабың туралы қысқа пікір жазып, кітапханашыға әкел.',en:'Write a short review of a book you read and bring it to the librarian.'}},
+    {demo:true,type:'school',date:'2026-11-24',title:{ru:'Неделя открытых дверей',kk:'Ашық есік апталығы',en:'Open Library Week'},text:{ru:'Загляни в библиотеку, познакомься с пространством и найди любимый уголок.',kk:'Кітапханаға келіп, кеңістікпен таныс және өз бұрышыңды тап.',en:'Drop by, get to know the space and find your favourite corner.'}},
+    {demo:true,type:'library',date:'2026-11-17',title:{ru:'Марафон «20 минут чтения каждый день»',kk:'«Күн сайын 20 минут оқу» марафоны',en:'“20 minutes of reading a day” marathon'},text:{ru:'Включай таймер на сайте и отмечай дни чтения. Прогресс хранится только на твоём устройстве.',kk:'Сайттағы таймерді қосып, оқу күндерін белгіле. Нәтиже тек өз құрылғыңда сақталады.',en:'Start the timer on the site and mark your reading days. Progress stays on your device.'},link:'#/marathon'}
+  ]
+};

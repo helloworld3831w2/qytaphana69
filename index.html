@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fbede4" />
+  <meta name="description" content="qytaphana69 — библиотека мектеп-гимназии №69 имени Кемеля Акишева: каталог, подборки, чтение онлайн и марафон чтения." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <!-- link preview (WhatsApp, Telegram, VK…). After publishing, put the full site address into og:image and og:url. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="qytaphana69" />
+  <meta property="og:title" content="qytaphana69 — школьная библиотека" />
+  <meta property="og:description" content="Каталог школьной библиотеки №69 имени Кемеля Акишева: чтение онлайн, подборки, путь чтения и марафон. RU / KZ / EN." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>qytaphana69 — школьная библиотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c2.6-1 5.6-1 9 1 3.4-2 6.4-2 9-1V19c-2.6-1-5.6-1-9 1-3.4-2-6.4-2-9-1z"/><path d="M12 6.5V20"/></symbol>
+      <symbol id="i-stack" viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.2 5.6l3.8-1 3 14.5-3.8 1z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-4-5.5 4z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7L9.6 9z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6v12l9.5-6z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.5c4.5 0 4.5 10 9 10H20M4 17h3.5c1.6 0 2.6-1.2 3.4-2.8M16.5 7H20M13.1 9.8C13.9 8.2 14.9 7 16.5 7M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.1"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c3 2.5 8 2.5 11 0V11M21.5 9v5"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v5.5L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L13.5 9V3.5M7.6 14.5h8.8"/></symbol>
+      <symbol id="i-columns" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5zM4.5 20.5h15M3 9.5h18M6 9.5v8.5M10 9.5v8.5M14 9.5v8.5M18 9.5v8.5M4.5 18h15"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17.5l5-4.5 4 3.5 2.5-2 4.5 3.5"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand brand-emblem" href="#/" aria-label="qytaphana69 — Мектеп-гимназия №69">
+        <img class="emblem" src="assets/emblem-69.jpg" alt="" width="720" height="719" />
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="#/catalog" data-nav="catalog" data-i18n="navCatalog">Каталог</a>
+        <a href="#/news" data-nav="news" data-i18n="navNews">Новости</a>
+        <a href="#/path" data-nav="path" data-i18n="pathTitleShort">Путь чтения</a>
+        <a href="#/about" data-nav="about" data-i18n="navAbout">О библиотеке</a>
+        <a href="#/collections" data-nav="collections" class="nav-extra" data-i18n="navCollections">Подборки</a>
+        <a href="#/marathon" data-nav="marathon" class="nav-extra" data-i18n="navMarathon">Марафон</a>
+        <a href="#/classes" data-nav="classes" class="nav-extra nav-classes" data-i18n="navClasses">Списки для класса</a>
+        <a href="#/favorites" data-nav="favorites" class="nav-extra" data-i18n="favTitle">Избранное</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="ru">RU</button><button type="button" data-lang="kk">KZ</button><button type="button" data-lang="en">EN</button>
+        </div>
+        <button class="icon-btn search-trigger" type="button" data-open-search aria-label="Поиск" data-i18n-aria="search"><svg class="i"><use href="#i-search"/></svg></button>
+        <button class="icon-btn wall-btn" type="button" id="wallBtn" aria-label="Обои" data-i18n-aria="wallTitle"><svg class="i"><use href="#i-image"/></svg></button>
+        <button class="icon-btn acct-btn" type="button" id="acctBtn" aria-label="Войти"><svg class="i"><use href="#i-user"/></svg></button>
+        <a class="icon-btn fav-link" href="#/favorites" aria-label="Избранное" data-i18n-aria="favTitle"><svg class="i"><use href="#i-bookmark"/></svg><span class="fav-count" id="favCount" hidden>0</span></a>
+        <button class="icon-btn menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Меню" data-i18n-aria="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============ HOME ============ -->
+    <div class="view" id="view-home" data-view="home">
+      <section class="mk-hero" id="home">
+        <div class="wrap mk-hero-inner">
+          <div class="mk-copy">
+            <h1 class="mk-title hero-in" style="--d:0"><span class="mk-title-top" data-i18n="mkTitle">Школьная библиотека</span>
+              <span class="mk-brand">qytaphana69<svg class="mk-wave" viewBox="0 0 480 34" preserveAspectRatio="none" aria-hidden="true"><path d="M3 31C96 12 270 1 474 6c5 1 6 7 1 9C300 14 120 21 3 31Z"/></svg></span></h1>
+            <p class="mk-sub hero-in" style="--d:1" data-i18n="mkSub">Мир книг и открытий</p>
+            <form class="mk-search hero-in" style="--d:2" id="heroSearch" role="search">
+              <svg class="i"><use href="#i-search"/></svg>
+              <input type="search" id="heroQuery" autocomplete="off" data-i18n-placeholder="heroSearchPh" placeholder="Найти книгу" data-i18n-aria="search" aria-label="Поиск" />
+              <button type="submit" aria-label="Найти" data-i18n-aria="findBook"><svg class="i"><use href="#i-search"/></svg></button>
+            </form>
+            <div class="mk-cats hero-in" style="--d:3">
+              <a class="mk-cat is-primary" href="#/catalog?s=II"><svg class="i"><use href="#i-book"/></svg><span data-i18n="mkCatFiction">Художественная</span></a>
+              <a class="mk-cat" href="#/catalog?s=V"><svg class="i"><use href="#i-cap"/></svg><span data-i18n="mkCatEdu">Учебная</span></a>
+              <a class="mk-cat" href="#/catalog?s=III"><svg class="i"><use href="#i-flask"/></svg><span data-i18n="mkCatSci">Научная</span></a>
+              <a class="mk-cat" href="#/catalog?genre=historical"><svg class="i"><use href="#i-columns"/></svg><span data-i18n="mkCatHist">История</span></a>
+            </div>
+          </div>
+          <a class="mk-art" href="#/" aria-label="Кемел Ақышев — открыть библиотеку" data-i18n-aria="introHint">
+            <img src="assets/mockup/hero-art.jpg" alt="" width="2070" height="1770" fetchpriority="high" />
+            <span class="mk-hint"><svg class="i"><use href="#i-book"/></svg><span data-i18n="introHint">Нажми на книгу, чтобы открыть библиотеку</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="mk-rec wrap" id="recommend">
+        <h2 class="mk-rec-h"><svg class="mk-rec-icon" viewBox="0 0 48 32" aria-hidden="true"><path d="M24 7C18 2 9 2 3 4v24c6-2 15-2 21 3 6-5 15-5 21-3V4c-6-2-15-2-21 3zM24 7v24"/></svg><span data-i18n="mkRec">Рекомендуем прочитать</span><i aria-hidden="true"></i></h2>
+        <div class="mk-cards" id="mkCards"></div>
+      </section>
+
+      <section class="block wrap continue" id="continue" hidden>
+        <header class="block-head"><div><h2 data-i18n="contTitle">Продолжить чтение</h2><p data-i18n="contLead">Книги, которые вы начали читать на этом устройстве.</p></div></header>
+        <div class="cont-list" id="contList"></div>
+      </section>
+
+      <nav class="quick wrap" aria-label="Quick links">
+        <a href="#/path" class="quick-item" data-reveal style="--i:0"><svg class="i"><use href="#i-stack"/></svg><span><b data-i18n="pathTitleShort">Путь чтения</b><small data-i18n="pathQuickHint">Книги для твоего возраста</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
+        <a href="#/collections" class="quick-item" data-reveal style="--i:1"><svg class="i"><use href="#i-book"/></svg><span><b data-i18n="quickCollections">Подборки</b><small data-i18n="quickCollectionsHint">По теме, возрасту и настроению</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
+        <a href="#/marathon" class="quick-item" data-reveal style="--i:2"><svg class="i"><use href="#i-clock"/></svg><span><b data-i18n="quickMarathon">Марафон чтения</b><small data-i18n="quickMarathonHint">20 минут каждый день</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
+        <a href="#/picker" class="quick-item" data-reveal style="--i:3"><svg class="i"><use href="#i-compass"/></svg><span><b data-i18n="quickPicker">Что почитать?</b><small data-i18n="quickPickerHint">Подбор по жанру и настроению</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
+        <a href="#/classes" class="quick-item quick-classes" data-reveal style="--i:4"><svg class="i"><use href="#i-cap"/></svg><span><b data-i18n="navClasses">Списки для класса</b><small data-i18n="quickClassesHint">Книги от учителей</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
+      </nav>
+
+      <section class="pick" id="bookOfDay" aria-labelledby="bodTitle">
+        <div class="wrap pick-inner" id="pickBlock"></div>
+      </section>
+
+      <section class="block wrap split" id="new">
+        <header class="split-aside" data-reveal>
+          <h2 data-i18n="newTitle">Новые поступления</h2>
+          <p data-i18n="newLead">Последние книги, добавленные в школьный фонд.</p>
+          <a class="text-link" href="#/catalog?sort=new"><span data-i18n="seeAll">Смотреть все</span><svg class="i"><use href="#i-arrow"/></svg></a>
+        </header>
+        <ol class="arrivals" id="arrivals"></ol>
+      </section>
+
+      <section class="block wrap" id="trending">
+        <header class="block-head" data-reveal>
+          <div><h2 data-i18n="trendingTitle">Сейчас читают</h2><p data-i18n="trendingLead">Книги, о которых говорят в школе.</p></div>
+          <div class="shelf-controls">
+            <button class="icon-btn round" type="button" data-shelf="prev" aria-label="←"><svg class="i"><use href="#i-chev-left"/></svg></button>
+            <button class="icon-btn round" type="button" data-shelf="next" aria-label="→"><svg class="i"><use href="#i-chev-right"/></svg></button>
+          </div>
+        </header>
+        <div class="shelf" id="trendingShelf"></div>
+      </section>
+
+      <section class="block wrap" id="collectionsHome">
+        <header class="block-head" data-reveal>
+          <div><h2 data-i18n="collectionsTitle">Подборки</h2><p data-i18n="collectionsLead">Книги по теме, жанру, возрасту и настроению.</p></div>
+          <a class="text-link" href="#/collections"><span data-i18n="allCollections">Все подборки</span><svg class="i"><use href="#i-arrow"/></svg></a>
+        </header>
+        <div class="coll-grid" id="collectionsPreview"></div>
+      </section>
+
+      <section class="block wrap" id="program">
+        <header class="block-head" data-reveal>
+          <div><h2 data-i18n="programTitle">Книги по школьной программе</h2><p data-i18n="programLead">Выбери свой класс.</p></div>
+          <div class="tabs" role="tablist" id="gradeTabs">
+            <button role="tab" type="button" data-grade="5-7" aria-selected="true"><span data-i18n="grade57">5–7 класс</span></button>
+            <button role="tab" type="button" data-grade="8-9" aria-selected="false"><span data-i18n="grade89">8–9 класс</span></button>
+            <button role="tab" type="button" data-grade="10-11" aria-selected="false"><span data-i18n="grade1011">10–11 класс</span></button>
+            <span class="tabs-ink" aria-hidden="true"></span>
+          </div>
+        </header>
+        <div class="program-grid" id="programGrid" role="tabpanel"></div>
+        <p class="fine-print" data-i18n="programNote">Список ориентировочный — уточняй у учителя литературы.</p>
+      </section>
+
+      <section class="block wrap" id="genres">
+        <header class="block-head" data-reveal>
+          <div><h2 data-i18n="genresTitle">Найди свой раздел</h2><p data-i18n="genresLead">Пять разделов библиотеки — от сказок до учебников.</p></div>
+        </header>
+        <div class="genres">
+          <ul class="genre-list" id="genreList"></ul>
+          <div class="genre-preview" id="genrePreview" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="block wrap" id="picker">
+        <header class="block-head" data-reveal>
+          <div><h2 data-i18n="pickerTitle">Что почитать?</h2><p data-i18n="pickerLead">Нажми, для кого и чего хочется, — книга появится сразу.</p></div>
+        </header>
+        <div class="picker">
+          <div class="picker-form" data-reveal>
+            <div class="pk-q"><p class="pk-label"><b>1</b><span data-i18n="pickerFor">Для кого книга?</span></p><div class="pk-chips" id="pkLevel" role="group"></div></div>
+            <div class="pk-q"><p class="pk-label"><b>2</b><span data-i18n="pickerWant">Чего хочется?</span></p><div class="pk-chips pk-moods" id="pkMood" role="group"></div></div>
+          </div>
+          <div class="picker-result" id="pickerResult" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="block wrap" id="news">
+        <header class="block-head" data-reveal>
+          <div><h2 data-i18n="newsTitle">Новости и события</h2><p data-i18n="newsLead">Объявления библиотеки, школьные новости, встречи и конкурсы.</p></div>
+          <div class="chips" role="group" id="newsFilters"></div>
+        </header>
+        <div class="news-list" id="newsList"></div>
+        <div class="empty" id="newsEmpty" hidden><p data-i18n="newsEmpty">В этой категории пока нет записей.</p></div>
+      </section>
+
+      <section class="block wrap" id="marathon">
+        <header class="block-head" data-reveal>
+          <div><h2 data-i18n="marathonTitle">Марафон «20 минут чтения каждый день»</h2><p data-i18n="marathonLead">Включи таймер и читай. День засчитывается, только когда выбранное время полностью истекло.</p></div>
+        </header>
+        <div class="marathon">
+          <div class="timer" data-reveal>
+            <div class="timer-dial">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="dial-track" cx="60" cy="60" r="54"/><circle class="dial-fill" id="dialFill" cx="60" cy="60" r="54"/></svg>
+              <output id="timerDisplay" aria-live="off">20:00</output>
+            </div>
+            <div class="timer-side">
+              <p class="timer-notice" id="timerNotice" role="status" hidden></p>
+              <span class="label" data-i18n="timerMinutesLabel">Сколько минут</span>
+              <div class="chips" id="timerPresets"></div>
+              <div class="stepper">
+                <button type="button" class="icon-btn" data-step="-1" aria-label="−1"><svg class="i"><use href="#i-minus"/></svg></button>
+                <input id="readingMinutes" type="number" min="1" max="180" value="20" inputmode="numeric" aria-label="Минут" data-i18n-aria="timerMinutesLabel" />
+                <button type="button" class="icon-btn" data-step="1" aria-label="+1"><svg class="i"><use href="#i-plus"/></svg></button>
+              </div>
+              <label class="label" for="timerBook" data-i18n="timerBook">Книга (необязательно)</label>
+              <div class="book-select">
+                <div class="select-wrap"><select id="timerBook"></select></div>
+                <button type="button" class="btn btn-quiet" id="timerRead" hidden><svg class="i"><use href="#i-book"/></svg><span data-i18n="readOnline">Читать онлайн</span></button>
+              </div>
+              <div class="timer-controls">
+                <button class="btn btn-primary" type="button" id="timerStart"><svg class="i" id="timerIcon"><use href="#i-play"/></svg><span id="timerLabel" data-i18n="timerStart">Начать</span></button>
+                <button class="btn btn-quiet" type="button" id="timerReset"><svg class="i"><use href="#i-reset"/></svg><span data-i18n="timerReset">Сбросить</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="marathon-stats" data-reveal style="--i:1">
+            <div class="ms-today" id="msToday"></div>
+            <dl class="ms-grid">
+              <div><dt id="msDays">0</dt><dd data-i18n="msDays">дней выполнено</dd></div>
+              <div><dt id="msStreak">0</dt><dd data-i18n="msStreak">дней подряд</dd></div>
+              <div><dt id="msMinutes">0</dt><dd data-i18n="msMinutes">минут сегодня</dd></div>
+            </dl>
+            <ol class="ms-week" id="msWeek" aria-label="7 days"></ol>
+            <p class="fine-print" data-i18n="timerNote">Прогресс хранится только на этом устройстве. Мы не собираем имена и другие личные данные.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block wrap" id="about">
+        <header class="block-head" data-reveal>
+          <div><h2 data-i18n="aboutTitle">О библиотеке</h2><p><span data-school-lib></span>.</p></div>
+        </header>
+        <div class="lib-films" data-reveal>
+          <div class="lib-films-head"><span class="lib-films-eyebrow" data-i18n="vidEyebrow">Видео</span><h3 data-i18n="vidTitle">Библиотека в кадре</h3></div>
+          <div class="lib-films-row">
+            <figure class="film film-wide">
+              <div class="film-frame"><video src="assets/video/library-1.mp4" poster="assets/video/library-1.jpg" preload="none" playsinline></video>
+                <button type="button" class="film-play" aria-label="Смотреть" data-i18n-aria="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+              <figcaption><b data-i18n="vid1Title">Детская библиотека — центр воспитания читателя</b><span><span data-i18n="vid1Sub">Презентация библиотеки</span> · 2:10</span></figcaption>
+            </figure>
+            <figure class="film film-tall">
+              <div class="film-frame"><video src="assets/video/library-2.mp4" poster="assets/video/library-2.jpg" preload="none" playsinline></video>
+                <button type="button" class="film-play" aria-label="Смотреть" data-i18n-aria="vidPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>
+              <figcaption><b data-i18n="vid2Title">Будни и события библиотеки</b><span><span data-i18n="vid2Sub">Видео из библиотеки</span> · 1:42</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="about-layout">
+          <figure class="about-photo" data-reveal>
+            <img id="schoolPhoto" alt="" loading="lazy" decoding="async" width="1185" height="1600" />
+            <figcaption data-school-name></figcaption>
+          </figure>
+          <div class="about-info" id="aboutInfo" data-reveal style="--i:1"></div>
+          <div class="faq" data-reveal style="--i:2">
+            <h3 data-i18n="faqTitle">Частые вопросы</h3>
+            <details><summary><span data-i18n="faq1">Как найти нужную книгу?</span><svg class="i"><use href="#i-plus"/></svg></summary><p data-i18n="faq1a"></p></details>
+            <details><summary><span data-i18n="faq2">Как взять книгу домой?</span><svg class="i"><use href="#i-plus"/></svg></summary><p data-i18n="faq2a"></p></details>
+            <details><summary><span data-i18n="faq3">Как предложить книгу или идею?</span><svg class="i"><use href="#i-plus"/></svg></summary><p data-i18n="faq3a"></p></details>
+            <details><summary><span data-i18n="faq4">Можно ли читать книги онлайн?</span><svg class="i"><use href="#i-plus"/></svg></summary><p data-i18n="faq4a"></p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="block wrap" id="ideas">
+        <form class="idea" id="ideaForm" data-reveal>
+          <div>
+            <h2 data-i18n="ideaTitle">Предложи книгу или идею</h2>
+            <p data-i18n="ideaLead">Чего не хватает библиотеке? Это демонстрационная форма — она пока ничего не отправляет.</p>
+          </div>
+          <div class="idea-fields">
+            <label class="label" for="ideaType" data-i18n="ideaLabel">Тема</label>
+            <div class="select-wrap"><select id="ideaType"><option data-i18n="ideaBook">Предложить книгу</option><option data-i18n="ideaEvent">Предложить событие</option><option data-i18n="ideaFeature">Предложить функцию</option><option data-i18n="ideaOther">Другое</option></select></div>
+            <label class="label" for="ideaText" data-i18n="ideaText">Сообщение</label>
+            <textarea id="ideaText" rows="3" maxlength="600" data-i18n-placeholder="ideaPlaceholder" placeholder="Напиши пару слов — что было бы полезно?"></textarea>
+            <button class="btn btn-dark" type="submit"><span data-i18n="sendIdea">Отправить идею</span><svg class="i"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- ============ CATALOG ============ -->
+    <div class="view" id="view-catalog" data-view="catalog" hidden>
+      <div class="wrap catalog">
+        <section class="cat-hero">
+          <div class="cat-hero-copy">
+            <nav class="crumbs" aria-label="breadcrumbs"><a href="#/" data-i18n="navHome">Главная</a><span>/</span><span data-i18n="navCatalog">Каталог</span></nav>
+            <h1 data-i18n="catTitle">Каталог книг</h1>
+            <p class="cat-hero-lead" data-i18n="catLead">Найди книгу по названию или автору</p>
+            <div class="catalog-search">
+              <svg class="i"><use href="#i-search"/></svg>
+              <input id="catSearch" type="search" autocomplete="off" data-i18n-placeholder="catSearch" placeholder="Название или автор" data-i18n-aria="search" aria-label="Поиск" />
+              <button type="button" class="icon-btn" id="catClear" hidden aria-label="×"><svg class="i"><use href="#i-close"/></svg></button>
+            </div>
+            <p class="catalog-total" id="catTotal"></p>
+          </div>
+          <svg class="cat-hero-art" viewBox="0 0 320 220" aria-hidden="true">
+            <g fill="none" stroke="#8fae7c" stroke-width="3" stroke-linecap="round"><path d="M40 196C34 150 44 104 70 70"/><path d="M286 190c8-40 0-84-24-116"/></g>
+            <g fill="#a9c79a"><ellipse cx="52" cy="150" rx="7" ry="16" transform="rotate(-35 52 150)"/><ellipse cx="66" cy="118" rx="7" ry="16" transform="rotate(30 66 118)"/><ellipse cx="50" cy="104" rx="6" ry="14" transform="rotate(-40 50 104)"/><ellipse cx="72" cy="82" rx="6" ry="14" transform="rotate(25 72 82)"/><ellipse cx="282" cy="150" rx="7" ry="16" transform="rotate(35 282 150)"/><ellipse cx="270" cy="118" rx="7" ry="16" transform="rotate(-30 270 118)"/><ellipse cx="286" cy="102" rx="6" ry="14" transform="rotate(40 286 102)"/><ellipse cx="262" cy="86" rx="6" ry="14" transform="rotate(-25 262 86)"/></g>
+            <ellipse cx="166" cy="204" rx="112" ry="10" fill="#9fb3d6" opacity=".35"/>
+            <g transform="translate(78 150)"><rect width="176" height="44" rx="8" fill="#4b6fa0"/><rect x="8" y="8" width="168" height="28" rx="4" fill="#fbf6ec"/><path d="M8 15h168M8 22h168M8 29h168" stroke="#e3d8c4" stroke-width="1.5"/><rect width="14" height="44" rx="6" fill="#3b5b88"/></g>
+            <g transform="translate(92 110) rotate(-3)"><rect width="168" height="42" rx="8" fill="#f2be3d"/><rect x="8" y="8" width="160" height="26" rx="4" fill="#fdf8ee"/><path d="M8 15h160M8 22h160M8 28h160" stroke="#eadfc9" stroke-width="1.5"/><rect width="14" height="42" rx="6" fill="#e0a722"/></g>
+            <g transform="translate(84 74) rotate(2)"><rect width="160" height="38" rx="8" fill="#efe5cf"/><rect x="8" y="7" width="152" height="24" rx="4" fill="#fffdf7"/><path d="M8 13h152M8 19h152M8 25h152" stroke="#ece2cf" stroke-width="1.5"/><rect width="14" height="38" rx="6" fill="#ddd0b3"/></g>
+            <g transform="translate(118 30) rotate(-8)"><path d="M0 34c30-10 56-10 86 0V4C56-6 30-6 0 4z" fill="#fffdf7" stroke="#e2d6bd" stroke-width="2"/><path d="M86 34c30-10 56-10 86 0V4c-30-10-56-10-86 0z" fill="#fffaf0" stroke="#e2d6bd" stroke-width="2"/><path d="M86 4v30" stroke="#d9cbb0" stroke-width="2"/><path d="M110 18c14-14 30-10 40-4M120 22c10-6 22-6 30 0" stroke="#a9c79a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          </svg>
+        </section>
+        <div class="cat-bar">
+          <div class="cat-tabs scroll-x" id="sectionChips" role="group"></div>
+          <a class="cat-path-link" href="#/path"><svg class="i"><use href="#i-compass"/></svg><span data-i18n="pathTitleShort">Путь чтения</span></a>
+          <button type="button" class="cat-filter-btn" id="filterToggle" aria-expanded="false" aria-controls="filterPanel"><svg class="i"><use href="#i-sliders"/></svg><span data-i18n="filtersBtn">Фильтры</span><b class="cat-filter-dot" id="filterDot" hidden></b></button>
+        </div>
+        <div class="catalog-filters" id="filterPanel" hidden>
+          <div class="chips scroll-x sub-chips" id="subChips" role="group"></div>
+          <div class="filter-selects">
+            <label class="fselect"><span data-i18n="filterGenre">Жанр</span><select id="fGenre"></select></label>
+            <label class="fselect"><span data-i18n="filterLang">Язык</span><select id="fLang"></select></label>
+            <label class="fselect"><span data-i18n="filterAvail">Наличие</span><select id="fAvail"></select></label>
+            <label class="fselect"><span data-i18n="filterLevel">Ступень</span><select id="fLevel"></select></label>
+            <label class="fselect"><span data-i18n="filterGrade">Класс</span><select id="fGrade"></select></label>
+            <button type="button" class="text-btn" id="fReset" data-i18n="reset">Сбросить</button>
+          </div>
+        </div>
+        <div class="result-bar"><span class="result-count" id="resultCount" aria-live="polite"></span><nav class="jump" id="jumpLinks" aria-label="Sections"></nav></div>
+        <div id="catResults"></div>
+        <div class="empty" id="catEmpty" hidden>
+          <svg class="i"><use href="#i-search"/></svg>
+          <p data-i18n="nothing">Ничего не нашлось.</p>
+          <div class="empty-actions"><button type="button" class="btn btn-quiet" data-reset-filters><span data-i18n="reset">Сбросить</span></button><a class="btn btn-quiet" href="#/collections"><span data-i18n="navCollections">Подборки</span></a></div>
+        </div>
+        <p class="fine-print catalog-note" data-i18n="catNote"></p>
+      </div>
+    </div>
+
+    <!-- ============ READING PATH ============ -->
+    <div class="view" id="view-path" data-view="path" hidden></div>
+
+    <!-- ============ BOOK / COLLECTIONS / FAVORITES (rendered by app.js) ============ -->
+    <div class="view" id="view-book" data-view="book" hidden></div>
+    <div class="view" id="view-collections" data-view="collections" hidden></div>
+    <div class="view" id="view-collection" data-view="collection" hidden></div>
+    <div class="view" id="view-favorites" data-view="favorites" hidden></div>
+    <div class="view" id="view-profile" data-view="profile" hidden></div>
+    <div class="view" id="view-admin" data-view="admin" hidden></div>
+    <div class="view" id="view-classes" data-view="classes" hidden></div>
+    <div class="view" id="view-teacher" data-view="teacher" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-word">qytaphana69</span>
+        <p data-school-name></p>
+      </div>
+      <nav class="footer-nav">
+        <a href="#/catalog" data-i18n="navCatalog">Каталог</a>
+        <a href="#/collections" data-i18n="navCollections">Подборки</a>
+        <a href="#/marathon" data-i18n="navMarathon">Марафон</a>
+        <a href="#/favorites" data-i18n="favTitle">Избранное</a>
+        <a href="#/news" data-i18n="navNews">Новости</a>
+        <a href="#/about" data-i18n="navAbout">О библиотеке</a>
+      </nav>
+      <div class="footer-meta">
+        <span>© 2026 · qytaphana69</span>
+        <span data-i18n="footerBeta">Бета-версия · новости — демонстрационные примеры</span>
+        <a href="#/" class="to-top" data-to-top data-i18n="backTop">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search -->
+  <div class="search-layer" id="searchLayer" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="globalSearch">
+      <div class="search-field">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input id="globalSearch" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Название или автор" aria-label="Поиск" />
+        <button type="button" class="esc" data-close-search>Esc</button>
+      </div>
+      <div class="search-body" id="searchBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="catalog-data.js"></script>
+  <script src="online-catalog.js"></script>
+  <script src="catalog-meta.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

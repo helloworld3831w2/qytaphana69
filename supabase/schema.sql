@@ -1,0 +1,170 @@
+-- qytaphana69 — accounts and reading progress
+-- Run once in Supabase: SQL Editor → New query → paste → Run.
+
+-- 1. Profiles: one row per user, only the username (email stays in Supabase Auth).
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text not null check (char_length(username) between 3 and 20),
+  created_at timestamptz not null default now()
+);
+create unique index if not exists profiles_username_lower on public.profiles (lower(username));
+alter table public.profiles enable row level security;
+drop policy if exists "own profile read" on public.profiles;
+create policy "own profile read" on public.profiles for select using (auth.uid() = id);
+drop policy if exists "own profile update" on public.profiles;
+create policy "own profile update" on public.profiles for update using (auth.uid() = id);
+
+-- 2. Reading state: favourites, ratings, where each book was left off, marathon days.
+create table if not exists public.user_state (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.user_state enable row level security;
+drop policy if exists "own state select" on public.user_state;
+create policy "own state select" on public.user_state for select using (auth.uid() = user_id);
+drop policy if exists "own state insert" on public.user_state;
+create policy "own state insert" on public.user_state for insert with check (auth.uid() = user_id);
+drop policy if exists "own state update" on public.user_state;
+create policy "own state update" on public.user_state for update using (auth.uid() = user_id);
+drop policy if exists "own state delete" on public.user_state;
+create policy "own state delete" on public.user_state for delete using (auth.uid() = user_id);
+
+-- 3. Create the profile automatically when someone signs up (username comes from the sign-up form).
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, username) values (new.id, new.raw_user_meta_data->>'username');
+  return new;
+end; $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- 4. Check whether a username is free (returns only true/false, never other users' data).
+create or replace function public.username_available(name text) returns boolean
+language sql security definer stable set search_path = public as $$
+  select not exists (select 1 from public.profiles where lower(username) = lower(name));
+$$;
+grant execute on function public.username_available(text) to anon, authenticated;
+
+-- ====================================================================
+-- 5. Librarian panel (#/admin). Run this part too (the whole file can be run again safely).
+--    Who is a librarian is decided ONLY here, on the server:
+--    Table Editor → profiles → find the user → set role = 'librarian'.
+--    The site's code cannot make anyone a librarian, and readers cannot change their own role.
+alter table public.profiles add column if not exists role text not null default 'reader'
+  check (role in ('reader','librarian'));
+revoke update on public.profiles from authenticated, anon;
+grant update (username) on public.profiles to authenticated;
+
+create or replace function public.is_librarian() returns boolean
+language sql security definer stable set search_path = public as $$
+  select exists (select 1 from public.profiles where id = auth.uid() and role = 'librarian');
+$$;
+grant execute on function public.is_librarian() to anon, authenticated;
+
+-- Books added or edited by the librarian.
+--   base_id empty  → a new book;
+--   base_id 's043' → changes to a book that is already in the site files (hidden = true hides it).
+create table if not exists public.lib_books (
+  id uuid primary key default gen_random_uuid(),
+  base_id text unique,
+  title text not null check (char_length(title) between 1 and 300),
+  author text not null default '',
+  section text not null default 'II' check (section in ('I','II','III','IV','V')),
+  genre text, lang text not null default 'kk' check (lang in ('kk','ru','en')),
+  level text check (level in ('junior','middle','senior','adult')),
+  about jsonb not null default '{}'::jsonb,
+  cover_url text, file_url text, link_url text,
+  in_library boolean not null default true,
+  hidden boolean not null default false,
+  updated_at timestamptz not null default now(),
+  updated_by uuid default auth.uid()
+);
+alter table public.lib_books enable row level security;
+drop policy if exists "books read" on public.lib_books;
+create policy "books read" on public.lib_books for select using (true);
+drop policy if exists "books write" on public.lib_books;
+create policy "books write" on public.lib_books for all using (public.is_librarian()) with check (public.is_librarian());
+
+-- News and events.
+create table if not exists public.lib_news (
+  id uuid primary key default gen_random_uuid(),
+  type text not null default 'library' check (type in ('library','school','meeting','contest')),
+  date date not null default current_date,
+  title jsonb not null, text jsonb not null default '{}'::jsonb,
+  image_url text, link text,
+  published boolean not null default true,
+  updated_at timestamptz not null default now(),
+  updated_by uuid default auth.uid()
+);
+alter table public.lib_news enable row level security;
+drop policy if exists "news read" on public.lib_news;
+create policy "news read" on public.lib_news for select using (published or public.is_librarian());
+drop policy if exists "news write" on public.lib_news;
+create policy "news write" on public.lib_news for all using (public.is_librarian()) with check (public.is_librarian());
+
+-- «О библиотеке»: hours, rules, contacts, librarian (one row, key = 'library').
+create table if not exists public.lib_settings (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz not null default now(),
+  updated_by uuid default auth.uid()
+);
+alter table public.lib_settings enable row level security;
+drop policy if exists "settings read" on public.lib_settings;
+create policy "settings read" on public.lib_settings for select using (true);
+drop policy if exists "settings write" on public.lib_settings;
+create policy "settings write" on public.lib_settings for all using (public.is_librarian()) with check (public.is_librarian());
+
+-- Files (covers, book PDFs, news pictures). The bucket is public: anyone with the link can open a file.
+insert into storage.buckets (id, name, public) values ('library', 'library', true) on conflict (id) do nothing;
+drop policy if exists "library files upload" on storage.objects;
+create policy "library files upload" on storage.objects for insert to authenticated
+  with check (bucket_id = 'library' and public.is_librarian());
+drop policy if exists "library files change" on storage.objects;
+create policy "library files change" on storage.objects for update to authenticated
+  using (bucket_id = 'library' and public.is_librarian());
+drop policy if exists "library files delete" on storage.objects;
+create policy "library files delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'library' and public.is_librarian());
+
+-- ====================================================================
+-- 6. Class reading lists (#/classes for everyone, #/teacher for teachers).
+--    A teacher is an account with profiles.role = 'teacher' (set in Table Editor, like the librarian).
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check check (role in ('reader','teacher','librarian'));
+
+create or replace function public.is_teacher() returns boolean
+language sql security definer stable set search_path = public as $$
+  select exists (select 1 from public.profiles where id = auth.uid() and role in ('teacher','librarian'));
+$$;
+grant execute on function public.is_teacher() to anon, authenticated;
+
+create table if not exists public.class_lists (
+  id uuid primary key default gen_random_uuid(),
+  owner uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  grade int not null check (grade between 1 and 11),
+  class_letter text not null default '' check (char_length(class_letter) <= 4),
+  title text not null check (char_length(title) between 1 and 120),
+  teacher_name text not null default '' check (char_length(teacher_name) <= 80),
+  note text not null default '' check (char_length(note) <= 600),
+  book_ids text[] not null default '{}' check (cardinality(book_ids) <= 60),
+  published boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+alter table public.class_lists enable row level security;
+drop policy if exists "lists read" on public.class_lists;
+create policy "lists read" on public.class_lists for select
+  using (published or owner = auth.uid() or public.is_librarian());
+drop policy if exists "lists insert" on public.class_lists;
+create policy "lists insert" on public.class_lists for insert
+  with check (owner = auth.uid() and public.is_teacher());
+drop policy if exists "lists update" on public.class_lists;
+create policy "lists update" on public.class_lists for update
+  using ((owner = auth.uid() and public.is_teacher()) or public.is_librarian())
+  with check ((owner = auth.uid() and public.is_teacher()) or public.is_librarian());
+drop policy if exists "lists delete" on public.class_lists;
+create policy "lists delete" on public.class_lists for delete
+  using ((owner = auth.uid() and public.is_teacher()) or public.is_librarian());
