@@ -2155,6 +2155,8 @@ function openSite(){
   ov.addEventListener('click',end);
   const onKey=e=>{if(e.key==='Escape'||e.key==='Enter'){end();document.removeEventListener('keydown',onKey);}};document.addEventListener('keydown',onKey);
 }
+/* show the book and its sun together once the picture has loaded */
+{const art=$('.mk-art'),img=art&&$('img',art);if(img){const ready=()=>art.classList.add('is-ready');if(img.complete&&img.naturalWidth)ready();else{img.addEventListener('load',ready,{once:true});img.addEventListener('error',ready,{once:true});}}}
 $('.mk-art').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(document.body.classList.contains('intro'))openSite();});
 /* on the opening screen the category buttons and the search also open the Kemel Akishev book first */
 $('.mk-cats').addEventListener('click',e=>{const l=e.target.closest('a[href]');if(!l||!document.body.classList.contains('intro'))return;e.preventDefault();e.stopPropagation();introTarget=l.getAttribute('href');openSite();},true);
