@@ -1668,3 +1668,5 @@ body:not(.has-class-lists) .quick .quick-classes{display:none!important}
 .lvl-middle .lvl-book:hover{box-shadow:0 18px 34px -20px rgba(20,50,110,.55)}
 .lvl-junior .lvl-book:nth-child(4n+2){--jc:#c9b5f2}
 @media (min-width:901px){body.has-wall .site-header{background:rgba(251,237,228,.84)}}
+/* phones load the lighter 2400px wallpaper (assets/wallpapers/m) */
+@media (max-width:900px){body.has-wall::before{background-image:var(--wall-m,var(--wall))}}

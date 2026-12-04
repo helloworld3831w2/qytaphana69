@@ -177,3 +177,29 @@ grant select on public.profiles to authenticated;
 grant select, insert, update, delete on public.user_state to authenticated;
 grant select on public.lib_books, public.lib_news, public.lib_settings, public.class_lists to anon, authenticated;
 grant insert, update, delete on public.lib_books, public.lib_news, public.lib_settings, public.class_lists to authenticated;
+
+-- ====================================================================
+-- 8. Profile pictures (avatars). Each person can only write into their own folder avatars/<their id>/.
+--    The site shrinks the picture to 256×256 (this also removes photo location data) and checks it with
+--    an image-safety model before upload; the server limits size and type.
+alter table public.profiles add column if not exists avatar_url text;
+alter table public.profiles drop constraint if exists profiles_avatar_url_check;
+alter table public.profiles add constraint profiles_avatar_url_check
+  check (avatar_url is null or avatar_url ~ '^https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/avatars/');
+grant update (username, avatar_url) on public.profiles to authenticated;
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', true, 524288, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public = true, file_size_limit = 524288, allowed_mime_types = array['image/jpeg','image/png','image/webp'];
+drop policy if exists "avatar upload own" on storage.objects;
+create policy "avatar upload own" on storage.objects for insert to authenticated
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "avatar change own" on storage.objects;
+create policy "avatar change own" on storage.objects for update to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "avatar delete own" on storage.objects;
+create policy "avatar delete own" on storage.objects for delete to authenticated
+  using (bucket_id = 'avatars' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_librarian()));
+drop policy if exists "avatar read own" on storage.objects;
+create policy "avatar read own" on storage.objects for select to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);

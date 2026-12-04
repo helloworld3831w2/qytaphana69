@@ -2114,7 +2114,7 @@ const WALLS=WALL_GROUPS.flatMap(g=>g.items.map(([id,ru,kk,en,full])=>({id,group:
 function applyWall(id){
   const w=WALLS.find(x=>x.id===id);
   document.body.classList.toggle('has-wall',!!w);
-  if(w)document.body.style.setProperty('--wall',`url("${w.src}")`);else document.body.style.removeProperty('--wall');
+  if(w){document.body.style.setProperty('--wall',`url("${w.src}")`);document.body.style.setProperty('--wall-m',`url("${w.src.replace('/4k/','/m/')}")`);}else{document.body.style.removeProperty('--wall');document.body.style.removeProperty('--wall-m');}
   document.body.dataset.wallGroup=w?w.group:'';
 }
 applyWall(store.get(WALL_KEY,''));
