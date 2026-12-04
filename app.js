@@ -1955,9 +1955,9 @@ async function removeAvatar(say){
 
 /* ready-made avatars cut from the «cute animals» wallpapers (assets/avatars) */
 const AV_PRESETS=[['red-panda','Красная панда','Қызыл панда','Red panda'],['fox','Лисёнок-пекарь','Наубайшы түлкі','Fox baker'],['capybaras','Капибары','Капибаралар','Capybaras'],['space-cat','Котёнок-космонавт','Ғарышкер мысық','Space kitten'],['axolotl','Аксолотль','Аксолотль','Axolotl'],['owl','Сова в поезде','Пойыздағы үкі','Owl on a train']];
-const AVX={ru:{title:'Аватарка',lead:'Выберите зверушку или поставьте своё фото.',own:'Своё фото',ownHint:'из галереи',remove:'Убрать аватарку',view:'Посмотреть аватарку',edit:'Сменить аватарку'},
-  kk:{title:'Аватар',lead:'Жануарды таңдаңыз немесе өз суретіңізді қойыңыз.',own:'Өз суретім',ownHint:'галереядан',remove:'Аватарды алып тастау',view:'Аватарды көру',edit:'Аватарды ауыстыру'},
-  en:{title:'Profile picture',lead:'Pick an animal or use your own photo.',own:'My photo',ownHint:'from the gallery',remove:'Remove picture',view:'View picture',edit:'Change picture'}};
+const AVX={ru:{title:'Аватарка',lead:'Выберите зверушку или поставьте своё фото.',own:'Своё фото',ownHint:'из галереи',remove:'По умолчанию',view:'Посмотреть аватарку',edit:'Сменить аватарку'},
+  kk:{title:'Аватар',lead:'Жануарды таңдаңыз немесе өз суретіңізді қойыңыз.',own:'Өз суретім',ownHint:'галереядан',remove:'Әдепкі',view:'Аватарды көру',edit:'Аватарды ауыстыру'},
+  en:{title:'Profile picture',lead:'Pick an animal or use your own photo.',own:'My photo',ownHint:'from the gallery',remove:'Default',view:'View picture',edit:'Change picture'}};
 const avx=k=>AVX[lang][k]??AVX.ru[k];
 const avatarSrc=u=>!u?'':u.startsWith('preset:')?`assets/avatars/${u.slice(7).replace(/[^a-z-]/g,'')}.jpg`:u;
 function dropUploaded(url){const m=url&&!url.startsWith('preset:')&&url.split('/avatars/')[1];if(m)Account.sb.storage.from('avatars').remove([decodeURIComponent(m)]).catch(()=>{});}
