@@ -1305,7 +1305,11 @@ const Account={sb:null,user:null,profile:null,asked:false,applying:false,pushT:0
     if((u?.id||null)!==(was||null))Lib.load();
     renderAccountBtn();if(currentRoute.name==='profile')renderProfile();if(currentRoute.name==='admin')renderAdmin(currentRoute.arg,currentRoute.params);if(currentRoute.name==='teacher')renderTeacher(currentRoute.arg,currentRoute.params);
   },
-  async loadProfile(){const {data}=await this.sb.from('profiles').select('username,role').eq('id',this.user.id).maybeSingle();this.profile=data||{username:this.user.user_metadata?.username||''};},
+  async loadProfile(){
+    const q=cols=>this.sb.from('profiles').select(cols).eq('id',this.user.id).maybeSingle();
+    let r=await q('username,role,avatar_url');if(r.error)r=await q('username,role');
+    this.profile=r.data||{username:this.user.user_metadata?.username||''};
+  },
   localData(){const o={};SYNC_KEYS.forEach(k=>{const v=store.json(k,null);if(v!=null)o[k]=v;});return o;},
   async pull(){
     this.syncing=true;renderAccountBtn();
@@ -1328,7 +1332,8 @@ function renderAccountBtn(){
   $$('.nav-admin').forEach(x=>{const lib=isLibrarian();x.textContent=lib?a('panel'):c('panel');x.setAttribute('href',lib?'#/admin':'#/teacher');x.dataset.nav=lib?'admin':'teacher';});
   const b=$('#acctBtn');if(!b)return;const u=Account.user;
   b.classList.toggle('is-in',!!u);b.classList.toggle('is-sync',Account.syncing);
-  b.innerHTML=u?`<span class="acct-initial">${esc((Account.profile?.username||u.email||'?').slice(0,1).toUpperCase())}</span>`:icon('user');
+  b.classList.toggle('has-avatar',!!(u&&Account.profile?.avatar_url));
+  b.innerHTML=u?`<span class="acct-initial">${avatarInner('acct-avatar')}</span>`:icon('user');
   b.setAttribute('aria-label',u?`${t('acctProfile')}: ${Account.profile?.username||''}`:t('acctSignIn'));
 }
 $('#acctBtn')?.addEventListener('click',()=>{if(Account.user)location.hash='#/profile';else openAuth(Account.configured()?'login':'info');});
@@ -1398,12 +1403,21 @@ function renderProfile(){
   else{
     const hist=Object.keys(store.json('kitaphana-history',{})).length,fav=favs().length,days=(store.json('kitaphana-marathon',{days:[]}).days||[]).length;
     view.innerHTML=`<div class="wrap page profile">
-      <div class="prof-head"><span class="prof-avatar">${esc((Account.profile?.username||'?').slice(0,1).toUpperCase())}</span><div><h1 class="page-title">${esc(Account.profile?.username||'')}</h1><p class="page-lead">${esc(u.email||'')}</p></div></div>
+      <div class="prof-head">
+        <label class="prof-avatar-wrap" title="${esc(av(Account.profile?.avatar_url?'change':'add'))}"><span class="prof-avatar">${avatarInner('prof-avatar-img')}</span><span class="prof-avatar-edit" aria-hidden="true">${icon('image')}</span><input type="file" id="avatarInput" accept="image/*" hidden></label>
+        <div><h1 class="page-title">${esc(Account.profile?.username||'')}</h1><p class="page-lead">${esc(u.email||'')}</p>
+          <div class="prof-avatar-actions"><button type="button" class="btn btn-quiet btn-sm" id="avatarPick">${icon('image')}<span>${esc(av(Account.profile?.avatar_url?'change':'add'))}</span></button>${Account.profile?.avatar_url?`<button type="button" class="btn btn-quiet btn-sm" id="avatarRemove">${esc(av('remove'))}</button>`:''}</div>
+          <p class="prof-avatar-msg" role="status" aria-live="polite">${esc(av('hint'))}</p></div></div>
       <dl class="prof-stats"><div><dt>${hist}</dt><dd>${t('acctStatBooks')}</dd></div><div><dt>${fav}</dt><dd>${t('favTitle')}</dd></div><div><dt>${days}</dt><dd>${t('msDays')}</dd></div></dl>
       <p class="prof-sync">${icon('check')}<span>${t('acctSynced')}</span></p>
       <div class="empty-actions" style="justify-content:flex-start">${isLibrarian()?`<a class="btn btn-primary" href="#/admin">${icon('sliders')}<span>${a('title')}</span></a>`:''}${isTeacher()?`<a class="btn ${isLibrarian()?'btn-quiet':'btn-primary'}" href="#/teacher">${icon('stack')}<span>${c('panel')}</span></a>`:''}<a class="btn ${isTeacher()?'btn-quiet':'btn-primary'}" href="#/">${t('contTitle')}</a><a class="btn btn-quiet" href="#/favorites">${t('favTitle')}</a><button type="button" class="btn btn-quiet" id="signOut">${t('acctSignOut')}</button></div>
       <p class="fine-print">${t('acctDeleteNote')}</p></div>`;
     $('#signOut').addEventListener('click',async()=>{await Account.push();await Account.sb.auth.signOut();toast(t('acctBye'));location.hash='#/';});
+    const avMsg=$('.prof-avatar-msg',view),avInput=$('#avatarInput',view),avPick=$('#avatarPick',view);
+    const say=(m,state)=>{avMsg.textContent=m;avMsg.classList.toggle('is-busy',state==='busy');avMsg.classList.toggle('is-error',!state);avPick.disabled=state==='busy';};
+    avPick.addEventListener('click',()=>avInput.click());
+    avInput.addEventListener('change',()=>{const f=avInput.files[0];avInput.value='';changeAvatar(f,say);});
+    $('#avatarRemove',view)?.addEventListener('click',()=>removeAvatar(say));
   }
   document.title=`${t('acctProfile')} — qytaphana69`;
 }
@@ -1867,6 +1881,80 @@ function renderListForm(id){
       if(res.error)throw res.error;await Lib.load();toast(c('saved'));location.hash='#/teacher';}
     catch(err){console.warn(err);msg.textContent=c('fail');}finally{btn.disabled=false;}
   });
+}
+
+/* ================================================================== PROFILE PICTURES
+   The reader picks any picture from the gallery. Before upload the site:
+   1) crops and shrinks it to 256×256 on a canvas (this also drops hidden photo data such as GPS location);
+   2) checks it with an image-safety model (nsfwjs, MobileNetV2, runs in the browser, loaded only here).
+   Explicit pictures are refused. If the check can't run, nothing is uploaded. Storage rules: schema.sql §8. */
+const AV={
+ru:{change:'Сменить аватарку',add:'Поставить аватарку',remove:'Убрать',checking:'Проверяем картинку…',model:'Загружаем проверку картинок (только в первый раз, до 20 секунд)…',uploading:'Сохраняем…',done:'Аватарка обновлена',removed:'Аватарка убрана',
+  blocked:'Эту картинку нельзя поставить на аватарку. Выберите другую.',notImage:'Выберите картинку: JPG, PNG или WebP.',tooBig:'Картинка слишком большая — выберите до 15 МБ.',checkFail:'Не получилось проверить картинку. Проверьте интернет и попробуйте ещё раз.',fail:'Не удалось сохранить. Попробуйте ещё раз.',hint:'Любая картинка из галереи. Она проверяется автоматически: неприличные изображения поставить нельзя.'},
+kk:{change:'Аватарды ауыстыру',add:'Аватар қою',remove:'Алып тастау',checking:'Суретті тексеріп жатырмыз…',model:'Суретті тексеру жүктелуде (тек алғашқы рет, 20 секундқа дейін)…',uploading:'Сақталуда…',done:'Аватар жаңартылды',removed:'Аватар алынды',
+  blocked:'Бұл суретті аватар етіп қоюға болмайды. Басқасын таңдаңыз.',notImage:'Сурет таңдаңыз: JPG, PNG не WebP.',tooBig:'Сурет тым үлкен — 15 МБ-қа дейін таңдаңыз.',checkFail:'Суретті тексеру мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.',fail:'Сақтау мүмкін болмады. Қайталап көріңіз.',hint:'Галереядан кез келген сурет. Ол автоматты түрде тексеріледі: әдепсіз суреттерді қоюға болмайды.'},
+en:{change:'Change picture',add:'Add a picture',remove:'Remove',checking:'Checking the picture…',model:'Loading the picture check (first time only, up to 20 seconds)…',uploading:'Saving…',done:'Picture updated',removed:'Picture removed',
+  blocked:'This picture can’t be used as a profile picture. Please choose another one.',notImage:'Choose a picture: JPG, PNG or WebP.',tooBig:'The picture is too large — choose one under 15 MB.',checkFail:'Couldn’t check the picture. Check your internet and try again.',fail:'Couldn’t save. Please try again.',hint:'Any picture from your gallery. It is checked automatically: inappropriate pictures can’t be used.'}
+};
+const av=k=>AV[lang][k]??AV.ru[k];
+function avatarInner(cls){
+  const p=Account.profile||{},u=Account.user;
+  return p.avatar_url?`<img class="${cls}" src="${esc(p.avatar_url)}" alt="">`:esc((p.username||u?.email||'?').slice(0,1).toUpperCase());
+}
+let safetyModelP=null;
+function loadSafetyModel(){
+  if(!safetyModelP){
+    const B='https://cdn.jsdelivr.net/npm/nsfwjs@4.4.0/dist/';
+    safetyModelP=(async()=>{
+      if(!window.nsfwjs)await loadScript(B+'browser/nsfwjs.min.js');
+      await loadScript(B+'models/mobilenet_v2/model.min.js');
+      await loadScript(B+'models/mobilenet_v2/group1-shard1of1.min.js');
+      return window.nsfwjs.load('MobileNetV2');
+    })().catch(e=>{safetyModelP=null;throw e;});
+  }
+  return safetyModelP;
+}
+/* thresholds are strict on purpose: a false "no" only means picking another picture */
+function isUnsafe(pred){
+  const p=Object.fromEntries(pred.map(x=>[x.className,x.probability]));
+  return (p.Porn||0)>=.3||(p.Hentai||0)>=.4||(p.Sexy||0)>=.45||((p.Porn||0)+(p.Hentai||0)+(p.Sexy||0))>=.55;
+}
+async function pictureToSquare(file,size=256){
+  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(async()=>{const img=new Image();img.src=URL.createObjectURL(file);await img.decode();return img;});
+  const w=bmp.width,h=bmp.height,s=Math.min(w,h);
+  const c=document.createElement('canvas');c.width=c.height=size;
+  const g=c.getContext('2d');g.imageSmoothingQuality='high';
+  g.drawImage(bmp,(w-s)/2,(h-s)/2,s,s,0,0,size,size);
+  return c;
+}
+async function changeAvatar(file,say){
+  if(!file)return;
+  if(!/^image\/(jpeg|png|webp|gif|heic|heif)$/i.test(file.type||'')&&!/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name||''))return say(av('notImage'));
+  if(file.size>15*1024*1024)return say(av('tooBig'));
+  let canvas;
+  try{canvas=await pictureToSquare(file);}catch{return say(av('notImage'));}
+  let model;
+  try{say(av(safetyModelP?'checking':'model'),'busy');model=await loadSafetyModel();}catch{return say(av('checkFail'));}
+  try{say(av('checking'),'busy');if(isUnsafe(await model.classify(canvas)))return say(av('blocked'));}catch{return say(av('checkFail'));}
+  say(av('uploading'),'busy');
+  try{
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.86));
+    const uid=Account.user.id,path=`${uid}/${Date.now()}.jpg`;
+    const up=await Account.sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
+    const url=Account.sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+    const old=Account.profile?.avatar_url;
+    const res=await Account.sb.from('profiles').update({avatar_url:url}).eq('id',uid);if(res.error)throw res.error;
+    Account.profile={...Account.profile,avatar_url:url};
+    if(old){const m=old.split('/avatars/')[1];if(m)Account.sb.storage.from('avatars').remove([decodeURIComponent(m)]).catch(()=>{});}
+    renderAccountBtn();renderProfile();toast(av('done'));
+  }catch(e){console.warn('avatar',e);say(av('fail'));}
+}
+async function removeAvatar(say){
+  const old=Account.profile?.avatar_url;if(!old)return;
+  const res=await Account.sb.from('profiles').update({avatar_url:null}).eq('id',Account.user.id);
+  if(res.error){say(av('fail'));return;}
+  const m=old.split('/avatars/')[1];if(m)Account.sb.storage.from('avatars').remove([decodeURIComponent(m)]).catch(()=>{});
+  Account.profile={...Account.profile,avatar_url:null};renderAccountBtn();renderProfile();toast(av('removed'));
 }
 
 /* ================================================================== ROUTER */
