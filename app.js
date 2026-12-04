@@ -2089,7 +2089,7 @@ const isIntroRoute=()=>{const h=location.hash;return !h||h==='#'||h==='#/';};
 let introBusy=false,introTarget=null;
 function startIntro(){document.body.classList.add('intro');}
 function exitIntro(){document.body.classList.remove('intro','intro-leaving');document.body.classList.add('entered');}
-const BOOK_BOX={x:50/690,y:10/590,w:480/690,h:565/590}; // book position inside hero-art.jpg
+const BOOK_BOX={x:50/690,y:10/590,w:480/690,h:565/590}; // book position inside hero-book.png (same layout as the old hero-art.jpg)
 const sparksHTML=n=>Array.from({length:n},(_,i)=>`<i style="--a:${Math.round(i/n*360+Math.random()*18)}deg;--d:${(22+Math.random()*26).toFixed(1)}vmin;--s:${(3+Math.random()*7).toFixed(1)}px;--t:${Math.round(Math.random()*220)}ms"></i>`).join('');
 const leafHTML=n=>Array.from({length:n},(_,i)=>`<div class="bo-leaf" data-leaf="${i}"><span></span></div>`).join('');
 

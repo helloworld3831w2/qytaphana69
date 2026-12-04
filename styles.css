@@ -1709,3 +1709,10 @@ button.prof-avatar{border:0;padding:0;cursor:zoom-in;font:800 36px var(--display
 .av-view.is-open img{transform:none}
 .av-view-x{position:absolute;top:16px;right:16px;background:#fff}
 @media (max-width:600px){.av-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.av-tile img,.av-own-ico{width:68px;height:68px}}
+
+/* ================= v25 · hero book without a background box =================
+   The book is a cut-out PNG; the yellow sun is drawn by the page, so there is no beige rectangle over wallpapers. */
+.mk-art::before{content:"";position:absolute;z-index:-1;left:15%;top:4%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ffd95c 0%,#f8bf22 45%,#f5b40f 75%);box-shadow:0 30px 60px -30px rgba(160,110,0,.45);pointer-events:none}
+.mk-art{isolation:isolate}
+.mk-art img{-webkit-mask-image:none!important;mask-image:none!important;filter:drop-shadow(0 26px 26px rgba(17,21,63,.32)) drop-shadow(0 6px 8px rgba(17,21,63,.18))}
+body.intro-leaving .mk-art::before{opacity:0;transition:opacity .25s var(--ease)}
