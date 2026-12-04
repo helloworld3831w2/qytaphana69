@@ -1221,7 +1221,7 @@ const layer=$('#searchLayer'),gInput=$('#globalSearch'),gBody=$('#searchBody');
 let searchSel=0,searchReturn=null;
 function openSearch(prefill=''){searchReturn=document.activeElement;layer.hidden=false;document.body.classList.add('no-scroll');gInput.value=prefill;renderSearch();requestAnimationFrame(()=>{layer.classList.add('is-open');gInput.focus();});}
 /* the page scrolls again only when no reader, dialog or search is still open */
-function unlockScroll(){if(reader||authEl||wallEl||layer.classList.contains('is-open'))return;document.body.classList.remove('no-scroll');}
+function unlockScroll(){if(reader||authEl||wallEl||avEl||layer.classList.contains('is-open'))return;document.body.classList.remove('no-scroll');}
 function closeSearch(){if(layer.hidden)return;layer.classList.remove('is-open');unlockScroll();setTimeout(()=>{if(!layer.classList.contains('is-open'))layer.hidden=true;},reduced.matches?0:180);searchReturn?.focus?.();}
 const searchRow=(b,i)=>`<li><a href="#/book/${b.id}" data-book="${b.id}" data-idx="${i}" class="sr">${coverHTML(b,{size:'is-xxs'})}<span class="sr-text"><b>${esc(b.title)}</b><small>${esc(b.author||subName(b.group))}</small></span>${statusHTML(b)}</a></li>`;
 function renderSearch(){
@@ -1404,20 +1404,16 @@ function renderProfile(){
     const hist=Object.keys(store.json('kitaphana-history',{})).length,fav=favs().length,days=(store.json('kitaphana-marathon',{days:[]}).days||[]).length;
     view.innerHTML=`<div class="wrap page profile">
       <div class="prof-head">
-        <label class="prof-avatar-wrap" title="${esc(av(Account.profile?.avatar_url?'change':'add'))}"><span class="prof-avatar">${avatarInner('prof-avatar-img')}</span><span class="prof-avatar-edit" aria-hidden="true">${icon('image')}</span><input type="file" id="avatarInput" accept="image/*" hidden></label>
-        <div><h1 class="page-title">${esc(Account.profile?.username||'')}</h1><p class="page-lead">${esc(u.email||'')}</p>
-          <div class="prof-avatar-actions"><button type="button" class="btn btn-quiet btn-sm" id="avatarPick">${icon('image')}<span>${esc(av(Account.profile?.avatar_url?'change':'add'))}</span></button>${Account.profile?.avatar_url?`<button type="button" class="btn btn-quiet btn-sm" id="avatarRemove">${esc(av('remove'))}</button>`:''}</div>
-          <p class="prof-avatar-msg" role="status" aria-live="polite">${esc(av('hint'))}</p></div></div>
+        <div class="prof-avatar-wrap"><button type="button" class="prof-avatar" id="avatarView" aria-label="${esc(avx(Account.profile?.avatar_url?'view':'edit'))}">${avatarInner('prof-avatar-img')}</button><button type="button" class="prof-avatar-edit" id="avatarEdit" aria-label="${esc(avx('edit'))}" title="${esc(avx('edit'))}">${icon('image')}</button></div>
+        <div><h1 class="page-title">${esc(Account.profile?.username||'')}</h1><p class="page-lead">${esc(u.email||'')}</p></div></div>
       <dl class="prof-stats"><div><dt>${hist}</dt><dd>${t('acctStatBooks')}</dd></div><div><dt>${fav}</dt><dd>${t('favTitle')}</dd></div><div><dt>${days}</dt><dd>${t('msDays')}</dd></div></dl>
       <p class="prof-sync">${icon('check')}<span>${t('acctSynced')}</span></p>
       <div class="empty-actions" style="justify-content:flex-start">${isLibrarian()?`<a class="btn btn-primary" href="#/admin">${icon('sliders')}<span>${a('title')}</span></a>`:''}${isTeacher()?`<a class="btn ${isLibrarian()?'btn-quiet':'btn-primary'}" href="#/teacher">${icon('stack')}<span>${c('panel')}</span></a>`:''}<a class="btn ${isTeacher()?'btn-quiet':'btn-primary'}" href="#/">${t('contTitle')}</a><a class="btn btn-quiet" href="#/favorites">${t('favTitle')}</a><button type="button" class="btn btn-quiet" id="signOut">${t('acctSignOut')}</button></div>
       <p class="fine-print">${t('acctDeleteNote')}</p></div>`;
     $('#signOut').addEventListener('click',async()=>{await Account.push();await Account.sb.auth.signOut();toast(t('acctBye'));location.hash='#/';});
-    const avMsg=$('.prof-avatar-msg',view),avInput=$('#avatarInput',view),avPick=$('#avatarPick',view);
-    const say=(m,state)=>{avMsg.textContent=m;avMsg.classList.toggle('is-busy',state==='busy');avMsg.classList.toggle('is-error',!state);avPick.disabled=state==='busy';};
-    avPick.addEventListener('click',()=>avInput.click());
-    avInput.addEventListener('change',()=>{const f=avInput.files[0];avInput.value='';changeAvatar(f,say);});
-    $('#avatarRemove',view)?.addEventListener('click',()=>removeAvatar(say));
+    // tap the picture to look at it; the yellow badge opens the chooser
+    $('#avatarView',view).addEventListener('click',viewAvatar);
+    $('#avatarEdit',view).addEventListener('click',openAvatarPicker);
   }
   document.title=`${t('acctProfile')} — qytaphana69`;
 }
@@ -1899,7 +1895,7 @@ en:{change:'Change picture',add:'Add a picture',remove:'Remove',checking:'Checki
 const av=k=>AV[lang][k]??AV.ru[k];
 function avatarInner(cls){
   const p=Account.profile||{},u=Account.user;
-  return p.avatar_url?`<img class="${cls}" src="${esc(p.avatar_url)}" alt="">`:esc((p.username||u?.email||'?').slice(0,1).toUpperCase());
+  return p.avatar_url?`<img class="${cls}" src="${esc(avatarSrc(p.avatar_url))}" alt="">`:esc((p.username||u?.email||'?').slice(0,1).toUpperCase());
 }
 let safetyModelP=null;
 function loadSafetyModel(){
@@ -1955,6 +1951,59 @@ async function removeAvatar(say){
   if(res.error){say(av('fail'));return;}
   const m=old.split('/avatars/')[1];if(m)Account.sb.storage.from('avatars').remove([decodeURIComponent(m)]).catch(()=>{});
   Account.profile={...Account.profile,avatar_url:null};renderAccountBtn();renderProfile();toast(av('removed'));
+}
+
+/* ready-made avatars cut from the «cute animals» wallpapers (assets/avatars) */
+const AV_PRESETS=[['red-panda','Красная панда','Қызыл панда','Red panda'],['fox','Лисёнок-пекарь','Наубайшы түлкі','Fox baker'],['capybaras','Капибары','Капибаралар','Capybaras'],['space-cat','Котёнок-космонавт','Ғарышкер мысық','Space kitten'],['axolotl','Аксолотль','Аксолотль','Axolotl'],['owl','Сова в поезде','Пойыздағы үкі','Owl on a train']];
+const AVX={ru:{title:'Аватарка',lead:'Выберите зверушку или поставьте своё фото.',own:'Своё фото',ownHint:'из галереи',remove:'Убрать аватарку',view:'Посмотреть аватарку',edit:'Сменить аватарку'},
+  kk:{title:'Аватар',lead:'Жануарды таңдаңыз немесе өз суретіңізді қойыңыз.',own:'Өз суретім',ownHint:'галереядан',remove:'Аватарды алып тастау',view:'Аватарды көру',edit:'Аватарды ауыстыру'},
+  en:{title:'Profile picture',lead:'Pick an animal or use your own photo.',own:'My photo',ownHint:'from the gallery',remove:'Remove picture',view:'View picture',edit:'Change picture'}};
+const avx=k=>AVX[lang][k]??AVX.ru[k];
+const avatarSrc=u=>!u?'':u.startsWith('preset:')?`assets/avatars/${u.slice(7).replace(/[^a-z-]/g,'')}.jpg`:u;
+function dropUploaded(url){const m=url&&!url.startsWith('preset:')&&url.split('/avatars/')[1];if(m)Account.sb.storage.from('avatars').remove([decodeURIComponent(m)]).catch(()=>{});}
+async function setPresetAvatar(id,say){
+  const old=Account.profile?.avatar_url,val='preset:'+id;if(old===val){closeAvatarPicker();return;}
+  say(av('uploading'),'busy');
+  const res=await Account.sb.from('profiles').update({avatar_url:val}).eq('id',Account.user.id);
+  if(res.error){say(av('fail'));return;}
+  dropUploaded(old);Account.profile={...Account.profile,avatar_url:val};
+  closeAvatarPicker();renderAccountBtn();renderProfile();toast(av('done'));
+}
+let avEl=null;
+function closeAvatarPicker(){if(!avEl)return;const el=avEl;avEl=null;el.classList.remove('is-open');setTimeout(()=>el.remove(),200);unlockScroll();}
+function openAvatarPicker(){
+  closeAvatarPicker();
+  const cur=Account.profile?.avatar_url||'';
+  const el=document.createElement('div');el.className='wall-layer av-layer';
+  el.innerHTML=`<div class="wall-backdrop" data-av-close></div><div class="wall-panel av-panel" role="dialog" aria-modal="true" aria-labelledby="avTitle">
+    <button type="button" class="icon-btn wall-x" data-av-close aria-label="${t('close')}">${icon('close')}</button>
+    <h2 id="avTitle">${avx('title')}</h2><p class="wall-sub">${avx('lead')}</p>
+    <div class="av-grid">
+      ${AV_PRESETS.map(([id,ru,kk,en])=>`<button type="button" class="av-tile${cur==='preset:'+id?' is-on':''}" data-preset="${id}"><img src="assets/avatars/${id}.jpg" alt="" loading="lazy"><span>${esc({ru,kk,en}[lang])}</span></button>`).join('')}
+      <label class="av-tile av-own"><span class="av-own-ico">${icon('image')}</span><span>${avx('own')}<small>${avx('ownHint')}</small></span><input type="file" accept="image/*" hidden></label>
+    </div>
+    <p class="prof-avatar-msg av-msg" role="status" aria-live="polite">${esc(av('hint'))}</p>
+    ${cur?`<button type="button" class="wall-none" data-av-remove>${avx('remove')}</button>`:''}</div>`;
+  document.body.append(el);avEl=el;document.body.classList.add('no-scroll');requestAnimationFrame(()=>el.classList.add('is-open'));
+  const msg=$('.av-msg',el);
+  const say=(m,state)=>{msg.textContent=m;msg.classList.toggle('is-busy',state==='busy');msg.classList.toggle('is-error',!state);el.classList.toggle('is-busy',state==='busy');};
+  el.addEventListener('click',e=>{
+    if(el.classList.contains('is-busy'))return;
+    if(e.target.closest('[data-av-close]'))return closeAvatarPicker();
+    const p=e.target.closest('[data-preset]');if(p)return setPresetAvatar(p.dataset.preset,say);
+    if(e.target.closest('[data-av-remove]'))return removeAvatar(say).then(closeAvatarPicker);
+  });
+  $('.av-own input',el).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';changeAvatar(f,say).then(()=>{if(Account.profile?.avatar_url!==cur)closeAvatarPicker();});});
+  el.addEventListener('keydown',e=>{if(e.key==='Escape')closeAvatarPicker();});
+}
+function viewAvatar(){
+  const src=avatarSrc(Account.profile?.avatar_url);if(!src)return openAvatarPicker();
+  const el=document.createElement('div');el.className='av-view';el.setAttribute('role','dialog');el.setAttribute('aria-label',avx('view'));
+  el.innerHTML=`<img src="${esc(src)}" alt=""><button type="button" class="icon-btn av-view-x" aria-label="${t('close')}">${icon('close')}</button>`;
+  document.body.append(el);requestAnimationFrame(()=>el.classList.add('is-open'));
+  const close=()=>{el.classList.remove('is-open');setTimeout(()=>el.remove(),220);removeEventListener('keydown',onKey);};
+  const onKey=e=>{if(e.key==='Escape')close();};addEventListener('keydown',onKey);
+  el.addEventListener('click',close);
 }
 
 /* ================================================================== ROUTER */

@@ -179,13 +179,14 @@ grant select on public.lib_books, public.lib_news, public.lib_settings, public.c
 grant insert, update, delete on public.lib_books, public.lib_news, public.lib_settings, public.class_lists to authenticated;
 
 -- ====================================================================
--- 8. Profile pictures (avatars). Each person can only write into their own folder avatars/<their id>/.
+-- 8. Profile pictures (avatars). A ready-made picture from the site is stored as 'preset:<name>'.
+-- Each person can only write into their own folder avatars/<their id>/.
 --    The site shrinks the picture to 256×256 (this also removes photo location data) and checks it with
 --    an image-safety model before upload; the server limits size and type.
 alter table public.profiles add column if not exists avatar_url text;
 alter table public.profiles drop constraint if exists profiles_avatar_url_check;
 alter table public.profiles add constraint profiles_avatar_url_check
-  check (avatar_url is null or avatar_url ~ '^https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/avatars/');
+  check (avatar_url is null or avatar_url ~ '^preset:[a-z-]{2,30}$' or avatar_url ~ '^https://[a-z0-9]+\.supabase\.co/storage/v1/object/public/avatars/');
 grant update (username, avatar_url) on public.profiles to authenticated;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)

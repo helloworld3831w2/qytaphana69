@@ -1686,3 +1686,26 @@ body:not(.has-class-lists) .quick .quick-classes{display:none!important}
 .prof-avatar-msg.is-busy{color:var(--accent);font-weight:700}
 .prof-avatar-msg.is-error{color:#a12727;font-weight:700}
 @media (max-width:600px){.profile .prof-head{align-items:flex-start}.prof-avatar{width:72px;height:72px;font-size:30px}}
+
+/* ================= v24 · avatar chooser and viewer ================= */
+button.prof-avatar{border:0;padding:0;cursor:zoom-in;font:800 36px var(--display);color:#fff}
+.prof-avatar-edit{border:0;cursor:pointer;padding:0}
+.prof-avatar-edit:focus-visible,button.prof-avatar:focus-visible{outline:3px solid #f5b40f;outline-offset:3px}
+.av-panel{width:min(620px,100%)}
+.av-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 8px}
+.av-tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px 12px;border:2px solid transparent;border-radius:20px;background:#fff;box-shadow:0 8px 20px -16px rgba(17,21,63,.45);cursor:pointer;font:700 .8rem/1.2 var(--sans);color:var(--accent);text-align:center;transition:transform .2s var(--ease-out),border-color .2s}
+.av-tile:hover{transform:translateY(-3px)}
+.av-tile img{width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 6px 14px -8px rgba(17,21,63,.5)}
+.av-tile.is-on{border-color:#f5b40f;box-shadow:0 0 0 4px rgba(245,180,15,.25)}
+.av-own{border:2px dashed rgba(28,35,112,.25);background:#fffaf4}
+.av-own-ico{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fdf0c8;color:#7a5600}
+.av-own-ico .i{width:30px;height:30px}
+.av-own small{display:block;font-weight:600;color:var(--ink-3);margin-top:2px}
+.av-layer.is-busy .av-grid{opacity:.5;pointer-events:none}
+.av-msg{margin:6px 0 0}
+.av-view{position:fixed;inset:0;z-index:470;display:grid;place-items:center;background:rgba(17,21,63,.7);opacity:0;transition:opacity .22s var(--ease);cursor:zoom-out}
+.av-view.is-open{opacity:1}
+.av-view img{width:min(78vw,420px);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px #fff,0 30px 60px -20px rgba(0,0,0,.6);transform:scale(.85);transition:transform .3s var(--ease-out)}
+.av-view.is-open img{transform:none}
+.av-view-x{position:absolute;top:16px;right:16px;background:#fff}
+@media (max-width:600px){.av-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.av-tile img,.av-own-ico{width:68px;height:68px}}
