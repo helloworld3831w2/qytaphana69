@@ -52,7 +52,7 @@ ru:{
   favAdd:'В избранное',favOn:'В избранном',favAdded:'Добавлено в избранное',favRemoved:'Убрано из избранного',favTitle:'Избранное',favLead:'Книги, которые ты отметил. Список хранится только на этом устройстве.',favEmpty:'Здесь пока пусто. Открой любую книгу и нажми «В избранное».',favRemove:'Убрать',
   rateTitle:'Твоя оценка',rateNote:'Оценка сохраняется только на этом устройстве и никому не отправляется. Общие отзывы появятся, когда школа подключит сервер с модерацией.',rateClear:'Сбросить оценку',rateSaved:n=>`Оценка ${n} из 5 сохранена на этом устройстве`,
   searchPlaceholder:'Название или автор',searchAll:n=>`Все результаты в каталоге · ${n}`,searchEmpty:'Ничего не нашлось. Попробуй написать иначе.',searchTry:'Попробуй',searchHint:'↑↓ — выбрать · Enter — открыть · Esc — закрыть',
-  readerLoading:'Загружаем книгу…',readerNote:'Скачивание на сайте не предусмотрено, но браузер может позволить сохранить открытый документ.',readerMobile:'На некоторых телефонах PDF не показывается внутри страницы. Тогда открой книгу на компьютере или спроси бумажную версию в библиотеке.',readerFailTitle:'Не получилось открыть книгу',readerFail:'Файл не загрузился. Попробуй позже или вернись к карточке книги.',readerNoTextTitle:'Онлайн-версии пока нет',readerNoText:'Электронный текст этой книги ещё не добавлен на сайт. Её можно спросить в библиотеке.',wallTitle:'Обои',wallSub:'Выберите фон для сайта — он сохранится на этом устройстве.',wallNone:'Без обоев',vidEyebrow:'Видео',vidTitle:'Библиотека в кадре',vidPlay:'Смотреть видео',vid1Title:'Детская библиотека — центр воспитания читателя',vid1Sub:'Презентация библиотеки',vid2Title:'Будни и события библиотеки',vid2Sub:'Видео из библиотеки',navClasses:'Списки для класса',quickClassesHint:'Книги от учителей',toCard:'Вернуться к карточке книги',close:'Закрыть',notFound:'Книга не найдена',notFoundText:'Возможно, ссылка устарела. Найди книгу в каталоге.',
+  readerLoading:'Загружаем книгу…',readerNote:'Скачивание на сайте не предусмотрено, но браузер может позволить сохранить открытый документ.',readerMobile:'На некоторых телефонах PDF не показывается внутри страницы. Тогда открой книгу на компьютере или спроси бумажную версию в библиотеке.',readerFailTitle:'Не получилось открыть книгу',readerFail:'Файл не загрузился. Попробуй позже или вернись к карточке книги.',readerNoTextTitle:'Онлайн-версии пока нет',readerNoText:'Электронный текст этой книги ещё не добавлен на сайт. Её можно спросить в библиотеке.',wallTitle:'Обои',wallSub:'Выберите фон для сайта — он сохранится на этом устройстве.',wallNone:'Без обоев',vidEyebrow:'Видео',vidTitle:'Библиотека в кадре',vidPlay:'Смотреть видео',vid1Title:'Детская библиотека — центр воспитания читателя',vid1Sub:'Презентация библиотеки',vid2Title:'Будни и события библиотеки',vid2Sub:'Видео из библиотеки',navClasses:'Списки для класса',navClassesShort:'Списки',quickClassesHint:'Книги от учителей',toCard:'Вернуться к карточке книги',close:'Закрыть',notFound:'Книга не найдена',notFoundText:'Возможно, ссылка устарела. Найди книгу в каталоге.',
   units:n=>plural(n,['книга','книги','книг'])
 },
 kk:{
@@ -102,7 +102,7 @@ kk:{
   favAdd:'Таңдаулыға',favOn:'Таңдаулыда',favAdded:'Таңдаулыға қосылды',favRemoved:'Таңдаулыдан алынды',favTitle:'Таңдаулы',favLead:'Сен белгілеген кітаптар. Тізім тек осы құрылғыда сақталады.',favEmpty:'Әзірге бос. Кез келген кітапты ашып, «Таңдаулыға» батырмасын бас.',favRemove:'Алып тастау',
   rateTitle:'Сенің бағаң',rateNote:'Баға тек осы құрылғыда сақталады және ешкімге жіберілмейді. Ортақ пікірлер мектеп модерациясы бар серверді қосқанда пайда болады.',rateClear:'Бағаны тазарту',rateSaved:n=>`${n}/5 баға осы құрылғыда сақталды`,
   searchPlaceholder:'Атауы немесе авторы',searchAll:n=>`Каталогтағы барлық нәтиже · ${n}`,searchEmpty:'Ештеңе табылмады. Басқаша жазып көр.',searchTry:'Байқап көр',searchHint:'↑↓ — таңдау · Enter — ашу · Esc — жабу',
-  readerLoading:'Кітап жүктелуде…',readerNote:'Сайтта жүктеп алу қарастырылмаған, бірақ браузер ашылған құжатты сақтауға рұқсат беруі мүмкін.',readerMobile:'Кейбір телефондарда PDF бет ішінде көрсетілмейді. Онда кітапты компьютерден аш немесе кітапханадан қағаз нұсқасын сұра.',readerFailTitle:'Кітап ашылмады',readerFail:'Файл жүктелмеді. Кейінірек көр немесе кітап парақшасына орал.',readerNoTextTitle:'Онлайн нұсқасы әзірге жоқ',readerNoText:'Бұл кітаптың электрондық мәтіні сайтқа әлі қосылмаған. Оны кітапханадан сұрауға болады.',wallTitle:'Тұсқағаз',wallSub:'Сайтқа фон таңдаңыз — ол осы құрылғыда сақталады.',wallNone:'Тұсқағазсыз',vidEyebrow:'Бейне',vidTitle:'Кітапхана кадрда',vidPlay:'Бейнені көру',vid1Title:'Балалар кітапханасы — оқырман тәрбиесінің орталығы',vid1Sub:'Кітапхана таныстырылымы',vid2Title:'Кітапхана күнделігі мен шаралары',vid2Sub:'Кітапханадан бейне',navClasses:'Сыныпқа тізімдер',quickClassesHint:'Мұғалімдерден кітаптар',toCard:'Кітап парақшасына оралу',close:'Жабу',notFound:'Кітап табылмады',notFoundText:'Сілтеме ескірген болуы мүмкін. Кітапты каталогтан ізде.',
+  readerLoading:'Кітап жүктелуде…',readerNote:'Сайтта жүктеп алу қарастырылмаған, бірақ браузер ашылған құжатты сақтауға рұқсат беруі мүмкін.',readerMobile:'Кейбір телефондарда PDF бет ішінде көрсетілмейді. Онда кітапты компьютерден аш немесе кітапханадан қағаз нұсқасын сұра.',readerFailTitle:'Кітап ашылмады',readerFail:'Файл жүктелмеді. Кейінірек көр немесе кітап парақшасына орал.',readerNoTextTitle:'Онлайн нұсқасы әзірге жоқ',readerNoText:'Бұл кітаптың электрондық мәтіні сайтқа әлі қосылмаған. Оны кітапханадан сұрауға болады.',wallTitle:'Тұсқағаз',wallSub:'Сайтқа фон таңдаңыз — ол осы құрылғыда сақталады.',wallNone:'Тұсқағазсыз',vidEyebrow:'Бейне',vidTitle:'Кітапхана кадрда',vidPlay:'Бейнені көру',vid1Title:'Балалар кітапханасы — оқырман тәрбиесінің орталығы',vid1Sub:'Кітапхана таныстырылымы',vid2Title:'Кітапхана күнделігі мен шаралары',vid2Sub:'Кітапханадан бейне',navClasses:'Сыныпқа тізімдер',navClassesShort:'Тізімдер',quickClassesHint:'Мұғалімдерден кітаптар',toCard:'Кітап парақшасына оралу',close:'Жабу',notFound:'Кітап табылмады',notFoundText:'Сілтеме ескірген болуы мүмкін. Кітапты каталогтан ізде.',
   units:()=> 'кітап'
 },
 en:{
@@ -152,7 +152,7 @@ en:{
   favAdd:'Add to favourites',favOn:'In favourites',favAdded:'Added to favourites',favRemoved:'Removed from favourites',favTitle:'Favourites',favLead:'Books you saved. The list is stored only on this device.',favEmpty:'Nothing here yet. Open any book and press “Add to favourites”.',favRemove:'Remove',
   rateTitle:'Your rating',rateNote:'Your rating is saved only on this device and is not sent anywhere. Shared reviews will appear once the school connects a moderated server.',rateClear:'Clear rating',rateSaved:n=>`Rating ${n}/5 saved on this device`,
   searchPlaceholder:'Title or author',searchAll:n=>`All results in the catalog · ${n}`,searchEmpty:'Nothing found. Try spelling it differently.',searchTry:'Try',searchHint:'↑↓ to select · Enter to open · Esc to close',
-  readerLoading:'Loading the book…',readerNote:'The site has no download button, but your browser may still let you save the open document.',readerMobile:'Some phones can’t show PDFs inside a page. If so, open the book on a computer or ask for the paper copy in the library.',readerFailTitle:'The book couldn’t be opened',readerFail:'The file didn’t load. Try again later or go back to the book page.',readerNoTextTitle:'No online version yet',readerNoText:'The digital text of this book hasn’t been added to the site yet. You can ask for it in the library.',wallTitle:'Wallpaper',wallSub:'Pick a background for the site — it is saved on this device.',wallNone:'No wallpaper',vidEyebrow:'Video',vidTitle:'The library on camera',vidPlay:'Play video',vid1Title:'The children’s library — where readers grow',vid1Sub:'Library presentation',vid2Title:'Everyday life and events in the library',vid2Sub:'Video from the library',navClasses:'Class lists',quickClassesHint:'Books from teachers',toCard:'Back to the book page',close:'Close',notFound:'Book not found',notFoundText:'The link may be outdated. Find the book in the catalog.',
+  readerLoading:'Loading the book…',readerNote:'The site has no download button, but your browser may still let you save the open document.',readerMobile:'Some phones can’t show PDFs inside a page. If so, open the book on a computer or ask for the paper copy in the library.',readerFailTitle:'The book couldn’t be opened',readerFail:'The file didn’t load. Try again later or go back to the book page.',readerNoTextTitle:'No online version yet',readerNoText:'The digital text of this book hasn’t been added to the site yet. You can ask for it in the library.',wallTitle:'Wallpaper',wallSub:'Pick a background for the site — it is saved on this device.',wallNone:'No wallpaper',vidEyebrow:'Video',vidTitle:'The library on camera',vidPlay:'Play video',vid1Title:'The children’s library — where readers grow',vid1Sub:'Library presentation',vid2Title:'Everyday life and events in the library',vid2Sub:'Video from the library',navClasses:'Class lists',navClassesShort:'Lists',quickClassesHint:'Books from teachers',toCard:'Back to the book page',close:'Close',notFound:'Book not found',notFoundText:'The link may be outdated. Find the book in the catalog.',
   units:n=>n===1?'book':'books'
 }};
 function plural(n,f){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b>1&&b<5)return f[1];if(b===1)return f[0];return f[2];}
@@ -771,10 +771,10 @@ function renderPath(level){
     <div class="path-stats"><span><i class="dot is-open"></i><b>${schoolItems.length}</b> ${t('pathStatFund')}</span><span><b>${onlineItems.length}</b> ${t('pathStatOnline')}</span><span><b>4</b> ${t('pathStatLevels')}</span></div>
     <section class="path-scene" aria-label="${esc(t('pathTitle'))}">
       <div class="path-sun" aria-hidden="true"></div>
-      <svg class="path-hills" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 60 380 150 620 100S1000 40 1200 90V160H0z" fill="#cfe1b9"/><path d="M0 140C260 100 470 160 700 130S1050 100 1200 125V160H0z" fill="#bcd5a2"/></svg>
+      <svg class="path-hills" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 60 380 150 620 100S1000 40 1200 90V160H0z" fill="#f8e6bd"/><path d="M0 140C260 100 470 160 700 130S1050 100 1200 125V160H0z" fill="#f3d79a"/></svg>
       <svg class="path-road" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M120 110C520 90 880 150 820 260S170 330 200 470 860 520 840 650 150 720 180 860 520 960 600 950"/><path class="path-road-in" d="M120 110C520 90 880 150 820 260S170 330 200 470 860 520 840 650 150 720 180 860 520 960 600 950"/></svg>
-      <svg class="path-deco path-books" viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="62" width="100" height="20" rx="4" fill="#9c6b45"/><rect x="18" y="42" width="92" height="20" rx="4" fill="#f2cf63" transform="rotate(-3 64 52)"/><rect x="14" y="22" width="90" height="20" rx="4" fill="#5f8f5a" transform="rotate(2 59 32)"/></svg>
-      <svg class="path-deco path-tree" viewBox="0 0 100 150" aria-hidden="true"><rect x="45" y="80" width="10" height="66" rx="5" fill="#8b5e3c"/><circle cx="50" cy="62" r="34" fill="#9cc07f"/><circle cx="66" cy="38" r="22" fill="#7fa866"/></svg>
+      <svg class="path-deco path-books" viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="62" width="100" height="20" rx="4" fill="#9c6b45"/><rect x="18" y="42" width="92" height="20" rx="4" fill="#f2cf63" transform="rotate(-3 64 52)"/><rect x="14" y="22" width="90" height="20" rx="4" fill="#1c2370" transform="rotate(2 59 32)"/></svg>
+      <svg class="path-deco path-tree" viewBox="0 0 100 150" aria-hidden="true"><rect x="45" y="80" width="10" height="66" rx="5" fill="#8b5e3c"/><circle cx="50" cy="62" r="34" fill="#f0c96a"/><circle cx="66" cy="38" r="22" fill="#e0b04a"/></svg>
       <div class="path-stops">${LEVELS.map(stop).join('')}</div>
       <p class="path-hint">${icon('external')}<span>${t('pathHint')}</span></p>
     </section>
@@ -883,7 +883,7 @@ function openReader(b,startFile){
   tryAt(0);
 }
 function closeReader(instant=false){
-  if(!reader)return;if(!instant&&Object.keys(store.json('kitaphana-history',{})).length)setTimeout(()=>askAccount(t('askRead')),350);try{reader.__pdfCleanup?.();reader.__pdfTask?.destroy?.();if(!reader.__pdfCleanup)reader.__pdfWorker?.();}catch{}if(typeof wsState!=='undefined')wsState=null;const el=reader;reader=null;document.body.classList.remove('no-scroll');
+  if(!reader)return;if(!instant&&Object.keys(store.json('kitaphana-history',{})).length)setTimeout(()=>askAccount(t('askRead')),350);try{reader.__pdfCleanup?.();reader.__pdfTask?.destroy?.();if(!reader.__pdfCleanup)reader.__pdfWorker?.();}catch{}if(typeof wsState!=='undefined')wsState=null;const el=reader;reader=null;unlockScroll();
   if(instant||reduced.matches)el.remove();else{el.classList.remove('is-open');setTimeout(()=>el.remove(),200);}
   readerReturn?.focus?.();
 }
@@ -1220,7 +1220,9 @@ function openEmbedReader(b){
 const layer=$('#searchLayer'),gInput=$('#globalSearch'),gBody=$('#searchBody');
 let searchSel=0,searchReturn=null;
 function openSearch(prefill=''){searchReturn=document.activeElement;layer.hidden=false;document.body.classList.add('no-scroll');gInput.value=prefill;renderSearch();requestAnimationFrame(()=>{layer.classList.add('is-open');gInput.focus();});}
-function closeSearch(){if(layer.hidden)return;layer.classList.remove('is-open');document.body.classList.remove('no-scroll');setTimeout(()=>{if(!layer.classList.contains('is-open'))layer.hidden=true;},reduced.matches?0:180);searchReturn?.focus?.();}
+/* the page scrolls again only when no reader, dialog or search is still open */
+function unlockScroll(){if(reader||authEl||wallEl||layer.classList.contains('is-open'))return;document.body.classList.remove('no-scroll');}
+function closeSearch(){if(layer.hidden)return;layer.classList.remove('is-open');unlockScroll();setTimeout(()=>{if(!layer.classList.contains('is-open'))layer.hidden=true;},reduced.matches?0:180);searchReturn?.focus?.();}
 const searchRow=(b,i)=>`<li><a href="#/book/${b.id}" data-book="${b.id}" data-idx="${i}" class="sr">${coverHTML(b,{size:'is-xxs'})}<span class="sr-text"><b>${esc(b.title)}</b><small>${esc(b.author||subName(b.group))}</small></span>${statusHTML(b)}</a></li>`;
 function renderSearch(){
   const q=gInput.value.trim();searchSel=0;
@@ -1333,7 +1335,7 @@ $('#acctBtn')?.addEventListener('click',()=>{if(Account.user)location.hash='#/pr
 
 /* ---------- sign in / sign up dialog ---------- */
 let authEl=null;
-function closeAuth(){if(!authEl)return;const el=authEl;authEl=null;el.classList.remove('is-open');setTimeout(()=>el.remove(),200);document.body.classList.remove('no-scroll');}
+function closeAuth(){if(!authEl)return;const el=authEl;authEl=null;el.classList.remove('is-open');setTimeout(()=>el.remove(),200);unlockScroll();}
 function openAuth(mode,reason){
   closeAuth();
   const el=document.createElement('div');el.className='auth-layer';
@@ -1880,6 +1882,7 @@ function showView(r){
   $$('.view').forEach(v=>v.hidden=v.dataset.view!==r.name);
   const navKey=r.name==='home'?r.anchor:r.name==='book'?'catalog':r.name==='collection'?'collections':r.name;
   $$('[data-nav]').forEach(a=>{const on=a.dataset.nav===navKey;a.classList.toggle('is-current',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  syncMtabs();
   if(r.name==='catalog'){readFilters(r.params);renderCatalog(false);document.title=`${t('catTitle')} — qytaphana69`;}
   else if(r.name==='book')renderBook(r.arg);
   else if(r.name==='collections')renderCollectionsPage();
@@ -1892,9 +1895,11 @@ function showView(r){
   else if(r.name==='teacher')renderTeacher(r.arg,r.params);
   else document.title='qytaphana69 — '+t('brandSub').toLowerCase();
 }
+/* phones: keep the current section tab in view in the strip under the header */
+function syncMtabs(){const bar=document.querySelector('.m-tabs');const on=bar&&bar.querySelector('.is-current');if(!on||bar.scrollWidth<=bar.clientWidth)return;bar.scrollTo({left:on.offsetLeft-(bar.clientWidth-on.offsetWidth)/2,behavior:reduced.matches?'auto':'smooth'});}
 /* the menu follows the reader while scrolling the home page: news → marathon → about */
 const SPY_IDS=['picker','news','marathon','about'];
-function setNav(key){$$('[data-nav]').forEach(x=>{const on=x.dataset.nav===key;x.classList.toggle('is-current',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});}
+function setNav(key){$$('[data-nav]').forEach(x=>{const on=x.dataset.nav===key;x.classList.toggle('is-current',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});syncMtabs();}
 let spyF=0;
 function scrollSpy(){
   spyF=0;
@@ -2114,7 +2119,7 @@ function applyWall(id){
 }
 applyWall(store.get(WALL_KEY,''));
 let wallEl=null;
-function closeWalls(){if(!wallEl)return;const el=wallEl;wallEl=null;el.classList.remove('is-open');setTimeout(()=>el.remove(),200);document.body.classList.remove('no-scroll');$('#wallBtn')?.focus();}
+function closeWalls(){if(!wallEl)return;const el=wallEl;wallEl=null;el.classList.remove('is-open');setTimeout(()=>el.remove(),200);unlockScroll();$('#wallBtn')?.focus();}
 function openWalls(){
   closeWalls();
   const cur=store.get(WALL_KEY,'');
