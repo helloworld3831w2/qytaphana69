@@ -84,7 +84,7 @@
           <button type="button" data-lang="ru">RU</button><button type="button" data-lang="kk">KZ</button><button type="button" data-lang="en">EN</button>
         </div>
         <button class="icon-btn search-trigger" type="button" data-open-search aria-label="Поиск" data-i18n-aria="search"><svg class="i"><use href="#i-search"/></svg></button>
-        <button class="icon-btn wall-btn" type="button" id="wallBtn" aria-label="Обои" data-i18n-aria="wallTitle"><svg class="i"><use href="#i-image"/></svg></button>
+        <button class="icon-btn wall-btn" type="button" id="wallBtn" aria-label="Оформление" data-i18n-aria="modeTitle"><svg class="i"><use href="#i-image"/></svg></button>
         <button class="icon-btn acct-btn" type="button" id="acctBtn" aria-label="Войти"><svg class="i"><use href="#i-user"/></svg></button>
         <a class="icon-btn fav-link" href="#/favorites" aria-label="Избранное" data-i18n-aria="favTitle"><svg class="i"><use href="#i-bookmark"/></svg><span class="fav-count" id="favCount" hidden>0</span></a>
         <button class="icon-btn menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Меню" data-i18n-aria="menu"><svg class="i"><use href="#i-menu"/></svg></button>
@@ -122,6 +122,13 @@
               <a class="mk-cat" href="#/catalog?s=V"><svg class="i"><use href="#i-cap"/></svg><span data-i18n="mkCatEdu">Учебная</span></a>
               <a class="mk-cat" href="#/catalog?s=III"><svg class="i"><use href="#i-flask"/></svg><span data-i18n="mkCatSci">Научная</span></a>
               <a class="mk-cat" href="#/catalog?genre=historical"><svg class="i"><use href="#i-columns"/></svg><span data-i18n="mkCatHist">История</span></a>
+            </div>
+            <div class="mk-mode hero-in" style="--d:4" role="group" aria-label="Версия сайта" data-i18n-aria="modeChoose">
+              <p class="mk-mode-label" data-i18n="modeChoose">Выберите версию сайта</p>
+              <div class="mk-mode-row">
+                <button type="button" class="mk-mode-btn" data-mode="kids" data-enter><svg class="i"><use href="#i-star"/></svg><span><b data-i18n="modeKids">Детская версия</b><small data-i18n="modeKidsSub">Яркие обои и весёлое оформление</small></span></button>
+                <button type="button" class="mk-mode-btn" data-mode="adult" data-enter><svg class="i"><use href="#i-columns"/></svg><span><b data-i18n="modeAdult">Взрослая версия</b><small data-i18n="modeAdultSub">Строго и спокойно, без обоев</small></span></button>
+              </div>
             </div>
           </div>
           <a class="mk-art" href="#/" aria-label="Кемел Ақышев — открыть библиотеку" data-i18n-aria="introHint">
