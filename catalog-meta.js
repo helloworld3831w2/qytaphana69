@@ -218,7 +218,29 @@ window.CATALOG_META = {
   library: {
     hours: [['09:00','17:00'],['09:00','17:00'],['09:00','17:00'],['09:00','17:00'],['09:00','17:00'],null,null],
     cleaningDay: 'last',   // the last day of each month the library is closed for cleaning
-    rules: null, contacts: null, librarian: null
+    /* rules for readers, taken from the library regulations (Кітапхана ережесі, points 1.2, 3.9, 3.10, 3.18, 4.11, 5.1.3) */
+    rules: {
+      kk:['Кітапхана қоры мектеп әкімшілігіне, ұстаздарға, оқушылар мен ата-аналарға еркін қолжетімді.',
+          'Кітапхана абонемент және оқу залы арқылы қызмет көрсетеді.',
+          'Кітапханашы ақпаратты таңдау мен іздеуге кеңес беріп, көмектеседі.',
+          'Кітап көрмелері, кітап талқылау, оқырман конференциялары, әдеби кештер мен викториналар өтеді.',
+          'Айына бір рет санитариялық күн өтеді — бұл күні кітапхана оқырмандарға қызмет көрсетпейді.',
+          'Кітапханаға келтірілген залал кітапхананы пайдалану қағидаларына сәйкес өтеледі.'],
+      ru:['Фонд библиотеки открыт для администрации школы, учителей, учеников и родителей.',
+          'Библиотека работает как абонемент (книги на дом) и читальный зал.',
+          'Библиотекарь помогает подобрать и найти нужную информацию.',
+          'Проходят книжные выставки, обсуждения книг, читательские конференции, литературные вечера и викторины.',
+          'Раз в месяц — санитарный день: в этот день библиотека не обслуживает читателей.',
+          'Ущерб, причинённый библиотеке, возмещается по правилам пользования библиотекой.'],
+      en:['The collection is open to the school administration, teachers, students and parents.',
+          'The library lends books to take home and has a reading room.',
+          'The librarian helps you choose and find the information you need.',
+          'There are book exhibitions, book discussions, reader conferences, literary evenings and quizzes.',
+          'Once a month there is a cleaning day when the library does not serve readers.',
+          'Damage to library property is compensated according to the library rules.']
+    },
+    contacts: {phone:'8 707 487 23 09', email:'zul89zul1989@gmail.com'},
+    librarian: {name:'Серғали Жұлдызхан', role:{kk:'Кітапхана меңгерушісі',ru:'Руководитель библиотеки',en:'Head of the library'}}
   },
 
   /* «О библиотеке» as a tree: the library at the top, seven branches below.
