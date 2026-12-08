@@ -1,0 +1,75 @@
+/* ===== Блок «Путь к знаниям» (qytaphana69) =====
+   Использует переменные сайта из styles.css: --bg, --ink, --accent, --gold, --line, --sans …
+   Все классы начинаются с pk-. Подпись карточки — .pk-caption (на сайте .pk-label уже занят блоком «Что почитать?»). */
+
+.pk {
+  padding-block: clamp(48px, 6vw, 88px);
+  font-family: var(--sans, 'Manrope', system-ui, sans-serif);
+  color: var(--ink, #141a2e);
+}
+.pk-inner { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 48px); }
+
+/* Заголовок */
+.pk-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 32px; }
+.pk-kicker { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3, #767c8c); }
+.pk-title {
+  margin: 0; font-family: var(--display, var(--sans, 'Manrope', sans-serif));
+  font-size: clamp(48px, 7vw, 88px); line-height: .95; font-weight: 800; letter-spacing: -.035em;
+  text-transform: uppercase; color: var(--accent, #1b2a5c);
+}
+.pk-wave { display: block; width: min(600px, 100%); height: 34px; margin-top: 6px; }
+.pk-wave path { fill: none; stroke: var(--gold, #e9a90f); stroke-width: 7; stroke-linecap: round; }
+.pk-aside { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
+.pk-lead { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-2, #434a5e); }
+.pk-pills { display: flex; flex-wrap: wrap; gap: 12px; }
+.pk-pill {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: 999px;
+  background: var(--accent-tint, #e5e9f4); color: var(--accent, #1b2a5c);
+  font-size: 15px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: .02em;
+  transition: background .2s, color .2s;
+}
+.pk-pill:hover, .pk-pill.is-primary { background: var(--accent, #1b2a5c); color: var(--on-accent, #fff); }
+.pk-pill.is-primary:hover { background: var(--accent-2, #273b7c); }
+.pk-pill:focus-visible { outline: 3px solid var(--gold, #e9a90f); outline-offset: 3px; }
+
+/* Фото в трёх арочных окнах + бегущие карточки */
+.pk-body { display: flex; flex-wrap: wrap; gap: 36px; }
+.pk-photo {
+  flex: 1 1 520px; min-width: 0; height: 590px; margin: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+}
+.pk-photo span {
+  background: #c9a26b url("assets/photos/library.jpg") no-repeat;
+  background-size: 318% auto;
+}
+.pk-photo span:nth-child(1) { border-radius: 52px 110px 60px 57px; background-position: 0% 64%; }
+.pk-photo span:nth-child(2) { border-radius: 110px 110px 0 110px; background-position: 50% 64%; }
+.pk-photo span:nth-child(3) { border-radius: 110px 0 60px 110px; background-position: 100% 64%; }
+
+.pk-roll { flex: 1 1 520px; min-width: 0; overflow: hidden; padding-bottom: 24px; }
+.pk-track { display: flex; gap: 16px; width: max-content; padding-right: 16px; margin: 0; list-style: none; padding-left: 0;
+  animation: pk-roll 45s linear infinite; }
+@keyframes pk-roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.pk-card {
+  position: relative; overflow: hidden; flex: none; width: 205px; min-height: 590px; box-sizing: border-box;
+  padding: 40px 24px 30px; border-radius: 30px; display: flex; flex-direction: column;
+  background: var(--white, #fff);
+  box-shadow: 0 8px 24px rgba(23, 32, 77, .09);
+}
+.pk-num { position: absolute; top: 12px; right: 14px; font-size: 96px; font-weight: 800; line-height: 1; color: var(--paper, #f4efe6); }
+.pk-value { position: relative; margin-top: 44px; font-size: 56px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--accent, #1b2a5c); }
+.pk-bar { width: 53px; height: 5px; border-radius: 3px; background: var(--gold, #e9a90f); margin: 22px 0 26px; }
+.pk-caption { font-size: 21px; line-height: 1.35; color: var(--ink, #141a2e); }
+.pk-tag { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line, #e9e2d5); font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--ink-3, #767c8c); }
+
+@media (max-width: 700px) {
+  .pk-photo { height: 420px; gap: 8px; }
+  .pk-photo span:nth-child(n) { border-radius: 60px 60px 24px 24px; background-position-y: 80%; }
+  .pk-card { min-height: 420px; }
+}
+/* Для тех, у кого в системе включено «уменьшить движение», карточки стоят на месте и листаются пальцем */
+@media (prefers-reduced-motion: reduce) {
+  .pk-track { animation: none; }
+  .pk-roll { overflow-x: auto; }
+}

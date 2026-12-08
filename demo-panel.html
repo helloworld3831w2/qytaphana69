@@ -23,6 +23,7 @@
   <!-- fonts are stored in the site (vendor/fonts) so it looks right without internet -->
   <link href="vendor/fonts/fonts.css" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="put-k-znaniyam.css" />
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="demo/demo.css">
   <meta name="robots" content="noindex">
@@ -136,6 +137,47 @@
             <img src="assets/mockup/hero-book.png" alt="" width="1104" height="944" fetchpriority="high" />
             <span class="mk-hint"><svg class="i"><use href="#i-book"/></svg><span data-i18n="introHint">Нажми на книгу, чтобы открыть библиотеку</span></span>
           </a>
+        </div>
+      </section>
+      <!-- ===== Блок «Путь к знаниям» (put-k-znaniyam.css). Цифры в карточках вписаны вручную — при изменении фонда
+           обновите их в обеих копиях карточек (вторые 5 — копия для бесшовной прокрутки). ===== -->
+      <section class="pk" aria-labelledby="pkTitle">
+        <div class="pk-inner">
+          <div class="pk-head">
+            <div>
+              <p class="pk-kicker" data-i18n="mkSub">Мир книг и открытий</p>
+              <h2 class="pk-title" id="pkTitle" data-i18n="pkTitle">Путь<br>к знаниям</h2>
+              <svg class="pk-wave" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22 C126 0 211 39 321 20 S496 8 596 26"/></svg>
+            </div>
+            <div class="pk-aside">
+              <p class="pk-lead" data-i18n="pkLead">Библиотека мектеп-гимназии №69 имени Кемеля Акишева: книги фонда, чтение онлайн, буккроссинг и литературные встречи.</p>
+              <div class="pk-pills">
+                <a class="pk-pill is-primary" href="#/catalog" data-i18n="navCatalog">Каталог</a>
+                <a class="pk-pill" href="#/news" data-i18n="navNews">Новости</a>
+                <a class="pk-pill" href="#/about" data-i18n="navAbout">О библиотеке</a>
+              </div>
+            </div>
+          </div>
+          <div class="pk-body">
+            <figure class="pk-photo" role="img" aria-label="Библиотека школы: стена с надписью, витрина с книгами и пуфы с казахским орнаментом" data-i18n-aria="pkPhotoAria">
+              <span></span><span></span><span></span>
+            </figure>
+            <div class="pk-roll">
+              <ul class="pk-track">
+                <li class="pk-card"><span class="pk-num" aria-hidden="true">01</span><span class="pk-value">67</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC1">Книг<br>в школьном<br>фонде</span><span class="pk-tag" data-i18n="pkT1">ЕСТЬ В БИБЛИОТЕКЕ</span></li>
+                <li class="pk-card"><span class="pk-num" aria-hidden="true">02</span><span class="pk-value">52</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC2">Онлайн-<br>книги</span><span class="pk-tag" data-i18n="pkT2">ЧИТАЙ НА САЙТЕ</span></li>
+                <li class="pk-card"><span class="pk-num" aria-hidden="true">03</span><span class="pk-value">14</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC3">Цифровых<br>ресурсов</span><span class="pk-tag" data-i18n="pkT3">УЧИМСЯ И РАСТЁМ</span></li>
+                <li class="pk-card"><span class="pk-num" aria-hidden="true">04</span><span class="pk-value">133</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC4">Книги<br>в каталоге</span><span class="pk-tag" data-i18n="pkT4">НАЙДИ СВОЮ КНИГУ</span></li>
+                <li class="pk-card"><span class="pk-num" aria-hidden="true">05</span><span class="pk-value">5</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC5">Разделов<br>библиотеки</span><span class="pk-tag" data-i18n="pkT5">ОТ СКАЗОК ДО УЧЕБНИКОВ</span></li>
+                <!-- копия тех же 5 карточек для бесшовной прокрутки, скрыта от экранных дикторов -->
+                <li class="pk-card" aria-hidden="true"><span class="pk-num">01</span><span class="pk-value">67</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC1">Книг<br>в школьном<br>фонде</span><span class="pk-tag" data-i18n="pkT1">ЕСТЬ В БИБЛИОТЕКЕ</span></li>
+                <li class="pk-card" aria-hidden="true"><span class="pk-num">02</span><span class="pk-value">52</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC2">Онлайн-<br>книги</span><span class="pk-tag" data-i18n="pkT2">ЧИТАЙ НА САЙТЕ</span></li>
+                <li class="pk-card" aria-hidden="true"><span class="pk-num">03</span><span class="pk-value">14</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC3">Цифровых<br>ресурсов</span><span class="pk-tag" data-i18n="pkT3">УЧИМСЯ И РАСТЁМ</span></li>
+                <li class="pk-card" aria-hidden="true"><span class="pk-num">04</span><span class="pk-value">133</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC4">Книги<br>в каталоге</span><span class="pk-tag" data-i18n="pkT4">НАЙДИ СВОЮ КНИГУ</span></li>
+                <li class="pk-card" aria-hidden="true"><span class="pk-num">05</span><span class="pk-value">5</span><span class="pk-bar"></span><span class="pk-caption" data-i18n="pkC5">Разделов<br>библиотеки</span><span class="pk-tag" data-i18n="pkT5">ОТ СКАЗОК ДО УЧЕБНИКОВ</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
