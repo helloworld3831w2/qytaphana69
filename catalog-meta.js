@@ -213,7 +213,60 @@ window.CATALOG_META = {
        rules: {ru:['Книги выдаются на 14 дней.', '…'], kk:[…], en:[…]}
        contacts: {room:'2 этаж, каб. 201', phone:'+7 …', email:'library@…'}
        librarian: {name:'…', role:{ru:'Библиотекарь',kk:'Кітапханашы',en:'Librarian'}} */
-  library: { hours: null, rules: null, contacts: null, librarian: null },
+  /* About the library. Hours come from the school: Mon–Fri 9:00–17:00, Sat–Sun closed,
+     the last day of every month is a cleaning day (the library is closed). */
+  library: {
+    hours: [['09:00','17:00'],['09:00','17:00'],['09:00','17:00'],['09:00','17:00'],['09:00','17:00'],null,null],
+    cleaningDay: 'last',   // the last day of each month the library is closed for cleaning
+    rules: null, contacts: null, librarian: null
+  },
+
+  /* «О библиотеке» as a tree: the library at the top, seven branches below.
+     Each branch has a short intro; photos and videos say which branches they belong to.
+     Instagram videos load only when someone presses «Смотреть». Add new items freely. */
+  aboutBranches: [
+    {id:'school',  icon:'columns',  name:'Мектеп',            sub:{ru:'Школа',en:'School'},
+      text:{ru:'Мектеп-гимназия №69 имени Кемеля Акишева в Астане. Здесь проходят встречи с писателями, актёрами и интересными людьми.',kk:'Астанадағы Кемел Ақышев атындағы №69 мектеп-гимназия. Мұнда жазушылармен, актерлермен және қызықты адамдармен кездесулер өтеді.',en:'Kemel Akishev School-Gymnasium No. 69 in Astana. It hosts meetings with writers, actors and other interesting guests.'}},
+    {id:'teacher', icon:'cap',      name:'Ұстаз',             sub:{ru:'Учитель',en:'Teachers'},
+      text:{ru:'Встречи и тренинги для учителей: в проекте Kemel Talks педагоги делятся опытом и вдохновением.',kk:'Мұғалімдерге арналған кездесулер мен тренингтер: Kemel Talks жобасында педагогтар тәжірибесі мен шабытымен бөліседі.',en:'Meetings and trainings for teachers: in Kemel Talks educators share experience and inspiration.'}},
+    {id:'student', icon:'star',     name:'Оқушы',             sub:{ru:'Ученик',en:'Students'},
+      text:{ru:'Для учеников — квизы по прочитанным книгам и встречи с авторами.',kk:'Оқушыларға — оқылған кітаптар бойынша квиздер мен авторлармен кездесулер.',en:'For students — quizzes on the books they read and meetings with authors.'}},
+    {id:'library', icon:'book',     name:'Кітапхана',         sub:{ru:'Библиотека',en:'Library'},
+      text:{ru:'Книги фонда, чтение онлайн, буккроссинг и литературные встречи.',kk:'Қордағы кітаптар, онлайн оқу, буккроссинг және әдеби кездесулер.',en:'The collection, online reading, book-crossing and literary meetings.'}},
+    {id:'kemel',   icon:'bookmark', name:'Кемел ұстаз',       sub:{ru:'Клуб чтения учителей',en:'Teachers’ reading club'},
+      text:{ru:'Клуб чтения учителей школы: вместе читают и обсуждают книги, например «Өзбекәлі және мәдени майдан».',kk:'Мектеп ұстаздарының оқырмандар клубы: кітаптарды бірге оқып, талқылайды, мысалы, «Өзбекәлі және мәдени майдан».',en:'The school’s reading club for teachers: they read and discuss books together, such as «Өзбекәлі және мәдени майдан».'},
+      link:'https://www.instagram.com/kemelustazz/'},
+    {id:'nation',  icon:'stack',    name:'Кітап оқитын ұлт',  sub:{ru:'Читающая нация',en:'Reading Nation'},
+      text:{ru:'Школа участвует в проекте «Кітап оқитын ұлт»: квизы, семейные книжные вечера, буккроссинг.',kk:'Мектеп «Кітап оқитын ұлт» жобасына қатысады: квиздер, отбасылық кітап кештері, буккроссинг.',en:'The school takes part in the «Кітап оқитын ұлт» project: quizzes, family book evenings, book-crossing.'}},
+    {id:'parents', icon:'user',     name:'Ата-аналар',        sub:{ru:'Родители',en:'Parents'},
+      text:{ru:'Семейные книжные вечера: родители и дети читают и обсуждают книги одной командой.',kk:'Отбасылық кітап кештері: ата-ана мен бала кітапты бір команда болып оқып, талқылайды.',en:'Family book evenings: parents and children read and discuss books as one team.'}}
+  ],
+  aboutMedia: [
+    {type:'reel', id:'DfkO3ARgzF0', by:'tolegenova.banu', branches:['school'],
+      title:{ru:'«Бүгінгі қонақ – ертеңгі шабыт беруші»: актёры театра им. Ә. Мамбетова',kk:'«Бүгінгі қонақ – ертеңгі шабыт беруші»: Ә. Мәмбетов театрының актерлері',en:'«Бүгінгі қонақ – ертеңгі шабыт беруші»: actors of the Mambetov theatre'}},
+    {type:'photo', src:'assets/events/theatre-meeting.jpg', branches:['school'],
+      title:{ru:'Встреча «Бүгінгі қонақ – ертеңгі шабыт беруші»',kk:'«Бүгінгі қонақ – ертеңгі шабыт беруші» кездесуі',en:'The meeting «Бүгінгі қонақ – ертеңгі шабыт беруші»'}},
+    {type:'photo', src:'assets/events/teachers-and-guests.jpg', branches:['school','teacher'],
+      title:{ru:'Учителя и гости встречи',kk:'Ұстаздар мен кездесу қонақтары',en:'Teachers and guests of the meeting'}},
+    {type:'reel', id:'DXo8ARnAu92', by:'kemelustazz', branches:['teacher'],
+      title:{ru:'Kemel Talks: «Позитивті мұғалім» — педагог-тренер Саят Ибраимов',kk:'Kemel Talks: «Позитивті мұғалім» — педагог-тренер Саят Ибраимов',en:'Kemel Talks: «Позитивті мұғалім» — teacher trainer Sayat Ibraimov'}},
+    {type:'photo', src:'assets/events/ulan-erkinbay-meeting.jpg', branches:['student'],
+      title:{ru:'Гость — Ұлан Еркінбай: «ЖИ мен кітаптың қақтығысы»',kk:'Қонақ — Ұлан Еркінбай: «ЖИ мен кітаптың қақтығысы»',en:'Guest Ulan Yerkinbay: «ЖИ мен кітаптың қақтығысы» (AI and the book)'}},
+    {type:'reel', id:'DgXwuJMivva', by:'kemelustazz', branches:['student','nation'],
+      title:{ru:'Квиз для 9–10 классов по «Қарғын» Дулата Исабекова',kk:'9–10 сыныптарға Дулат Исабековтің «Қарғын» шығармасы бойынша QUIZ',en:'A quiz for grades 9–10 on Dulat Issabekov’s «Қарғын»'}},
+    {type:'reel', id:'De3awd3CJEe', by:'kemelustazz', branches:['library','nation'],
+      title:{ru:'«Саған кітап арнаймын»: буккроссинг с молодым писателем',kk:'«Саған кітап арнаймын»: жас жазушымен bookcrossing',en:'«Саған кітап арнаймын»: book-crossing with a young writer'}},
+    {type:'reel', id:'DXhFKMkgrFt', by:'kemelustazz', branches:['library'],
+      title:{ru:'«Әдебиет – адам жанының айнасы»: встреча с поэтами и писателями',kk:'«Әдебиет – адам жанының айнасы»: ақын-жазушылармен кездесу',en:'«Әдебиет – адам жанының айнасы»: meeting poets and writers'}},
+    {type:'reel', id:'DWaOxwpiARS', by:'sanjarkerimbay', branches:['kemel'],
+      title:{ru:'Санжар Керімбай в гостях у клуба «Кемел ұстаз»',kk:'Санжар Керімбай «Кемел ұстаз» клубында',en:'Sanzhar Kerimbay visits the «Кемел ұстаз» club'}},
+    {type:'reel', id:'DVOF1_8AkfD', by:'kemelustazz', branches:['kemel'],
+      title:{ru:'«Өзбекәлі және мәдени майдан»: обсуждение с коллективом школы',kk:'«Өзбекәлі және мәдени майдан»: мектеп ұжымымен талқылау',en:'«Өзбекәлі және мәдени майдан»: a discussion with the school staff'}},
+    {type:'reel', id:'Df45zIACA3d', by:'kemelustazz', branches:['parents','nation'],
+      title:{ru:'Семейный книжный вечер по «Дермене» Дулата Исабекова',kk:'Дулат Исабековтің «Дермене» шығармасы бойынша отбасылық кітап кеші',en:'A family book evening on Dulat Issabekov’s «Дермене»'}},
+    {type:'reel', id:'Df7M86kCqni', by:'kemelustazz', branches:['parents','nation'],
+      title:{ru:'Семейный книжный вечер: пожелания мам',kk:'Отбасылық кітап кеші: аналардың тілектері',en:'Family book evening: wishes from the mothers'}}
+  ],
 
   /* News and events — DEMO examples (demo:true shows a «Пример» label). Replace or delete freely.
      type: library | school | meeting | contest. date: YYYY-MM-DD. image is optional. */

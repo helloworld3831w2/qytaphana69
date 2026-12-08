@@ -52,7 +52,7 @@ ru:{
   favAdd:'В избранное',favOn:'В избранном',favAdded:'Добавлено в избранное',favRemoved:'Убрано из избранного',favTitle:'Избранное',favLead:'Книги, которые ты отметил. Список хранится только на этом устройстве.',favEmpty:'Здесь пока пусто. Открой любую книгу и нажми «В избранное».',favRemove:'Убрать',
   rateTitle:'Твоя оценка',rateNote:'Оценка сохраняется только на этом устройстве и никому не отправляется. Общие отзывы появятся, когда школа подключит сервер с модерацией.',rateClear:'Сбросить оценку',rateSaved:n=>`Оценка ${n} из 5 сохранена на этом устройстве`,
   searchPlaceholder:'Название или автор',searchAll:n=>`Все результаты в каталоге · ${n}`,searchEmpty:'Ничего не нашлось. Попробуй написать иначе.',searchTry:'Попробуй',searchHint:'↑↓ — выбрать · Enter — открыть · Esc — закрыть',
-  readerLoading:'Загружаем книгу…',readerNote:'Скачивание на сайте не предусмотрено, но браузер может позволить сохранить открытый документ.',readerMobile:'На некоторых телефонах PDF не показывается внутри страницы. Тогда открой книгу на компьютере или спроси бумажную версию в библиотеке.',readerFailTitle:'Не получилось открыть книгу',readerFail:'Файл не загрузился. Попробуй позже или вернись к карточке книги.',readerNoTextTitle:'Онлайн-версии пока нет',readerNoText:'Электронный текст этой книги ещё не добавлен на сайт. Её можно спросить в библиотеке.',modeTitle:'Оформление',modeChoose:'Выберите версию сайта',modeKids:'Детская версия',modeKidsSub:'Яркие обои и весёлое оформление',modeAdult:'Взрослая версия',modeAdultSub:'Строго и спокойно, без обоев',modeAdultNote:'Во взрослой версии обоев нет: спокойный фон и строгое оформление.',wallTitle:'Обои',wallSub:'Выберите фон для сайта — он сохранится на этом устройстве.',wallNone:'Без обоев',vidEyebrow:'Видео',vidTitle:'Библиотека в кадре',vidPlay:'Смотреть видео',vid1Title:'Детская библиотека — центр воспитания читателя',vid1Sub:'Презентация библиотеки',vid2Title:'Будни и события библиотеки',vid2Sub:'Видео из библиотеки',navClasses:'Списки для класса',navClassesShort:'Списки',quickClassesHint:'Книги от учителей',toCard:'Вернуться к карточке книги',close:'Закрыть',notFound:'Книга не найдена',notFoundText:'Возможно, ссылка устарела. Найди книгу в каталоге.',
+  readerLoading:'Загружаем книгу…',readerNote:'Скачивание на сайте не предусмотрено, но браузер может позволить сохранить открытый документ.',readerMobile:'На некоторых телефонах PDF не показывается внутри страницы. Тогда открой книгу на компьютере или спроси бумажную версию в библиотеке.',readerFailTitle:'Не получилось открыть книгу',readerFail:'Файл не загрузился. Попробуй позже или вернись к карточке книги.',readerNoTextTitle:'Онлайн-версии пока нет',readerNoText:'Электронный текст этой книги ещё не добавлен на сайт. Её можно спросить в библиотеке.',modeTitle:'Оформление',modeChoose:'Выберите версию сайта',modeKids:'Детская версия',modeKidsSub:'Яркие обои и весёлое оформление',modeAdult:'Взрослая версия',modeAdultSub:'Строго и спокойно, без обоев',modeAdultNote:'Во взрослой версии обоев нет: спокойный фон и строгое оформление.',wallTitle:'Обои',wallSub:'Выберите фон для сайта — он сохранится на этом устройстве.',wallNone:'Без обоев',vidEyebrow:'Видео',vidTitle:'Библиотека в кадре',vidPlay:'Смотреть видео',vid1Title:'Детская библиотека — центр воспитания читателя',vid1Sub:'Презентация библиотеки',vid2Title:'Будни и события библиотеки',vid2Sub:'Видео из библиотеки',navClasses:'Списки для класса',navClassesShort:'Списки',quickClassesHint:'Книги от учителей',bmWatch:'Смотреть',bmOpenIg:'Открыть в Instagram',cleaningNote:'Последний день каждого месяца — санитарный день, библиотека закрыта.',cleaningToday:'Сегодня санитарный день',toCard:'Вернуться к карточке книги',close:'Закрыть',notFound:'Книга не найдена',notFoundText:'Возможно, ссылка устарела. Найди книгу в каталоге.',
   units:n=>plural(n,['книга','книги','книг'])
 },
 kk:{
@@ -102,7 +102,7 @@ kk:{
   favAdd:'Таңдаулыға',favOn:'Таңдаулыда',favAdded:'Таңдаулыға қосылды',favRemoved:'Таңдаулыдан алынды',favTitle:'Таңдаулы',favLead:'Сен белгілеген кітаптар. Тізім тек осы құрылғыда сақталады.',favEmpty:'Әзірге бос. Кез келген кітапты ашып, «Таңдаулыға» батырмасын бас.',favRemove:'Алып тастау',
   rateTitle:'Сенің бағаң',rateNote:'Баға тек осы құрылғыда сақталады және ешкімге жіберілмейді. Ортақ пікірлер мектеп модерациясы бар серверді қосқанда пайда болады.',rateClear:'Бағаны тазарту',rateSaved:n=>`${n}/5 баға осы құрылғыда сақталды`,
   searchPlaceholder:'Атауы немесе авторы',searchAll:n=>`Каталогтағы барлық нәтиже · ${n}`,searchEmpty:'Ештеңе табылмады. Басқаша жазып көр.',searchTry:'Байқап көр',searchHint:'↑↓ — таңдау · Enter — ашу · Esc — жабу',
-  readerLoading:'Кітап жүктелуде…',readerNote:'Сайтта жүктеп алу қарастырылмаған, бірақ браузер ашылған құжатты сақтауға рұқсат беруі мүмкін.',readerMobile:'Кейбір телефондарда PDF бет ішінде көрсетілмейді. Онда кітапты компьютерден аш немесе кітапханадан қағаз нұсқасын сұра.',readerFailTitle:'Кітап ашылмады',readerFail:'Файл жүктелмеді. Кейінірек көр немесе кітап парақшасына орал.',readerNoTextTitle:'Онлайн нұсқасы әзірге жоқ',readerNoText:'Бұл кітаптың электрондық мәтіні сайтқа әлі қосылмаған. Оны кітапханадан сұрауға болады.',modeTitle:'Безендіру',modeChoose:'Сайт нұсқасын таңдаңыз',modeKids:'Балаларға арналған',modeKidsSub:'Жарқын тұсқағаздар мен көңілді безендіру',modeAdult:'Ересектерге арналған',modeAdultSub:'Қатаң әрі сабырлы, тұсқағазсыз',modeAdultNote:'Ересектер нұсқасында тұсқағаз жоқ: сабырлы фон және қатаң безендіру.',wallTitle:'Тұсқағаз',wallSub:'Сайтқа фон таңдаңыз — ол осы құрылғыда сақталады.',wallNone:'Тұсқағазсыз',vidEyebrow:'Бейне',vidTitle:'Кітапхана кадрда',vidPlay:'Бейнені көру',vid1Title:'Балалар кітапханасы — оқырман тәрбиесінің орталығы',vid1Sub:'Кітапхана таныстырылымы',vid2Title:'Кітапхана күнделігі мен шаралары',vid2Sub:'Кітапханадан бейне',navClasses:'Сыныпқа тізімдер',navClassesShort:'Тізімдер',quickClassesHint:'Мұғалімдерден кітаптар',toCard:'Кітап парақшасына оралу',close:'Жабу',notFound:'Кітап табылмады',notFoundText:'Сілтеме ескірген болуы мүмкін. Кітапты каталогтан ізде.',
+  readerLoading:'Кітап жүктелуде…',readerNote:'Сайтта жүктеп алу қарастырылмаған, бірақ браузер ашылған құжатты сақтауға рұқсат беруі мүмкін.',readerMobile:'Кейбір телефондарда PDF бет ішінде көрсетілмейді. Онда кітапты компьютерден аш немесе кітапханадан қағаз нұсқасын сұра.',readerFailTitle:'Кітап ашылмады',readerFail:'Файл жүктелмеді. Кейінірек көр немесе кітап парақшасына орал.',readerNoTextTitle:'Онлайн нұсқасы әзірге жоқ',readerNoText:'Бұл кітаптың электрондық мәтіні сайтқа әлі қосылмаған. Оны кітапханадан сұрауға болады.',modeTitle:'Безендіру',modeChoose:'Сайт нұсқасын таңдаңыз',modeKids:'Балаларға арналған',modeKidsSub:'Жарқын тұсқағаздар мен көңілді безендіру',modeAdult:'Ересектерге арналған',modeAdultSub:'Қатаң әрі сабырлы, тұсқағазсыз',modeAdultNote:'Ересектер нұсқасында тұсқағаз жоқ: сабырлы фон және қатаң безендіру.',wallTitle:'Тұсқағаз',wallSub:'Сайтқа фон таңдаңыз — ол осы құрылғыда сақталады.',wallNone:'Тұсқағазсыз',vidEyebrow:'Бейне',vidTitle:'Кітапхана кадрда',vidPlay:'Бейнені көру',vid1Title:'Балалар кітапханасы — оқырман тәрбиесінің орталығы',vid1Sub:'Кітапхана таныстырылымы',vid2Title:'Кітапхана күнделігі мен шаралары',vid2Sub:'Кітапханадан бейне',navClasses:'Сыныпқа тізімдер',navClassesShort:'Тізімдер',quickClassesHint:'Мұғалімдерден кітаптар',bmWatch:'Көру',bmOpenIg:'Instagram-да ашу',cleaningNote:'Әр айдың соңғы күні — тазалық күні, кітапхана жабық.',cleaningToday:'Бүгін тазалық күні',toCard:'Кітап парақшасына оралу',close:'Жабу',notFound:'Кітап табылмады',notFoundText:'Сілтеме ескірген болуы мүмкін. Кітапты каталогтан ізде.',
   units:()=> 'кітап'
 },
 en:{
@@ -152,7 +152,7 @@ en:{
   favAdd:'Add to favourites',favOn:'In favourites',favAdded:'Added to favourites',favRemoved:'Removed from favourites',favTitle:'Favourites',favLead:'Books you saved. The list is stored only on this device.',favEmpty:'Nothing here yet. Open any book and press “Add to favourites”.',favRemove:'Remove',
   rateTitle:'Your rating',rateNote:'Your rating is saved only on this device and is not sent anywhere. Shared reviews will appear once the school connects a moderated server.',rateClear:'Clear rating',rateSaved:n=>`Rating ${n}/5 saved on this device`,
   searchPlaceholder:'Title or author',searchAll:n=>`All results in the catalog · ${n}`,searchEmpty:'Nothing found. Try spelling it differently.',searchTry:'Try',searchHint:'↑↓ to select · Enter to open · Esc to close',
-  readerLoading:'Loading the book…',readerNote:'The site has no download button, but your browser may still let you save the open document.',readerMobile:'Some phones can’t show PDFs inside a page. If so, open the book on a computer or ask for the paper copy in the library.',readerFailTitle:'The book couldn’t be opened',readerFail:'The file didn’t load. Try again later or go back to the book page.',readerNoTextTitle:'No online version yet',readerNoText:'The digital text of this book hasn’t been added to the site yet. You can ask for it in the library.',modeTitle:'Appearance',modeChoose:'Choose the site version',modeKids:'Kids version',modeKidsSub:'Bright wallpapers and a playful look',modeAdult:'Adult version',modeAdultSub:'Calm and strict, no wallpapers',modeAdultNote:'The adult version has no wallpapers: a calm background and a strict look.',wallTitle:'Wallpaper',wallSub:'Pick a background for the site — it is saved on this device.',wallNone:'No wallpaper',vidEyebrow:'Video',vidTitle:'The library on camera',vidPlay:'Play video',vid1Title:'The children’s library — where readers grow',vid1Sub:'Library presentation',vid2Title:'Everyday life and events in the library',vid2Sub:'Video from the library',navClasses:'Class lists',navClassesShort:'Lists',quickClassesHint:'Books from teachers',toCard:'Back to the book page',close:'Close',notFound:'Book not found',notFoundText:'The link may be outdated. Find the book in the catalog.',
+  readerLoading:'Loading the book…',readerNote:'The site has no download button, but your browser may still let you save the open document.',readerMobile:'Some phones can’t show PDFs inside a page. If so, open the book on a computer or ask for the paper copy in the library.',readerFailTitle:'The book couldn’t be opened',readerFail:'The file didn’t load. Try again later or go back to the book page.',readerNoTextTitle:'No online version yet',readerNoText:'The digital text of this book hasn’t been added to the site yet. You can ask for it in the library.',modeTitle:'Appearance',modeChoose:'Choose the site version',modeKids:'Kids version',modeKidsSub:'Bright wallpapers and a playful look',modeAdult:'Adult version',modeAdultSub:'Calm and strict, no wallpapers',modeAdultNote:'The adult version has no wallpapers: a calm background and a strict look.',wallTitle:'Wallpaper',wallSub:'Pick a background for the site — it is saved on this device.',wallNone:'No wallpaper',vidEyebrow:'Video',vidTitle:'The library on camera',vidPlay:'Play video',vid1Title:'The children’s library — where readers grow',vid1Sub:'Library presentation',vid2Title:'Everyday life and events in the library',vid2Sub:'Video from the library',navClasses:'Class lists',navClassesShort:'Lists',quickClassesHint:'Books from teachers',bmWatch:'Watch',bmOpenIg:'Open in Instagram',cleaningNote:'The last day of each month is a cleaning day: the library is closed.',cleaningToday:'Today is a cleaning day',toCard:'Back to the book page',close:'Close',notFound:'Book not found',notFoundText:'The link may be outdated. Find the book in the catalog.',
   units:n=>n===1?'book':'books'
 }};
 function plural(n,f){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b>1&&b<5)return f[1];if(b===1)return f[0];return f[2];}
@@ -511,8 +511,10 @@ function renderAbout(){
   let hours=ph(t('hoursEmpty'));
   if(Array.isArray(lib.hours)&&lib.hours.length===7){
     const now=new Date();const d=(now.getDay()+6)%7;const mins=now.getHours()*60+now.getMinutes();const toM=s=>{const[a,b]=s.split(':').map(Number);return a*60+b;};
-    const h=lib.hours[d];const open=h&&mins>=toM(h[0])&&mins<toM(h[1]);
-    hours=`<p class="open-state"><span class="dot ${open?'is-open':''}"></span><b>${t(open?'openNow':'closedNow')}</b>${open?` · ${esc(tf('until',h[1]))}`:''}</p><table class="hours-table"><tbody>${lib.hours.map((x,i)=>`<tr class="${i===d?'is-today':''}"><th scope="row">${t('days')[i]}${i===d?` <small>· ${t('today')}</small>`:''}</th><td>${x?`${esc(x[0])} – ${esc(x[1])}`:t('dayOff')}</td></tr>`).join('')}</tbody></table>`;
+    // the last day of the month is a cleaning day (catalog-meta.js → library.cleaningDay)
+    const cleaning=lib.cleaningDay==='last'&&new Date(now.getFullYear(),now.getMonth()+1,0).getDate()===now.getDate();
+    const h=lib.hours[d];const open=!cleaning&&h&&mins>=toM(h[0])&&mins<toM(h[1]);
+    hours=`<p class="open-state"><span class="dot ${open?'is-open':''}"></span><b>${t(cleaning?'cleaningToday':open?'openNow':'closedNow')}</b>${open?` · ${esc(tf('until',h[1]))}`:''}</p><table class="hours-table"><tbody>${lib.hours.map((x,i)=>`<tr class="${i===d?'is-today':''}"><th scope="row">${t('days')[i]}${i===d?` <small>· ${t('today')}</small>`:''}</th><td>${x?`${esc(x[0])} – ${esc(x[1])}`:t('dayOff')}</td></tr>`).join('')}</tbody></table>${lib.cleaningDay==='last'?`<p class="cleaning-note">${esc(t('cleaningNote'))}</p>`:''}`;
   }
   const rules=L(lib.rules);const rulesHTML=Array.isArray(rules)&&rules.length?`<ol class="rules">${rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:ph(t('rulesEmpty'));
   const c=lib.contacts;const contacts=c&&(c.room||c.phone||c.email)?`<dl class="facts">${c.room?`<div><dt>${t('room')}</dt><dd>${esc(c.room)}</dd></div>`:''}${c.phone?`<div><dt>${t('phone')}</dt><dd><a href="tel:${esc(c.phone.replace(/\s/g,''))}">${esc(c.phone)}</a></dd></div>`:''}${c.email?`<div><dt>${t('email')}</dt><dd><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></dd></div>`:''}</dl>`:ph(t('contactsEmpty'));
@@ -2006,6 +2008,47 @@ function viewAvatar(){
   el.addEventListener('click',close);
 }
 
+/* «О библиотеке» as a tree: the library on top, seven branches (catalog-meta.js → aboutBranches, aboutMedia).
+   Instagram videos are embedded only after a press on «Смотреть», so nothing loads from Instagram before that. */
+let aboutBranch='library';
+const AB=META.aboutBranches||[],AM=META.aboutMedia||[];
+const igReelUrl=id=>`https://www.instagram.com/reel/${encodeURIComponent(id)}/`;
+function mediaCard(m,i){
+  if(m.type==='photo')return `<figure class="bm-card bm-photo" style="--i:${i}"><button type="button" class="bm-photo-btn" data-photo="${esc(m.src)}" aria-label="${esc(L(m.title))}"><img src="${esc(m.src)}" alt="" loading="lazy" decoding="async"></button><figcaption><b>${esc(L(m.title))}</b></figcaption></figure>`;
+  return `<figure class="bm-card bm-reel" style="--i:${i}"><div class="bm-reel-frame" data-reel="${esc(m.id)}"><button type="button" class="bm-reel-play"><span class="bm-ig">${icon('insta')}</span><span class="bm-reel-cta">${icon('play')}<b>${t('bmWatch')}</b></span><small>@${esc(m.by||'')}</small></button></div>
+    <figcaption><b>${esc(L(m.title))}</b><a href="${igReelUrl(m.id)}" target="_blank" rel="noopener noreferrer">${t('bmOpenIg')}${icon('external')}</a></figcaption></figure>`;
+}
+function renderAboutTree(){
+  const tree=$('#libTree');if(!tree||!AB.length)return;
+  const count=id=>AM.filter(m=>(m.branches||[]).includes(id)).length;
+  const sub=b=>lang!=='kk'&&b.sub&&b.sub[lang]?b.sub[lang]:'';
+  tree.innerHTML=`<div class="lt-root"><img src="assets/emblem-69.jpg" alt=""><div><b>Кітапхана 69</b><small>${esc(L(META.school?.libraryOf)||'')}</small></div></div>
+    <div class="lt-branches">${AB.map((b,i)=>`<button type="button" class="lt-node${b.id===aboutBranch?' is-on':''}" data-branch="${b.id}" aria-pressed="${b.id===aboutBranch}" style="--i:${i}"><span class="lt-ico">${icon(b.icon)}</span><span class="lt-txt"><b>${esc(b.name)}</b>${sub(b)?`<small>${esc(sub(b))}</small>`:''}</span>${count(b.id)?`<i class="lt-count">${count(b.id)}</i>`:''}</button>`).join('')}</div>`;
+  AB.forEach(b=>{
+    const head=$(`[data-branch-head="${b.id}"]`);
+    if(head)head.innerHTML=`<div><h3>${esc(b.name)}${sub(b)?` <span>· ${esc(sub(b))}</span>`:''}</h3><p>${esc(L(b.text))}</p></div>${b.link?`<a class="btn btn-quiet btn-sm" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer">${icon('insta')}<span>Instagram</span></a>`:''}`;
+    const box=$(`[data-branch-media="${b.id}"]`);
+    if(box){const items=AM.filter(m=>(m.branches||[]).includes(b.id));box.innerHTML=items.length?`<div class="bm-grid">${items.map(mediaCard).join('')}</div>`:'';}
+  });
+  $$('#branchPanes .branch-pane').forEach(p=>{p.hidden=p.dataset.pane!==aboutBranch;});
+}
+function viewPhoto(src){
+  const el=document.createElement('div');el.className='ph-view';el.setAttribute('role','dialog');
+  el.innerHTML=`<img src="${esc(src)}" alt=""><button type="button" class="icon-btn ph-view-x" aria-label="${t('close')}">${icon('close')}</button>`;
+  document.body.append(el);requestAnimationFrame(()=>el.classList.add('is-open'));
+  const close=()=>{el.classList.remove('is-open');setTimeout(()=>el.remove(),220);removeEventListener('keydown',onKey);};
+  const onKey=e=>{if(e.key==='Escape')close();};addEventListener('keydown',onKey);el.addEventListener('click',close);
+}
+document.addEventListener('click',e=>{
+  const n=e.target.closest('[data-branch]');
+  if(n){aboutBranch=n.dataset.branch;renderAboutTree();
+    if(matchMedia('(max-width:760px)').matches){const p=$('#branchPanes');if(p)scrollTo({top:p.getBoundingClientRect().top+scrollY-120,behavior:reduced.matches?'auto':'smooth'});}
+    return;}
+  const r=e.target.closest('.bm-reel-play');
+  if(r){const f=r.closest('[data-reel]');f.classList.add('is-playing');f.innerHTML=`<iframe src="${igReelUrl(f.dataset.reel)}embed/" loading="lazy" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" title="Instagram"></iframe>`;return;}
+  const p=e.target.closest('[data-photo]');if(p)viewPhoto(p.dataset.photo);
+});
+
 /* ================================================================== ROUTER */
 const PAGES=['catalog','book','collections','collection','favorites','path','profile','admin','classes','teacher'];
 let currentRoute={name:'home'},lastRoute=null;const scrollMemo={};
@@ -2323,7 +2366,7 @@ function setLang(l){
 function renderAll(){
   renderContinue();
   renderRecommend();renderBookOfDay();renderArrivals();renderTrending();renderCollectionsPreview();renderProgram();renderGenres();
-  buildPickerForm();renderPicker();renderNews();renderAbout();buildCatalogChrome();buildTimerControls();renderMarathonStats();timerLabels();paintTimer();updateFavUI();
+  buildPickerForm();renderPicker();renderNews();renderAbout();renderAboutTree();buildCatalogChrome();buildTimerControls();renderMarathonStats();timerLabels();paintTimer();updateFavUI();
 }
 
 /* ================================================================== boot */
