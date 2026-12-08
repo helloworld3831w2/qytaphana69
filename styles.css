@@ -1781,8 +1781,6 @@ body.mode-adult .btn{border-radius:8px}
 body.mode-adult .chip,body.mode-adult .mk-cat,body.mode-adult .cat-tab,body.mode-adult .pk-chip,body.mode-adult .m-tabs a{border-radius:8px}
 body.mode-adult .book .cover,body.mode-adult .mk-card,body.mode-adult .quick-item,body.mode-adult .wall-tile,body.mode-adult .pr,body.mode-adult .adm-row{border-radius:10px}
 body.mode-adult .book:hover,body.mode-adult .mk-card:hover,body.mode-adult .pk-chip:hover{transform:none}
-body.mode-adult .mk-wave path{fill:#c9a24a}
-body.mode-adult .mk-art::before{background:radial-gradient(circle at 38% 34%,#e9d49a 0%,#d8b45c 60%,#c9a24a 100%);box-shadow:none}
 body.mode-adult .quick-item>.i:first-child{background:#ece9e2;color:var(--accent)}
 body.mode-adult .m-tabs a .i{color:var(--ink-3)}
 body.mode-adult .m-tabs a.is-current .i{color:#fff}
