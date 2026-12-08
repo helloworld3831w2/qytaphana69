@@ -2271,9 +2271,8 @@ function setMode(m){store.set(MODE_KEY,m==='adult'?'adult':'kids');applyMode(m);
 applyMode(siteMode);
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-mode]');if(!b)return;
-  setMode(b.dataset.mode);
-  // on the opening screen the version buttons also open the library, like the book does
-  if(b.hasAttribute('data-enter')&&document.body.classList.contains('intro')&&typeof openSite==='function'){e.preventDefault();openSite();}
+  // choosing a version only changes the look; the library opens when the reader taps the book
+  e.preventDefault();setMode(b.dataset.mode);
 });
 let wallEl=null;
 function closeWalls(){if(!wallEl)return;const el=wallEl;wallEl=null;el.classList.remove('is-open');setTimeout(()=>el.remove(),200);unlockScroll();$('#wallBtn')?.focus();}
