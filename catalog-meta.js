@@ -264,6 +264,10 @@ window.CATALOG_META = {
       text:{ru:'Семейные книжные вечера: родители и дети читают и обсуждают книги одной командой.',kk:'Отбасылық кітап кештері: ата-ана мен бала кітапты бір команда болып оқып, талқылайды.',en:'Family book evenings: parents and children read and discuss books as one team.'}}
   ],
   aboutMedia: [
+    {type:'video', src:'assets/video/library-1.mp4', poster:'assets/video/library-1.jpg', dur:'2:10', branches:['library'],
+      title:{ru:'Детская библиотека — центр воспитания читателя',kk:'Балалар кітапханасы — оқырман тәрбиесінің орталығы',en:'The children’s library — where readers grow'}},
+    {type:'video', src:'assets/video/library-2.mp4', poster:'assets/video/library-2.jpg', dur:'1:42', branches:['library'],
+      title:{ru:'Будни и события библиотеки',kk:'Кітапхана күнделігі мен шаралары',en:'Everyday life and events in the library'}},
     {type:'reel', id:'DfkO3ARgzF0', by:'tolegenova.banu', branches:['school'],
       title:{ru:'«Бүгінгі қонақ – ертеңгі шабыт беруші»: актёры театра им. Ә. Мамбетова',kk:'«Бүгінгі қонақ – ертеңгі шабыт беруші»: Ә. Мәмбетов театрының актерлері',en:'«Бүгінгі қонақ – ертеңгі шабыт беруші»: actors of the Mambetov theatre'}},
     {type:'photo', src:'assets/events/theatre-meeting.jpg', branches:['school'],

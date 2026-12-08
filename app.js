@@ -2014,6 +2014,7 @@ let aboutBranch='library';
 const AB=META.aboutBranches||[],AM=META.aboutMedia||[];
 const igReelUrl=id=>`https://www.instagram.com/reel/${encodeURIComponent(id)}/`;
 function mediaCard(m,i){
+  if(m.type==='video')return `<figure class="bm-card bm-video" style="--i:${i}"><div class="bm-video-frame"><video src="${esc(m.src)}" poster="${esc(m.poster||'')}" preload="none" playsinline></video><button type="button" class="bm-video-play" aria-label="${t('vidPlay')}"><span class="bm-reel-cta">${icon('play')}<b>${t('bmWatch')}</b></span></button></div><figcaption><b>${esc(L(m.title))}</b><span class="bm-dur">${t('vidEyebrow')}${m.dur?' · '+esc(m.dur):''}</span></figcaption></figure>`;
   if(m.type==='photo')return `<figure class="bm-card bm-photo" style="--i:${i}"><button type="button" class="bm-photo-btn" data-photo="${esc(m.src)}" aria-label="${esc(L(m.title))}"><img src="${esc(m.src)}" alt="" loading="lazy" decoding="async"></button><figcaption><b>${esc(L(m.title))}</b></figcaption></figure>`;
   return `<figure class="bm-card bm-reel" style="--i:${i}"><div class="bm-reel-frame" data-reel="${esc(m.id)}"><button type="button" class="bm-reel-play"><span class="bm-ig">${icon('insta')}</span><span class="bm-reel-cta">${icon('play')}<b>${t('bmWatch')}</b></span><small>@${esc(m.by||'')}</small></button></div>
     <figcaption><b>${esc(L(m.title))}</b><a href="${igReelUrl(m.id)}" target="_blank" rel="noopener noreferrer">${t('bmOpenIg')}${icon('external')}</a></figcaption></figure>`;
@@ -2044,6 +2045,8 @@ document.addEventListener('click',e=>{
   if(n){aboutBranch=n.dataset.branch;renderAboutTree();
     if(matchMedia('(max-width:760px)').matches){const p=$('#branchPanes');if(p)scrollTo({top:p.getBoundingClientRect().top+scrollY-120,behavior:reduced.matches?'auto':'smooth'});}
     return;}
+  const vp=e.target.closest('.bm-video-play');
+  if(vp){const v=vp.parentElement.querySelector('video');$$('.bm-video video').forEach(o=>{if(o!==v&&!o.paused)o.pause();});v.controls=true;v.style.objectFit='contain';vp.remove();v.play().catch(()=>{});return;}
   const r=e.target.closest('.bm-reel-play');
   if(r){const f=r.closest('[data-reel]');f.classList.add('is-playing');f.innerHTML=`<iframe src="${igReelUrl(f.dataset.reel)}embed/" loading="lazy" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" title="Instagram"></iframe>`;return;}
   const p=e.target.closest('[data-photo]');if(p)viewPhoto(p.dataset.photo);

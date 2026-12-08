@@ -1874,3 +1874,11 @@ body.mode-adult .lt-ico{border-radius:8px;background:#ece9e2;color:var(--accent)
   .bm-reel-frame.is-playing{height:600px}
 }
 @media (max-width:760px){.lt-node{padding-right:30px}.lt-txt b{font-size:.9rem}}
+/* library videos as cards inside the «Кітапхана» branch */
+.bm-video-frame{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0b0e33;box-shadow:0 14px 30px -20px rgba(17,21,63,.6)}
+.bm-video-frame video{width:100%;height:100%;object-fit:cover;display:block;background:#0b0e33}
+.bm-video-play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg,rgba(18,23,82,0) 45%,rgba(18,23,82,.5));cursor:pointer}
+.bm-video-play:hover .bm-reel-cta{transform:scale(1.06)}
+.bm-video .bm-reel-cta{color:var(--accent)}
+.bm-dur{font-size:.82rem;color:var(--ink-3)}
+@media (max-width:760px){.bm-video-frame{aspect-ratio:4/5}}
