@@ -2282,18 +2282,17 @@ function openWalls(){
   const cur=store.get(WALL_KEY,'');
   let tab=(WALLS.find(x=>x.id===cur&&x.group!=='s')||{group:'a'}).group;
   const el=document.createElement('div');el.className='wall-layer';
-  const modeBtn=(m,ic)=>`<button type="button" class="mode-card${siteMode===m?' is-on':''}" data-mode="${m}" aria-pressed="${siteMode===m}"><span class="mode-ico">${icon(ic)}</span><span><b>${t(m==='kids'?'modeKids':'modeAdult')}</b><small>${t(m==='kids'?'modeKidsSub':'modeAdultSub')}</small></span></button>`;
+  const modeBtn=(m,ic)=>`<button type="button" class="mode-card${siteMode===m?' is-on':''}" data-mode="${m}" aria-pressed="${siteMode===m}"><span class="mode-ico">${icon(ic)}</span><span><b>${t(m==='kids'?'modeKids':'modeAdult')}</b>${m==='kids'?`<small>${t('modeKidsSub')}</small>`:''}</span></button>`;
   el.innerHTML=`<div class="wall-backdrop" data-wall-close></div><div class="wall-panel" role="dialog" aria-modal="true" aria-labelledby="wallTitle">
     <button type="button" class="icon-btn wall-x" data-wall-close aria-label="${t('close')}">${icon('close')}</button>
     <h2 id="wallTitle">${t('modeTitle')}</h2><p class="wall-sub">${t('modeChoose')}</p>
-    <div class="mode-switch" role="group">${modeBtn('kids','star')}${modeBtn('adult','columns')}</div>
+    <div class="mode-switch" role="group">${modeBtn('adult','columns')}${modeBtn('kids','star')}</div>
     <div class="wall-kids">
       <h3 class="wall-h">${t('wallTitle')}</h3>
       <div class="wall-tabs" role="tablist">${KIDS_WALL_GROUPS.map(g=>`<button type="button" role="tab" data-wtab="${g.id}">${esc(g.name[lang])}</button>`).join('')}</div>
       <div class="wall-grid" role="radiogroup" aria-labelledby="wallTitle"></div>
       <button type="button" class="wall-none" data-wall="">${t('wallNone')}</button>
-    </div>
-    <p class="wall-adult-note">${t('modeAdultNote')}</p></div>`;
+    </div></div>`;
   document.body.append(el);wallEl=el;document.body.classList.add('no-scroll');requestAnimationFrame(()=>el.classList.add('is-open'));
   const grid=$('.wall-grid',el);
   function draw(){
