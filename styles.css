@@ -2061,3 +2061,11 @@ body.intro-leaving #view-home>.pk{opacity:0;transform:translateY(10px);transitio
 /* «Предложения» tab */
 .idea-row .adm-main{gap:6px}
 .idea-text{display:block;color:var(--ink);line-height:1.5;white-space:pre-wrap;word-break:break-word}
+/* diary table fix: the header stays on top as one block; the total rows sit under the days (no overlap) */
+.dy-table thead{position:sticky;top:0;z-index:3}
+.dy-table thead th,.dy-table thead tr:nth-child(2) th{position:static}
+.dy-table tfoot td,.dy-table tfoot th,.dy-table tfoot .is-month td,.dy-table tfoot .is-month th{position:static;bottom:auto}
+.dy-table tfoot th,.dy-table .dy-sum th{position:sticky;left:0;z-index:2;text-align:left;padding-left:10px}
+.dy-table tbody th{z-index:1}
+.dy-sum td,.dy-sum th{height:40px}
+.dy-sum.is-month th,.dy-sum.is-month td{border-top:2px solid #1c2370}
