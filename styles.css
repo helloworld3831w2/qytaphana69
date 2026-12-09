@@ -1887,3 +1887,12 @@ body.mode-adult .lt-ico{border-radius:8px;background:#ece9e2;color:var(--accent)
 #view-home>.pk{display:none}
 body.intro #view-home>.pk{display:block!important}
 body.intro-leaving #view-home>.pk{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .5s var(--ease)}
+/* «Балалар кітапханасы» branch: children's books (levels junior + middle) inside «О библиотеке» */
+.kids-books{display:grid;gap:22px;margin:18px 0 26px}
+.kids-books:empty{display:none}
+.kids-shelf{padding:clamp(16px,2.4vw,26px);border-radius:24px}
+.kids-shelf h4{margin:0;font:800 clamp(1.15rem,2vw,1.4rem)/1.2 var(--display);color:var(--accent)}
+.kids-shelf h4 small{font:700 .8rem var(--sans);margin-left:6px}
+.kids-shelf>p{margin:4px 0 16px;color:var(--ink-2)}
+.kids-shelf.lvl-junior h4{color:#7a3a10}
+.kids-shelf.lvl-middle h4{color:#13305e}

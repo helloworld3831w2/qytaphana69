@@ -2019,9 +2019,11 @@ function mediaCard(m,i){
   return `<figure class="bm-card bm-reel" style="--i:${i}"><div class="bm-reel-frame" data-reel="${esc(m.id)}"><button type="button" class="bm-reel-play"><span class="bm-ig">${icon('insta')}</span><span class="bm-reel-cta">${icon('play')}<b>${t('bmWatch')}</b></span><small>@${esc(m.by||'')}</small></button></div>
     <figcaption><b>${esc(L(m.title))}</b><a href="${igReelUrl(m.id)}" target="_blank" rel="noopener noreferrer">${t('bmOpenIg')}${icon('external')}</a></figcaption></figure>`;
 }
+/* «Балалар кітапханасы»: only books that «Путь чтения» already marks as written for children (catalog-meta.js → levels) */
+const KIDS_LEVELS=['junior','middle'];
 function renderAboutTree(){
   const tree=$('#libTree');if(!tree||!AB.length)return;
-  const count=id=>AM.filter(m=>(m.branches||[]).includes(id)).length;
+  const count=id=>AM.filter(m=>(m.branches||[]).includes(id)).length+(id==='kids'?KIDS_LEVELS.reduce((n,l)=>n+levelItems(l).length,0):0);
   const sub=b=>lang!=='kk'&&b.sub&&b.sub[lang]?b.sub[lang]:'';
   tree.innerHTML=`<div class="lt-root"><img src="assets/emblem-69.jpg" alt=""><div><b>Кітапхана 69</b><small>${esc(L(META.school?.libraryOf)||'')}</small></div></div>
     <div class="lt-branches">${AB.map((b,i)=>`<button type="button" class="lt-node${b.id===aboutBranch?' is-on':''}" data-branch="${b.id}" aria-pressed="${b.id===aboutBranch}" style="--i:${i}"><span class="lt-ico">${icon(b.icon)}</span><span class="lt-txt"><b>${esc(b.name)}</b>${sub(b)?`<small>${esc(sub(b))}</small>`:''}</span>${count(b.id)?`<i class="lt-count">${count(b.id)}</i>`:''}</button>`).join('')}</div>`;
@@ -2031,6 +2033,8 @@ function renderAboutTree(){
     const box=$(`[data-branch-media="${b.id}"]`);
     if(box){const items=AM.filter(m=>(m.branches||[]).includes(b.id));box.innerHTML=items.length?`<div class="bm-grid">${items.map(mediaCard).join('')}</div>`:'';}
   });
+  const kb=$('#kidsBooks');
+  if(kb)kb.innerHTML=KIDS_LEVELS.map(l=>{const items=levelItems(l);return items.length?`<section class="kids-shelf lvl-${l}"><h4>${esc(t('lvl_'+l))} <small>${items.length} ${esc(tf('units',items.length))}</small></h4><p>${esc(t('lvlLead_'+l))}</p><div class="lvl-grid">${items.map((b,i)=>`<a class="lvl-book" href="#/book/${b.id}" data-book="${b.id}" style="--i:${Math.min(i,16)}">${coverHTML(b)}<span class="lvl-meta"><b>${esc(b.title)}</b><small>${esc(b.author||subName(b.group))}</small>${statusHTML(b)}</span></a>`).join('')}</div></section>`:'';}).join('');
   $$('#branchPanes .branch-pane').forEach(p=>{p.hidden=p.dataset.pane!==aboutBranch;});
 }
 function viewPhoto(src){
