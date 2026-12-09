@@ -271,3 +271,23 @@ create policy "diary librarian" on public.lib_diary for all to authenticated
   using (public.is_librarian()) with check (public.is_librarian());
 revoke all on public.lib_diary from anon;
 grant select, insert, update, delete on public.lib_diary to authenticated;
+
+-- ====================================================================
+-- 11. «Предложи книгу или идею» (form on the home page) → «Предложения» tab in the librarian panel.
+--     Anyone can SEND a suggestion; only the librarian can read, mark as done or delete them.
+create table if not exists public.lib_ideas (
+  id uuid primary key default gen_random_uuid(),
+  kind text not null default 'other' check (kind in ('book','event','feature','other')),
+  text text not null check (char_length(text) between 3 and 600),
+  lang text check (lang in ('kk','ru','en')),
+  done boolean not null default false,
+  created_at timestamptz not null default now()
+);
+alter table public.lib_ideas enable row level security;
+drop policy if exists "ideas send" on public.lib_ideas;
+create policy "ideas send" on public.lib_ideas for insert to anon, authenticated with check (done = false);
+drop policy if exists "ideas librarian" on public.lib_ideas;
+create policy "ideas librarian" on public.lib_ideas for all to authenticated
+  using (public.is_librarian()) with check (public.is_librarian());
+grant insert on public.lib_ideas to anon, authenticated;
+grant select, update, delete on public.lib_ideas to authenticated;

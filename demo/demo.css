@@ -1,8 +1,0 @@
-/* DEMO bar (demo-panel.html only) */
-.demo-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:600;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:18px;background:#1c2370;color:#fff;font:600 13px/1.35 Manrope,system-ui,sans-serif;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
-.demo-bar>b{padding:3px 9px;border-radius:999px;background:#f5b40f;color:#1c2370;font-weight:800;letter-spacing:.08em}
-.demo-bar span{opacity:.9}
-.demo-bar nav{display:flex;gap:6px}
-.demo-bar nav a{padding:6px 12px;border-radius:999px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3)}
-.demo-bar nav a.is-on{background:#fff;color:#1c2370;border-color:#fff}
-@media (max-width:600px){.demo-bar{bottom:8px;padding:8px 10px;gap:8px}.demo-bar span{display:none}}

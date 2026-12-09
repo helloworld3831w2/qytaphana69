@@ -289,13 +289,7 @@ window.CATALOG_META = {
       title:{ru:'Семейный книжный вечер: пожелания мам',kk:'Отбасылық кітап кеші: аналардың тілектері',en:'Family book evening: wishes from the mothers'}}
   ],
 
-  /* News and events — DEMO examples (demo:true shows a «Пример» label). Replace or delete freely.
+  /* News and events are added by the librarian in the panel (#/admin/news) and stored in Supabase.
      type: library | school | meeting | contest. date: YYYY-MM-DD. image is optional. */
-  news: [
-    {demo:true,type:'library',date:'2026-12-01',image:'assets/news/library-new-year.jpg',title:{ru:'Новый учебный год — новые истории',kk:'Жаңа оқу жылы — жаңа оқиғалар',en:'A new school year, new stories'},text:{ru:'Собрали книги, которые помогут начать год с любопытством и вдохновением.',kk:'Жылды қызығушылықпен бастауға көмектесетін кітаптарды жинадық.',en:'Books to help you start the year with curiosity and inspiration.'},link:'#/collections'},
-    {demo:true,type:'meeting',date:'2026-12-08',title:{ru:'Книжный клуб: выбираем первую книгу',kk:'Кітап клубы: алғашқы кітапты таңдаймыз',en:'Book club: picking our first read'},text:{ru:'После уроков в библиотеке. Приходи со своей идеей.',kk:'Сабақтан кейін кітапханада. Өз идеяңмен кел.',en:'After classes in the library. Bring your idea.'}},
-    {demo:true,type:'contest',date:'2026-12-15',title:{ru:'Конкурс отзывов «Моя книга года»',kk:'«Жыл кітабы» пікір байқауы',en:'Review contest “My book of the year”'},text:{ru:'Напиши короткий отзыв о прочитанной книге и принеси библиотекарю.',kk:'Оқыған кітабың туралы қысқа пікір жазып, кітапханашыға әкел.',en:'Write a short review of a book you read and bring it to the librarian.'}},
-    {demo:true,type:'school',date:'2026-11-24',title:{ru:'Неделя открытых дверей',kk:'Ашық есік апталығы',en:'Open Library Week'},text:{ru:'Загляни в библиотеку, познакомься с пространством и найди любимый уголок.',kk:'Кітапханаға келіп, кеңістікпен таныс және өз бұрышыңды тап.',en:'Drop by, get to know the space and find your favourite corner.'}},
-    {demo:true,type:'library',date:'2026-11-17',title:{ru:'Марафон «20 минут чтения каждый день»',kk:'«Күн сайын 20 минут оқу» марафоны',en:'“20 minutes of reading a day” marathon'},text:{ru:'Включай таймер на сайте и отмечай дни чтения. Прогресс хранится только на твоём устройстве.',kk:'Сайттағы таймерді қосып, оқу күндерін белгіле. Нәтиже тек өз құрылғыңда сақталады.',en:'Start the timer on the site and mark your reading days. Progress stays on your device.'},link:'#/marathon'}
-  ]
+  news: []
 };

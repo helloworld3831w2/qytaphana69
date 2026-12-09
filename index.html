@@ -339,11 +339,11 @@
         <form class="idea" id="ideaForm" data-reveal>
           <div>
             <h2 data-i18n="ideaTitle">Предложи книгу или идею</h2>
-            <p data-i18n="ideaLead">Чего не хватает библиотеке? Это демонстрационная форма — она пока ничего не отправляет.</p>
+            <p data-i18n="ideaLead">Чего не хватает библиотеке? Напиши — библиотекарь прочитает твоё предложение.</p>
           </div>
           <div class="idea-fields">
             <label class="label" for="ideaType" data-i18n="ideaLabel">Тема</label>
-            <div class="select-wrap"><select id="ideaType"><option data-i18n="ideaBook">Предложить книгу</option><option data-i18n="ideaEvent">Предложить событие</option><option data-i18n="ideaFeature">Предложить функцию</option><option data-i18n="ideaOther">Другое</option></select></div>
+            <div class="select-wrap"><select id="ideaType"><option value="book" data-i18n="ideaBook">Предложить книгу</option><option value="event" data-i18n="ideaEvent">Предложить событие</option><option value="feature" data-i18n="ideaFeature">Предложить функцию</option><option value="other" data-i18n="ideaOther">Другое</option></select></div>
             <label class="label" for="ideaText" data-i18n="ideaText">Сообщение</label>
             <textarea id="ideaText" rows="3" maxlength="600" data-i18n-placeholder="ideaPlaceholder" placeholder="Напиши пару слов — что было бы полезно?"></textarea>
             <button class="btn btn-dark" type="submit"><span data-i18n="sendIdea">Отправить идею</span><svg class="i"><use href="#i-arrow"/></svg></button>
@@ -434,7 +434,6 @@
       </nav>
       <div class="footer-meta">
         <span>© 2026 · qytaphana69</span>
-        <span data-i18n="footerBeta">Бета-версия · новости — демонстрационные примеры</span>
         <a href="#/" class="to-top" data-to-top data-i18n="backTop">Наверх</a>
       </div>
     </div>

@@ -35,8 +35,8 @@ ru:{
   room:'Где находится',phone:'Телефон',email:'Эл. почта',openNow:'Сейчас открыто',closedNow:'Сейчас закрыто',until:t=>`до ${t}`,dayOff:'Выходной',today:'сегодня',
   days:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],
   faqTitle:'Частые вопросы',faq1:'Как найти нужную книгу?',faq1a:'Введи название или автора в поиске на главной или открой каталог. Фильтры помогут выбрать раздел, жанр и язык.',faq2:'Как взять книгу домой?',faq2a:'Если у книги отметка «Есть в школьной библиотеке», подойди к библиотекарю — он подскажет, как её получить.',faq3:'Как предложить книгу или идею?',faq3a:'Заполни форму внизу главной страницы. В бета-версии она ничего не отправляет — это макет для обсуждения.',faq4:'Можно ли читать книги онлайн?',faq4a:'Да, если у книги есть кнопка «Читать онлайн». Материалы с отметкой «Только онлайн» открываются на сайте источника.',
-  ideaTitle:'Предложи книгу или идею',ideaLead:'Чего не хватает библиотеке? Это демонстрационная форма — она пока ничего не отправляет.',ideaLabel:'Тема',ideaText:'Сообщение',ideaBook:'Предложить книгу',ideaEvent:'Предложить событие',ideaFeature:'Предложить функцию',ideaOther:'Другое',ideaPlaceholder:'Напиши пару слов — что было бы полезно? Имя и контакты указывать не нужно.',sendIdea:'Отправить идею',formToast:'Спасибо! В бета-версии форма пока ничего не отправляет.',formEmpty:'Напиши хотя бы пару слов.',
-  navJournal:'Журнал выдачи',footerDemo:'Демо: панель библиотекаря и учителя',footerBeta:'Бета-версия · новости — демонстрационные примеры',backTop:'Наверх',
+  ideaTitle:'Предложи книгу или идею',ideaLead:'Чего не хватает библиотеке? Напиши — библиотекарь прочитает твоё предложение.',ideaLabel:'Тема',ideaText:'Сообщение',ideaBook:'Предложить книгу',ideaEvent:'Предложить событие',ideaFeature:'Предложить функцию',ideaOther:'Другое',ideaPlaceholder:'Напиши пару слов — что было бы полезно? Имя и контакты указывать не нужно.',sendIdea:'Отправить идею',formToast:'Спасибо! Предложение отправлено библиотекарю.',formFail:'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.',formWait:'Подождите минуту перед следующим предложением.',formEmpty:'Напиши хотя бы пару слов.',
+  backTop:'Наверх',
   catTitle:'Каталог книг',catTotal:(a,b,c)=>`${a} книг в школьном фонде · ${b} онлайн-книг · ${c} цифровых ресурсов`,catSearch:'Название или автор',allSections:'Все разделы',allSubs:'Все',filterGenre:'Жанр',filterLang:'Язык',filterAvail:'Наличие',filterGrade:'Класс',any:'Любой',anyAvail:'Все',availFund:'В школьном фонде',availOnline:'Только онлайн',reset:'Сбросить',
   found:n=>`Найдено: ${n} ${plural(n,['книга','книги','книг'])}`,nothing:'Ничего не нашлось. Попробуй другое название или автора, сбрось фильтры или загляни в подборки.',catNote:'Книги с отметкой «Онлайн · читать на сайте» открываются прямо здесь — текст загружается с Викитеки. Материалы «Только онлайн» открываются на сайте источника.',
   g_fairy:'Сказки',g_prose:'Художественная проза',g_poetry:'Поэзия',g_historical:'Исторический роман',g_nonfiction:'Нон-фикшн и справочники',g_dictionary:'Словари',g_encyclopedia:'Энциклопедии',g_periodical:'Периодика',g_textbook:'Учебники',
@@ -85,8 +85,8 @@ kk:{
   room:'Орны',phone:'Телефон',email:'Эл. пошта',openNow:'Қазір ашық',closedNow:'Қазір жабық',until:t=>`${t} дейін`,dayOff:'Демалыс',today:'бүгін',
   days:['Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі','Жексенбі'],
   faqTitle:'Жиі қойылатын сұрақтар',faq1:'Керек кітапты қалай табамын?',faq1a:'Басты беттегі іздеуге кітап атауын не авторын жаз немесе каталогты аш. Сүзгілер бөлім, жанр және тілді таңдауға көмектеседі.',faq2:'Кітапты үйге қалай аламын?',faq2a:'Кітапта «Мектеп кітапханасында бар» белгісі болса, кітапханашыға бар — ол қалай алуға болатынын айтады.',faq3:'Кітапты немесе идеяны қалай ұсынамын?',faq3a:'Басты беттің төменгі жағындағы пішінді толтыр. Бета-нұсқада ол ештеңе жібермейді.',faq4:'Кітапты онлайн оқуға бола ма?',faq4a:'Иә, егер кітапта «Онлайн оқу» батырмасы болса. «Тек онлайн» материалдары дереккөз сайтында ашылады.',
-  ideaTitle:'Кітап немесе идея ұсын',ideaLead:'Кітапханаға не жетіспейді? Бұл көрсетілім пішіні — әзірге ештеңе жібермейді.',ideaLabel:'Тақырып',ideaText:'Хабарлама',ideaBook:'Кітап ұсыну',ideaEvent:'Іс-шара ұсыну',ideaFeature:'Функция ұсыну',ideaOther:'Басқа',ideaPlaceholder:'Пайдалы болар еді деген ойыңды жаз. Есім мен байланыс керек емес.',sendIdea:'Идеяны жіберу',formToast:'Рақмет! Бета-нұсқада пішін әзірге ештеңе жібермейді.',formEmpty:'Бірер сөз жазып көр.',
-  navJournal:'Кітап беру журналы',footerDemo:'Демо: кітапханашы мен мұғалім панелі',footerBeta:'Бета-нұсқа · жаңалықтар — көрсетілім үлгілері',backTop:'Жоғары',
+  ideaTitle:'Кітап немесе идея ұсын',ideaLead:'Кітапханаға не жетіспейді? Жаз — кітапханашы ұсынысыңды оқиды.',ideaLabel:'Тақырып',ideaText:'Хабарлама',ideaBook:'Кітап ұсыну',ideaEvent:'Іс-шара ұсыну',ideaFeature:'Функция ұсыну',ideaOther:'Басқа',ideaPlaceholder:'Пайдалы болар еді деген ойыңды жаз. Есім мен байланыс керек емес.',sendIdea:'Идеяны жіберу',formToast:'Рақмет! Ұсыныс кітапханашыға жіберілді.',formFail:'Жіберілмеді. Интернетті тексеріп, қайталап көріңіз.',formWait:'Келесі ұсыныс алдында бір минут күтіңіз.',formEmpty:'Бірер сөз жазып көр.',
+  backTop:'Жоғары',
   catTitle:'Кітап каталогы',catTotal:(a,b,c)=>`${a} кітап мектеп қорында · ${b} онлайн кітап · ${c} цифрлық ресурс`,catSearch:'Атауы немесе авторы',allSections:'Барлық бөлім',allSubs:'Барлығы',filterGenre:'Жанр',filterLang:'Тіл',filterAvail:'Қолжетімділік',filterGrade:'Сынып',any:'Кез келген',anyAvail:'Барлығы',availFund:'Мектеп қорында',availOnline:'Тек онлайн',reset:'Тазарту',
   found:n=>`Табылды: ${n} кітап`,nothing:'Ештеңе табылмады. Басқа атау не автор жазып көр, сүзгілерді тазарт немесе топтамаларды қара.',catNote:'«Онлайн · сайтта оқу» белгісі бар кітаптар осы жерде ашылады — мәтін Уикидереккөзден жүктеледі. «Тек онлайн» материалдары дереккөз сайтында ашылады.',
   g_fairy:'Ертегілер',g_prose:'Көркем проза',g_poetry:'Поэзия',g_historical:'Тарихи роман',g_nonfiction:'Танымдық және анықтамалық',g_dictionary:'Сөздіктер',g_encyclopedia:'Энциклопедиялар',g_periodical:'Мерзімді басылымдар',g_textbook:'Оқулықтар',
@@ -135,8 +135,8 @@ en:{
   room:'Location',phone:'Phone',email:'Email',openNow:'Open now',closedNow:'Closed now',until:t=>`until ${t}`,dayOff:'Closed',today:'today',
   days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
   faqTitle:'Frequently asked questions',faq1:'How do I find a book?',faq1a:'Type a title or author in the search on the home page or open the catalog. Filters help you pick a section, genre and language.',faq2:'How can I borrow a book?',faq2a:'If the book says “In the school library”, ask the librarian how to borrow it.',faq3:'How do I suggest a book or idea?',faq3a:'Use the form at the bottom of the home page. This beta form doesn’t send anything yet.',faq4:'Can I read books online?',faq4a:'Yes, when the book has a “Read online” button. “Online only” items open on the source website.',
-  ideaTitle:'Suggest a book or idea',ideaLead:'What is your library missing? This demo form doesn’t send anything yet.',ideaLabel:'Topic',ideaText:'Message',ideaBook:'Suggest a book',ideaEvent:'Suggest an event',ideaFeature:'Suggest a feature',ideaOther:'Other',ideaPlaceholder:'A few words about what would be useful. No name or contacts needed.',sendIdea:'Send idea',formToast:'Thanks! This beta form doesn’t send anything yet.',formEmpty:'Write at least a few words.',
-  navJournal:'Loans journal',footerDemo:'Demo: librarian and teacher panel',footerBeta:'Beta · news items are demo samples',backTop:'Back to top',
+  ideaTitle:'Suggest a book or idea',ideaLead:'What is your library missing? Write to us — the librarian will read it.',ideaLabel:'Topic',ideaText:'Message',ideaBook:'Suggest a book',ideaEvent:'Suggest an event',ideaFeature:'Suggest a feature',ideaOther:'Other',ideaPlaceholder:'A few words about what would be useful. No name or contacts needed.',sendIdea:'Send idea',formToast:'Thanks! Your suggestion was sent to the librarian.',formFail:'Could not send it. Check the connection and try again.',formWait:'Please wait a minute before sending another one.',formEmpty:'Write at least a few words.',
+  backTop:'Back to top',
   catTitle:'Book catalog',catTotal:(a,b,c)=>`${a} books in the school collection · ${b} online books · ${c} digital resources`,catSearch:'Title or author',allSections:'All sections',allSubs:'All',filterGenre:'Genre',filterLang:'Language',filterAvail:'Availability',filterGrade:'Grade',any:'Any',anyAvail:'All',availFund:'In the school library',availOnline:'Online only',reset:'Reset',
   found:n=>`Found: ${n} ${n===1?'book':'books'}`,nothing:'Nothing found. Try another title or author, reset the filters or browse the collections.',catNote:'Books marked “Online · read here” open right on this site — the text loads from Wikisource. “Online only” items open on the source website.',
   g_fairy:'Fairy tales',g_prose:'Fiction',g_poetry:'Poetry',g_historical:'Historical novel',g_nonfiction:'Non-fiction & reference',g_dictionary:'Dictionaries',g_encyclopedia:'Encyclopedias',g_periodical:'Periodicals',g_textbook:'Textbooks',
@@ -604,8 +604,16 @@ $$('[data-step]').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)retur
 $('#timerBook').addEventListener('change',e=>{store.set(TIMER_BOOK_KEY,e.target.value);$('#timerRead').hidden=!e.target.value;});
 $('#timerRead').addEventListener('click',()=>openReader(byId[$('#timerBook').value]));
 
-/* idea form (demo, sends nothing) */
-$('#ideaForm').addEventListener('submit',e=>{e.preventDefault();const ta=$('#ideaText');if(!ta.value.trim()){toast(t('formEmpty'));ta.focus();return;}toast(t('formToast'));ta.value='';});
+/* idea form: the suggestion goes to the library (Supabase table lib_ideas — anyone can send, only the librarian can read it) */
+$('#ideaForm').addEventListener('submit',async e=>{e.preventDefault();const ta=$('#ideaText');const text=ta.value.trim().replace(/\s+/g,' ');
+  if(text.length<3){toast(t('formEmpty'));ta.focus();return;}
+  let last=0;try{last=+sessionStorage.getItem('qyt-idea-at')||0;}catch{}if(Date.now()-last<60000){toast(t('formWait'));return;}
+  if(!Account.sb){toast(t('formFail'));return;}
+  const btn=$('#ideaForm [type=submit]');btn.disabled=true;
+  const kind=['book','event','feature','other'].includes($('#ideaType').value)?$('#ideaType').value:'other';
+  const {error}=await Account.sb.from('lib_ideas').insert({kind,text:text.slice(0,600),lang});btn.disabled=false;
+  if(error){console.warn('idea',error);toast(t('formFail'));return;}
+  try{sessionStorage.setItem('qyt-idea-at',String(Date.now()));}catch{}toast(t('formToast'));ta.value='';});
 
 /* ================================================================== CATALOG */
 const filters={q:'',s:'all',sub:'',genre:'',l:'',a:'',lvl:'',g:'',sort:''};
@@ -1347,10 +1355,10 @@ function closeAuth(){if(!authEl)return;const el=authEl;authEl=null;el.classList.
    The librarian code is the password of the school's librarian account in Supabase (STAFF_EMAIL, password = STAFF_PREFIX + code).
    The Supabase SERVER checks it, and its rules (RLS) give student lists, loans, the diary and all panel changes only to
    accounts with role = 'librarian'. Nothing secret is stored in the site code: no code, no hash.
-   The demo page (demo-panel.html, sample data only) opens the panel without a code. */
+   */
 const STAFF_EMAIL='librarian@qytaphana69.invalid',STAFF_PREFIX='qytaphana69-';
 async function staffSignIn(code){
-  if(window.QYT_DEMO)return {ok:true};
+
   if(!Account.sb)return {ok:false,msg:t('acctNotReady')};
   if(!/^\d{4,12}$/.test(code))return {ok:false,msg:a('staffWrong')};
   const {error}=await Account.sb.auth.signInWithPassword({email:STAFF_EMAIL,password:STAFF_PREFIX+code});
@@ -1361,7 +1369,7 @@ const isStaffAccount=()=>!!(Account.user&&String(Account.user.email||'').toLower
 document.addEventListener('click',async e=>{
   if(e.target.closest('[data-open-staff]')){e.preventDefault();openAuth('staff');}
   if(e.target.closest('[data-staff-exit]')){e.preventDefault();
-    if(window.QYT_DEMO){location.href='index.html';return;}
+
     if(isStaffAccount()&&Account.sb){try{await Account.push?.();}catch{}await Account.sb.auth.signOut();}
     location.hash='#/';}
 });
@@ -1454,7 +1462,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&authEl)closeAuth();
    Real protection is on the server (Supabase Row Level Security, supabase/schema.sql §5):
    only accounts with profiles.role = 'librarian' can write. This code only hides the buttons. */
 const ADM={
-ru:{title:'Панель библиотекаря',staff:'Для сотрудников:',staffBtn:'Панель библиотекаря',staffLead:'Введите код библиотекаря, чтобы открыть панель: журнал выдачи, дневник работы, книги, новости и списки для класса.',staffCode:'Код библиотекаря',staffEnter:'Войти в панель',staffWrong:'Неверный код. Попробуйте ещё раз.',staffBack:'Назад ко входу',staffExit:'Выйти из панели',demo:'Посмотреть демо панели',lead:'Изменения сразу видны всем читателям сайта.',tabBooks:'Книги',tabNews:'Новости',tabLib:'О библиотеке',
+ru:{title:'Панель библиотекаря',staff:'Для сотрудников:',tabIdeas:'Предложения',ideasLead:'Что читатели предлагают через форму «Предложи книгу или идею» на главной странице.',ideasEmpty:'Предложений пока нет.',ideaDone:'Сделано',ideaUndo:'Вернуть',ideaDelAsk:'Удалить это предложение?',ideasFail:'Предложения ещё не подключены: в Supabase нужно запустить supabase/schema.sql (раздел 11).',ideaIsDone:'Сделано',staffBtn:'Панель библиотекаря',staffLead:'Введите код библиотекаря, чтобы открыть панель: журнал выдачи, дневник работы, книги, новости и списки для класса.',staffCode:'Код библиотекаря',staffEnter:'Войти в панель',staffWrong:'Неверный код. Попробуйте ещё раз.',staffBack:'Назад ко входу',staffExit:'Выйти из панели',lead:'Изменения сразу видны всем читателям сайта.',tabBooks:'Книги',tabNews:'Новости',tabLib:'О библиотеке',
   addBook:'Добавить книгу',search:'Найти по названию или автору',fAll:'Все книги',fNew:'Добавленные',fEdited:'Изменённые',fHidden:'Скрытые',
   bNew:'Добавлена',bEdited:'Изменена',bHidden:'Скрыта',edit:'Изменить',hide:'Скрыть',show:'Показать',del:'Удалить',revert:'Вернуть как было',
   newBook:'Новая книга',editBook:'Изменить книгу',fTitle:'Название',fAuthor:'Автор',fSection:'Раздел',fGenre:'Жанр',fLang:'Язык книги',fLevel:'Для кого',
@@ -1464,7 +1472,7 @@ ru:{title:'Панель библиотекаря',staff:'Для сотрудни
   needTitle:'Впишите название.',needOnline:'Для онлайн-книги добавьте PDF или ссылку.',tooBig:n=>`Файл больше ${n} МБ.`,badLink:'Ссылка должна начинаться с https://',
   confirmDel:'Удалить книгу «%s» с сайта? Это нельзя отменить.',confirmDelNews:'Удалить новость «%s»?',confirmRevert:'Вернуть книгу «%s» к исходному виду?',
   deleted:'Удалено',hidden:'Книга скрыта с сайта',shown:'Книга снова на сайте',reverted:'Книга возвращена к исходному виду',
-  addNews:'Добавить новость',newsDemo:'Пока вы не добавили ни одной новости, на сайте показаны примеры с пометкой «Пример». Первая ваша новость их заменит.',
+  addNews:'Добавить новость',newsDemo:'Новости, которые вы добавите здесь, сразу появятся на сайте.',
   newsEmpty:'Новостей пока нет.',newNews:'Новая новость',editNews:'Изменить новость',nType:'Тип',nDate:'Дата',nTitle:'Заголовок',nText:'Текст',nImage:'Картинка',
   nLink:'Ссылка (необязательно)',nPublished:'Опубликовать на сайте',draft:'Черновик',
   libLead:'Эти данные показываются в разделе «О библиотеке». Пустые поля на сайте отмечены «Заполнит школа».',
@@ -1473,7 +1481,7 @@ ru:{title:'Панель библиотекаря',staff:'Для сотрудни
   noConfig:'Панель заработает, когда школа подключит Supabase (инструкция — в файле SETUP_LOGIN.md). Сейчас книги и новости меняются в файлах сайта.',
   noUser:'Войдите в аккаунт библиотекаря.',noRole:'У этого аккаунта нет прав библиотекаря. Права выдаёт администратор школы в Supabase: таблица profiles → role = librarian.',
   loadFail:'Не удалось сохранить. Проверьте интернет и права библиотекаря.',panel:'Панель',editOnSite:'Изменить в панели',inRu:'на русском',inKk:'на казахском',inEn:'на английском',optional:'необязательно',count:n=>`${n} ${plural(n,['книга','книги','книг'])}`},
-kk:{title:'Кітапханашы панелі',staff:'Қызметкерлерге:',staffBtn:'Кітапханашы панелі',staffLead:'Панельді ашу үшін кітапханашы кодын енгізіңіз: кітап беру журналы, жұмыс күнделігі, кітаптар, жаңалықтар және сынып тізімдері.',staffCode:'Кітапханашы коды',staffEnter:'Панельге кіру',staffWrong:'Код қате. Қайталап көріңіз.',staffBack:'Кіруге оралу',staffExit:'Панельден шығу',demo:'Панельдің демо нұсқасын көру',lead:'Өзгерістер сайттың барлық оқырманына бірден көрінеді.',tabBooks:'Кітаптар',tabNews:'Жаңалықтар',tabLib:'Кітапхана туралы',
+kk:{title:'Кітапханашы панелі',staff:'Қызметкерлерге:',tabIdeas:'Ұсыныстар',ideasLead:'Оқырмандар басты беттегі «Кітап немесе идея ұсын» пішіні арқылы не ұсынады.',ideasEmpty:'Әзірге ұсыныс жоқ.',ideaDone:'Орындалды',ideaUndo:'Қайтару',ideaDelAsk:'Бұл ұсынысты өшіру керек пе?',ideasFail:'Ұсыныстар әлі қосылмаған: Supabase-те supabase/schema.sql іске қосу керек (11-бөлім).',ideaIsDone:'Орындалды',staffBtn:'Кітапханашы панелі',staffLead:'Панельді ашу үшін кітапханашы кодын енгізіңіз: кітап беру журналы, жұмыс күнделігі, кітаптар, жаңалықтар және сынып тізімдері.',staffCode:'Кітапханашы коды',staffEnter:'Панельге кіру',staffWrong:'Код қате. Қайталап көріңіз.',staffBack:'Кіруге оралу',staffExit:'Панельден шығу',lead:'Өзгерістер сайттың барлық оқырманына бірден көрінеді.',tabBooks:'Кітаптар',tabNews:'Жаңалықтар',tabLib:'Кітапхана туралы',
   addBook:'Кітап қосу',search:'Атауы не авторы бойынша іздеу',fAll:'Барлық кітап',fNew:'Қосылғандар',fEdited:'Өзгертілгендер',fHidden:'Жасырылғандар',
   bNew:'Қосылған',bEdited:'Өзгертілген',bHidden:'Жасырылған',edit:'Өзгерту',hide:'Жасыру',show:'Көрсету',del:'Жою',revert:'Бастапқы күйге қайтару',
   newBook:'Жаңа кітап',editBook:'Кітапты өзгерту',fTitle:'Атауы',fAuthor:'Авторы',fSection:'Бөлім',fGenre:'Жанр',fLang:'Кітап тілі',fLevel:'Кімге арналған',
@@ -1483,7 +1491,7 @@ kk:{title:'Кітапханашы панелі',staff:'Қызметкерлер�
   needTitle:'Атауын жазыңыз.',needOnline:'Онлайн кітапқа PDF не сілтеме қосыңыз.',tooBig:n=>`Файл ${n} МБ-тан үлкен.`,badLink:'Сілтеме https:// деп басталуы керек',
   confirmDel:'«%s» кітабын сайттан жою керек пе? Мұны қайтару мүмкін емес.',confirmDelNews:'«%s» жаңалығын жою керек пе?',confirmRevert:'«%s» кітабын бастапқы күйге қайтару керек пе?',
   deleted:'Жойылды',hidden:'Кітап сайттан жасырылды',shown:'Кітап сайтқа қайта шықты',reverted:'Кітап бастапқы күйге қайтарылды',
-  addNews:'Жаңалық қосу',newsDemo:'Сіз әлі жаңалық қоспағандықтан, сайтта «Мысал» белгісі бар үлгілер көрсетіледі. Алғашқы жаңалығыңыз оларды ауыстырады.',
+  addNews:'Жаңалық қосу',newsDemo:'Осында қосқан жаңалықтарыңыз бірден сайтта шығады.',
   newsEmpty:'Әзірге жаңалық жоқ.',newNews:'Жаңа жаңалық',editNews:'Жаңалықты өзгерту',nType:'Түрі',nDate:'Күні',nTitle:'Тақырып',nText:'Мәтін',nImage:'Сурет',
   nLink:'Сілтеме (міндетті емес)',nPublished:'Сайтта жариялау',draft:'Жоба',
   libLead:'Бұл мәліметтер «Кітапхана туралы» бөлімінде көрсетіледі. Бос өрістер сайтта «Мектеп толтырады» деп белгіленеді.',
@@ -1492,7 +1500,7 @@ kk:{title:'Кітапханашы панелі',staff:'Қызметкерлер�
   noConfig:'Панель мектеп Supabase-ті қосқанда жұмыс істейді (нұсқаулық — SETUP_LOGIN.md файлында). Әзірге кітаптар мен жаңалықтар сайт файлдарында өзгертіледі.',
   noUser:'Кітапханашы аккаунтына кіріңіз.',noRole:'Бұл аккаунтта кітапханашы құқығы жоқ. Құқықты мектеп әкімшісі Supabase-те береді: profiles кестесі → role = librarian.',
   loadFail:'Сақтау мүмкін болмады. Интернетті және кітапханашы құқығын тексеріңіз.',panel:'Панель',editOnSite:'Панельде өзгерту',inRu:'орысша',inKk:'қазақша',inEn:'ағылшынша',optional:'міндетті емес',count:n=>`${n} кітап`},
-en:{title:'Librarian panel',staff:'For staff:',staffBtn:'Librarian panel',staffLead:'Enter the librarian code to open the panel: loans journal, work diary, books, news and class lists.',staffCode:'Librarian code',staffEnter:'Open the panel',staffWrong:'Wrong code. Please try again.',staffBack:'Back to sign in',staffExit:'Leave the panel',demo:'See the panel demo',lead:'Changes are visible to every reader of the site right away.',tabBooks:'Books',tabNews:'News',tabLib:'About the library',
+en:{title:'Librarian panel',staff:'For staff:',tabIdeas:'Suggestions',ideasLead:'What readers suggest through the «Suggest a book or idea» form on the home page.',ideasEmpty:'No suggestions yet.',ideaDone:'Done',ideaUndo:'Undo',ideaDelAsk:'Delete this suggestion?',ideasFail:'Suggestions are not connected yet: run supabase/schema.sql in Supabase (section 11).',ideaIsDone:'Done',staffBtn:'Librarian panel',staffLead:'Enter the librarian code to open the panel: loans journal, work diary, books, news and class lists.',staffCode:'Librarian code',staffEnter:'Open the panel',staffWrong:'Wrong code. Please try again.',staffBack:'Back to sign in',staffExit:'Leave the panel',lead:'Changes are visible to every reader of the site right away.',tabBooks:'Books',tabNews:'News',tabLib:'About the library',
   addBook:'Add a book',search:'Find by title or author',fAll:'All books',fNew:'Added',fEdited:'Edited',fHidden:'Hidden',
   bNew:'Added',bEdited:'Edited',bHidden:'Hidden',edit:'Edit',hide:'Hide',show:'Show',del:'Delete',revert:'Restore original',
   newBook:'New book',editBook:'Edit book',fTitle:'Title',fAuthor:'Author',fSection:'Section',fGenre:'Genre',fLang:'Book language',fLevel:'Who it is for',
@@ -1502,7 +1510,7 @@ en:{title:'Librarian panel',staff:'For staff:',staffBtn:'Librarian panel',staffL
   needTitle:'Enter a title.',needOnline:'For an online book add a PDF or a link.',tooBig:n=>`The file is larger than ${n} MB.`,badLink:'The link must start with https://',
   confirmDel:'Delete “%s” from the site? This cannot be undone.',confirmDelNews:'Delete the news item “%s”?',confirmRevert:'Restore “%s” to its original state?',
   deleted:'Deleted',hidden:'The book is hidden from the site',shown:'The book is back on the site',reverted:'The book is restored',
-  addNews:'Add news',newsDemo:'Until you add news, the site shows examples marked “Example”. Your first news item replaces them.',
+  addNews:'Add news',newsDemo:'News you add here appear on the site right away.',
   newsEmpty:'No news yet.',newNews:'New news item',editNews:'Edit news item',nType:'Type',nDate:'Date',nTitle:'Title',nText:'Text',nImage:'Picture',
   nLink:'Link (optional)',nPublished:'Publish on the site',draft:'Draft',
   libLead:'This is shown in “About the library”. Empty fields are marked “The school will fill this in”.',
@@ -1570,7 +1578,7 @@ function refreshAll(){
   $$('[data-reveal]').forEach(el=>el.classList.add('is-in'));
 }
 const isLibrarian=()=>!!(Account.user&&Account.profile?.role==='librarian');
-const admTabsHTML=cur=>`<nav class="adm-tabs">${[['loans',ln('tab'),'#/admin/loans'],['diary',dy('tab'),'#/admin/diary'],['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']].map(([k,l,h])=>`<a href="${h}" class="${k===cur?'is-on':''}" ${k===cur?'aria-current="page"':''}>${k==='loans'?icon('book'):k==='diary'?icon('clock'):''}${esc(l)}</a>`).join('')}</nav>`;
+const admTabsHTML=cur=>`<nav class="adm-tabs">${[['loans',ln('tab'),'#/admin/loans'],['diary',dy('tab'),'#/admin/diary'],['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['ideas',a('tabIdeas'),'#/admin/ideas'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']].map(([k,l,h])=>`<a href="${h}" class="${k===cur?'is-on':''}" ${k===cur?'aria-current="page"':''}>${k==='loans'?icon('book'):k==='diary'?icon('clock'):''}${esc(l)}</a>`).join('')}</nav>`;
 
 /* ---------- uploads ---------- */
 async function libUpload(file,folder,maxMB){
@@ -1590,7 +1598,7 @@ function renderAdmin(arg,params){
   if(!Account.configured()){view.innerHTML=gate(a('noConfig'));return;}
   if(!Account.user){view.innerHTML=gate(a('noUser'));return;}
   if(!isLibrarian()){view.innerHTML=gate(a('noRole'));return;}
-  const tab=['news','library','loans','diary'].includes(arg)?arg:'books';
+  const tab=['news','library','loans','diary','ideas'].includes(arg)?arg:'books';
   if(arg==='book')return renderBookForm(params?.get('id')||'');
   if(arg==='newsitem')return renderNewsForm(params?.get('id')||'');
   view.innerHTML=`<div class="wrap page adm">
@@ -1598,7 +1606,7 @@ function renderAdmin(arg,params){
     ${admTabsHTML(tab)}
     <div class="adm-body"></div></div>`;
   const body=$('.adm-body',view);
-  if(tab==='books')admBooks(body);else if(tab==='news')admNews(body);else if(tab==='loans')admLoans(body);else if(tab==='diary')admDiary(body);else admLibrary(body);
+  if(tab==='books')admBooks(body);else if(tab==='news')admNews(body);else if(tab==='loans')admLoans(body);else if(tab==='diary')admDiary(body);else if(tab==='ideas')admIdeas(body);else admLibrary(body);
 }
 function admItems(){
   const all=[...(Lib.added||[]),...BASE.all];
@@ -2291,6 +2299,21 @@ async function dySubmit(e,body){
   Diary.rows.push(row);toast(dy('saved'));dyDraw(body);
 }
 
+/* ---------- «Предложения»: what readers sent through the idea form (lib_ideas, librarian only) ---------- */
+async function admIdeas(body){
+  body.innerHTML=`<p class="adm-count">…</p>`;
+  const r=await Account.sb.from('lib_ideas').select('*').order('created_at',{ascending:false});
+  if(r.error){console.warn('ideas',r.error);body.innerHTML=`<p class="ln-note">${esc(a('ideasFail'))}</p>`;return;}
+  let rows=r.data||[];
+  const kindName=k=>t({book:'ideaBook',event:'ideaEvent',feature:'ideaFeature'}[k]||'ideaOther');
+  const draw=()=>{body.innerHTML=`<p class="ln-lead">${esc(a('ideasLead'))}</p>${rows.length?`<ul class="adm-list">${rows.map(x=>`<li class="adm-row idea-row${x.done?' is-hidden':''}"><span class="adm-main"><span class="adm-badges"><i>${esc(kindName(x.kind))}</i><i>${esc(lnDate(String(x.created_at).slice(0,10)))}</i>${x.done?`<i class="is-new">${esc(a('ideaIsDone'))}</i>`:''}</span><span class="idea-text">${esc(x.text)}</span></span><span class="adm-actions"><button type="button" class="btn btn-quiet btn-sm" data-idea-done="${x.id}">${icon(x.done?'reset':'check')}<span>${esc(a(x.done?'ideaUndo':'ideaDone'))}</span></button><button type="button" class="btn btn-quiet btn-sm is-danger" data-idea-del="${x.id}">${esc(a('del'))}</button></span></li>`).join('')}</ul>`:`<p class="ln-empty">${esc(a('ideasEmpty'))}</p>`}`;};
+  draw();
+  body.onclick=async e=>{
+    const d=e.target.closest('[data-idea-done]'),x=e.target.closest('[data-idea-del]');
+    if(d){const row=rows.find(r=>r.id===d.dataset.ideaDone);if(!row)return;const res=await Account.sb.from('lib_ideas').update({done:!row.done}).eq('id',row.id);if(res.error){toast(ln('fail'));return;}row.done=!row.done;draw();}
+    if(x){if(!confirm(a('ideaDelAsk')))return;const res=await Account.sb.from('lib_ideas').delete().eq('id',x.dataset.ideaDel);if(res.error){toast(ln('fail'));return;}rows=rows.filter(r=>r.id!==x.dataset.ideaDel);draw();}
+  };
+}
 /* ---------- teacher panel ---------- */
 function renderTeacher(arg,params){
   const view=$('#view-teacher');document.title=`${c('pTitle')} — qytaphana69`;
