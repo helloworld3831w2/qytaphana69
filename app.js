@@ -1343,6 +1343,16 @@ $('#acctBtn')?.addEventListener('click',()=>{if(Account.user)location.hash='#/pr
 /* ---------- sign in / sign up dialog ---------- */
 let authEl=null;
 function closeAuth(){if(!authEl)return;const el=authEl;authEl=null;el.classList.remove('is-open');setTimeout(()=>el.remove(),200);unlockScroll();}
+/* «Панель библиотекаря» in the sign-in window: a librarian code opens the panel.
+   NOTE: a code checked in the browser only decides which page opens — it is not protection for data.
+   Real student lists, loans and the diary are guarded by the server (Supabase RLS: only accounts with role = 'librarian').
+   Without such an account the code opens the demo panel with sample data. */
+const STAFF_HASH='9b7db63b1e95c2891660533fdcc7e5300af42e36966247b4928db477cd5a0f77',STAFF_KEY='qytaphana69-staff';
+async function staffCodeOk(code){if(!code||!crypto.subtle)return false;const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===STAFF_HASH;}
+function staffOpen(){try{sessionStorage.setItem(STAFF_KEY,'1');}catch{}}
+function staffClose(){try{sessionStorage.removeItem(STAFF_KEY);}catch{}}
+function openStaffPanel(){if(isLibrarian()||window.QYT_DEMO){location.hash='#/admin/loans';return;}location.href='demo-panel.html?role=librarian#/admin/loans';}
+document.addEventListener('click',e=>{if(e.target.closest('[data-open-staff]')){e.preventDefault();openAuth('staff');}if(e.target.closest('[data-staff-exit]')){e.preventDefault();staffClose();if(window.QYT_DEMO)location.href='index.html';else location.hash='#/';}});
 function openAuth(mode,reason){
   closeAuth();
   const el=document.createElement('div');el.className='auth-layer';
@@ -1355,9 +1365,9 @@ function openAuth(mode,reason){
     <p class="auth-msg" role="status" aria-live="polite"></p>
     <button type="button" class="text-btn auth-later" data-auth-close>${t('acctLater')}</button>
     <p class="fine-print auth-privacy">${t('acctPrivacy')}</p>
-    <p class="auth-staff">${esc(a('staff'))} <a href="#/admin" data-auth-close>${esc(a('title'))}</a> · <a href="#/teacher" data-auth-close>${esc(c('staffTeacher'))}</a></p></div>`;
+    <div class="auth-staff"><span>${esc(a('staff'))}</span><button type="button" class="btn btn-quiet btn-sm" data-staff>${icon('sliders')}<span>${esc(a('staffBtn'))}</span></button></div></div>`;
   document.body.append(el);authEl=el;document.body.classList.add('no-scroll');requestAnimationFrame(()=>el.classList.add('is-open'));
-  el.addEventListener('click',e=>{if(e.target.closest('[data-auth-close]'))closeAuth();const tb=e.target.closest('[data-tab]');if(tb)draw(tb.dataset.tab);});
+  el.addEventListener('click',e=>{if(e.target.closest('[data-auth-close]'))closeAuth();const tb=e.target.closest('[data-tab]');if(tb)draw(tb.dataset.tab);if(e.target.closest('[data-staff]'))draw('staff');if(e.target.closest('[data-staff-back]'))draw('login');});
   const form=$('.auth-form',el),msg=$('.auth-msg',el),title=$('#authTitle',el);
   const say=(m,ok)=>{msg.textContent=m||'';msg.classList.toggle('is-ok',!!ok);};
   const field=(name,type,label,auto,extra='')=>`<label class="auth-field"><span>${label}</span><input name="${name}" type="${type}" autocomplete="${auto}" required ${extra}></label>`;
@@ -1365,6 +1375,8 @@ function openAuth(mode,reason){
     mode=m;say('');$('.auth-reason',el).textContent=reason||'';$('.auth-reason',el).hidden=!reason;
     $$('.auth-tabs [data-tab]',el).forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===m)));
     $('.auth-tabs',el).hidden=!(m==='login'||m==='signup');
+    $('.auth-staff',el).hidden=m==='staff';
+    if(m==='staff'){title.textContent=a('staffBtn');form.innerHTML=`<p class="auth-info">${esc(a('staffLead'))}</p>${field('code','password',a('staffCode'),'off','inputmode="numeric" maxlength="12" class="auth-code"')}<button class="btn btn-primary" type="submit">${icon('sliders')}<span>${esc(a('staffEnter'))}</span></button><button type="button" class="text-btn" data-staff-back>${esc(a('staffBack'))}</button>`;form.querySelector('input')?.focus();return;}
     if(m==='info'){title.textContent=t('acctInfoTitle');form.innerHTML=`<p class="auth-info">${t('acctInfo')}</p>`;return;}
     if(m==='login'){title.textContent=t('acctLoginTitle');form.innerHTML=field('email','email',t('acctEmail'),'email')+field('password','password',t('acctPassword'),'current-password')+`<button class="btn btn-primary" type="submit">${t('acctLogin')}</button><button type="button" class="text-btn auth-forgot">${t('acctForgot')}</button>`;}
     if(m==='signup'){title.textContent=t('acctSignupTitle');form.innerHTML=field('username','text',t('acctUsername'),'username','minlength="3" maxlength="20"')+`<small class="auth-hint">${t('acctUsernameHint')}</small>`+field('email','email',t('acctEmail'),'email')+field('password','password',t('acctPassword'),'new-password','minlength="8"')+`<small class="auth-hint">${t('acctPasswordHint')}</small><label class="auth-check"><input type="checkbox" name="consent" required><span>${t('acctConsent')}</span></label><button class="btn btn-primary" type="submit">${t('acctSignup')}</button>`;}
@@ -1374,7 +1386,9 @@ function openAuth(mode,reason){
     form.querySelector('input')?.focus();
   }
   form.addEventListener('submit',async e=>{
-    e.preventDefault();if(!Account.sb){say(t('acctNotReady'));return;}
+    e.preventDefault();
+    if(mode==='staff'){const code=String(new FormData(form).get('code')||'').trim();if(await staffCodeOk(code)){staffOpen();say('',true);closeAuth();openStaffPanel();}else{say(a('staffWrong'));$('input',form).value='';$('input',form).focus();}return;}
+    if(!Account.sb){say(t('acctNotReady'));return;}
     const f=Object.fromEntries(new FormData(form));const btn=$('button[type=submit]',form);btn.disabled=true;say(t('acctWait'),true);
     try{
       if(mode==='login'){const {error}=await Account.sb.auth.signInWithPassword({email:f.email.trim(),password:f.password});if(error)throw error;say(t('acctWelcome'),true);setTimeout(closeAuth,700);}
@@ -1426,7 +1440,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&authEl)closeAuth();
    Real protection is on the server (Supabase Row Level Security, supabase/schema.sql §5):
    only accounts with profiles.role = 'librarian' can write. This code only hides the buttons. */
 const ADM={
-ru:{title:'Панель библиотекаря',staff:'Для сотрудников:',demo:'Посмотреть демо панели',lead:'Изменения сразу видны всем читателям сайта.',tabBooks:'Книги',tabNews:'Новости',tabLib:'О библиотеке',
+ru:{title:'Панель библиотекаря',staff:'Для сотрудников:',staffBtn:'Панель библиотекаря',staffLead:'Введите код библиотекаря, чтобы открыть панель: журнал выдачи, дневник работы, книги, новости и списки для класса.',staffCode:'Код библиотекаря',staffEnter:'Войти в панель',staffWrong:'Неверный код. Попробуйте ещё раз.',staffBack:'Назад ко входу',staffExit:'Выйти из панели',demo:'Посмотреть демо панели',lead:'Изменения сразу видны всем читателям сайта.',tabBooks:'Книги',tabNews:'Новости',tabLib:'О библиотеке',
   addBook:'Добавить книгу',search:'Найти по названию или автору',fAll:'Все книги',fNew:'Добавленные',fEdited:'Изменённые',fHidden:'Скрытые',
   bNew:'Добавлена',bEdited:'Изменена',bHidden:'Скрыта',edit:'Изменить',hide:'Скрыть',show:'Показать',del:'Удалить',revert:'Вернуть как было',
   newBook:'Новая книга',editBook:'Изменить книгу',fTitle:'Название',fAuthor:'Автор',fSection:'Раздел',fGenre:'Жанр',fLang:'Язык книги',fLevel:'Для кого',
@@ -1444,8 +1458,8 @@ ru:{title:'Панель библиотекаря',staff:'Для сотрудни
   librarian:'Библиотекарь',libName:'Имя и фамилия',libRole:'Должность',
   noConfig:'Панель заработает, когда школа подключит Supabase (инструкция — в файле SETUP_LOGIN.md). Сейчас книги и новости меняются в файлах сайта.',
   noUser:'Войдите в аккаунт библиотекаря.',noRole:'У этого аккаунта нет прав библиотекаря. Права выдаёт администратор школы в Supabase: таблица profiles → role = librarian.',
-  loadFail:'Не удалось сохранить. Проверьте интернет и права библиотекаря.',panel:'Панель',editOnSite:'Изменить в панели',inRu:'на русском',inKk:'на казахском',inEn:'на английском',optional:'необязательно',count:n=>`${n} книг`},
-kk:{title:'Кітапханашы панелі',staff:'Қызметкерлерге:',demo:'Панельдің демо нұсқасын көру',lead:'Өзгерістер сайттың барлық оқырманына бірден көрінеді.',tabBooks:'Кітаптар',tabNews:'Жаңалықтар',tabLib:'Кітапхана туралы',
+  loadFail:'Не удалось сохранить. Проверьте интернет и права библиотекаря.',panel:'Панель',editOnSite:'Изменить в панели',inRu:'на русском',inKk:'на казахском',inEn:'на английском',optional:'необязательно',count:n=>`${n} ${plural(n,['книга','книги','книг'])}`},
+kk:{title:'Кітапханашы панелі',staff:'Қызметкерлерге:',staffBtn:'Кітапханашы панелі',staffLead:'Панельді ашу үшін кітапханашы кодын енгізіңіз: кітап беру журналы, жұмыс күнделігі, кітаптар, жаңалықтар және сынып тізімдері.',staffCode:'Кітапханашы коды',staffEnter:'Панельге кіру',staffWrong:'Код қате. Қайталап көріңіз.',staffBack:'Кіруге оралу',staffExit:'Панельден шығу',demo:'Панельдің демо нұсқасын көру',lead:'Өзгерістер сайттың барлық оқырманына бірден көрінеді.',tabBooks:'Кітаптар',tabNews:'Жаңалықтар',tabLib:'Кітапхана туралы',
   addBook:'Кітап қосу',search:'Атауы не авторы бойынша іздеу',fAll:'Барлық кітап',fNew:'Қосылғандар',fEdited:'Өзгертілгендер',fHidden:'Жасырылғандар',
   bNew:'Қосылған',bEdited:'Өзгертілген',bHidden:'Жасырылған',edit:'Өзгерту',hide:'Жасыру',show:'Көрсету',del:'Жою',revert:'Бастапқы күйге қайтару',
   newBook:'Жаңа кітап',editBook:'Кітапты өзгерту',fTitle:'Атауы',fAuthor:'Авторы',fSection:'Бөлім',fGenre:'Жанр',fLang:'Кітап тілі',fLevel:'Кімге арналған',
@@ -1464,7 +1478,7 @@ kk:{title:'Кітапханашы панелі',staff:'Қызметкерлер�
   noConfig:'Панель мектеп Supabase-ті қосқанда жұмыс істейді (нұсқаулық — SETUP_LOGIN.md файлында). Әзірге кітаптар мен жаңалықтар сайт файлдарында өзгертіледі.',
   noUser:'Кітапханашы аккаунтына кіріңіз.',noRole:'Бұл аккаунтта кітапханашы құқығы жоқ. Құқықты мектеп әкімшісі Supabase-те береді: profiles кестесі → role = librarian.',
   loadFail:'Сақтау мүмкін болмады. Интернетті және кітапханашы құқығын тексеріңіз.',panel:'Панель',editOnSite:'Панельде өзгерту',inRu:'орысша',inKk:'қазақша',inEn:'ағылшынша',optional:'міндетті емес',count:n=>`${n} кітап`},
-en:{title:'Librarian panel',staff:'For staff:',demo:'See the panel demo',lead:'Changes are visible to every reader of the site right away.',tabBooks:'Books',tabNews:'News',tabLib:'About the library',
+en:{title:'Librarian panel',staff:'For staff:',staffBtn:'Librarian panel',staffLead:'Enter the librarian code to open the panel: loans journal, work diary, books, news and class lists.',staffCode:'Librarian code',staffEnter:'Open the panel',staffWrong:'Wrong code. Please try again.',staffBack:'Back to sign in',staffExit:'Leave the panel',demo:'See the panel demo',lead:'Changes are visible to every reader of the site right away.',tabBooks:'Books',tabNews:'News',tabLib:'About the library',
   addBook:'Add a book',search:'Find by title or author',fAll:'All books',fNew:'Added',fEdited:'Edited',fHidden:'Hidden',
   bNew:'Added',bEdited:'Edited',bHidden:'Hidden',edit:'Edit',hide:'Hide',show:'Show',del:'Delete',revert:'Restore original',
   newBook:'New book',editBook:'Edit book',fTitle:'Title',fAuthor:'Author',fSection:'Section',fGenre:'Genre',fLang:'Book language',fLevel:'Who it is for',
@@ -1558,7 +1572,7 @@ async function libUpload(file,folder,maxMB){
 let admFilter='all',admQuery='';
 function renderAdmin(arg,params){
   const view=$('#view-admin');document.title=`${a('title')} — qytaphana69`;
-  const gate=msg=>`<div class="wrap page adm"><h1 class="page-title">${a('title')}</h1><p class="page-lead">${msg}</p><div class="empty-actions" style="justify-content:flex-start">${Account.configured()&&!Account.user?`<button type="button" class="btn btn-primary" data-open-auth="login">${t('acctLogin')}</button>`:''}<a class="btn btn-quiet" href="demo-panel.html?role=librarian#/admin/loans">${a('demo')}</a></div></div>`;
+  const gate=msg=>`<div class="wrap page adm"><h1 class="page-title">${a('title')}</h1><p class="page-lead">${msg}</p><div class="empty-actions" style="justify-content:flex-start">${Account.configured()&&!Account.user?`<button type="button" class="btn btn-primary" data-open-auth="login">${t('acctLogin')}</button>`:''}<button type="button" class="btn btn-quiet" data-open-staff>${icon('sliders')}<span>${esc(a('staffBtn'))}</span></button></div></div>`;
   if(!Account.configured()){view.innerHTML=gate(a('noConfig'));return;}
   if(!Account.user){view.innerHTML=gate(a('noUser'));return;}
   if(!isLibrarian()){view.innerHTML=gate(a('noRole'));return;}
@@ -1566,7 +1580,7 @@ function renderAdmin(arg,params){
   if(arg==='book')return renderBookForm(params?.get('id')||'');
   if(arg==='newsitem')return renderNewsForm(params?.get('id')||'');
   view.innerHTML=`<div class="wrap page adm">
-    <header class="adm-head"><div><p class="eyebrow">qytaphana69</p><h1 class="page-title">${a('title')}</h1><p class="page-lead">${a('lead')}</p></div></header>
+    <header class="adm-head"><div><p class="eyebrow">qytaphana69</p><h1 class="page-title">${a('title')}</h1><p class="page-lead">${a('lead')}</p></div><button type="button" class="btn btn-quiet btn-sm adm-exit" data-staff-exit>${icon('arrow-left')}<span>${esc(a('staffExit'))}</span></button></header>
     ${admTabsHTML(tab)}
     <div class="adm-body"></div></div>`;
   const body=$('.adm-body',view);
@@ -1820,7 +1834,7 @@ function renderClassList(id){
 const LN={
 ru:{tab:'Выдача книг',lead:'Кто из учеников какие книги взял. Выдали книгу — она записывается ученику как долг, а в фонде становится на одну меньше. Ученик вернул — нажмите «Вернул», и книга снова в фонде.',
   sTotal:'Экземпляров в фонде',sOut:'На руках у учеников',sIn:'Сейчас в библиотеке',sDebtors:'Учеников с долгом',
-  vClasses:'Классы и ученики',vStock:'Фонд: сколько экземпляров',
+  vClasses:'Классы и ученики',vStock:'Фонд: сколько экземпляров',vDebtors:'Все долги',debtLead:'Все ученики с книгами на руках — сначала те, у кого книга дольше всего.',debtTb:'Показывать учебники',debtNone:'Долгов нет — все книги в библиотеке.',debtOpen:'Открыть класс',
   noClasses:'Классов пока нет. Добавьте класс и впишите учеников.',newClass:'Новый класс',cGrade:'Класс',cLetter:'Буква',cNames:'Ученики — каждый с новой строки',cAdd:'Добавить класс',
   classTitle:(g,l)=>l?`${g} «${l}» класс`:`${g} класс`,
   nStudents:n=>`${n} ${plural(n,['ученик','ученика','учеников'])}`,onHands:n=>`на руках ${n} ${plural(n,['книга','книги','книг'])}`,
@@ -1841,7 +1855,7 @@ ru:{tab:'Выдача книг',lead:'Кто из учеников какие к
   privacy:'Списки учеников и долги видит только библиотекарь.'},
 kk:{tab:'Кітап беру',lead:'Қай оқушы қандай кітап алды. Кітап берілсе — ол оқушыға қарыз болып жазылады, ал қорда біреуге азаяды. Оқушы қайтарса — «Қайтарды» батырмасын басыңыз, кітап қайтадан қорда.',
   sTotal:'Қордағы дана',sOut:'Оқушылардың қолында',sIn:'Қазір кітапханада',sDebtors:'Қарызы бар оқушылар',
-  vClasses:'Сыныптар мен оқушылар',vStock:'Қор: неше дана',
+  vClasses:'Сыныптар мен оқушылар',vStock:'Қор: неше дана',vDebtors:'Барлық қарыздар',debtLead:'Қолында кітабы бар барлық оқушылар — алдымен кітапты ең ұзақ ұстағандар.',debtTb:'Оқулықтарды да көрсету',debtNone:'Қарыз жоқ — барлық кітап кітапханада.',debtOpen:'Сыныпты ашу',
   noClasses:'Әзірге сынып жоқ. Сынып қосып, оқушыларды жазыңыз.',newClass:'Жаңа сынып',cGrade:'Сынып',cLetter:'Әрпі',cNames:'Оқушылар — әрқайсысы жаңа жолдан',cAdd:'Сынып қосу',
   classTitle:(g,l)=>l?`${g} «${l}» сынып`:`${g} сынып`,
   nStudents:n=>`${n} оқушы`,onHands:n=>`қолында ${n} кітап`,
@@ -1862,7 +1876,7 @@ kk:{tab:'Кітап беру',lead:'Қай оқушы қандай кітап а
   privacy:'Оқушылар тізімі мен қарыздарды тек кітапханашы көреді.'},
 en:{tab:'Loans',lead:'Which student has which books. Hand a book out and it is recorded as the student’s loan, with one copy fewer in the library. When it comes back, press «Returned» and the copy is back in stock.',
   sTotal:'Copies in stock',sOut:'Out with students',sIn:'In the library now',sDebtors:'Students with loans',
-  vClasses:'Classes and students',vStock:'Stock: how many copies',
+  vClasses:'Classes and students',vStock:'Stock: how many copies',vDebtors:'All loans',debtLead:'Every student who has books out — the longest-kept first.',debtTb:'Show textbooks',debtNone:'No loans — every book is in the library.',debtOpen:'Open class',
   noClasses:'No classes yet. Add a class and type in the students.',newClass:'New class',cGrade:'Grade',cLetter:'Letter',cNames:'Students — one per line',cAdd:'Add class',
   classTitle:(g,l)=>l?`Grade ${g} «${l}»`:`Grade ${g}`,
   nStudents:n=>`${n} student${n===1?'':'s'}`,onHands:n=>`${n} book${n===1?'':'s'} out`,
@@ -1911,11 +1925,11 @@ function lnDraw(body){
   const stat=(n,l,cls)=>`<div class="ln-stat ${cls}"><b>${n}</b><span>${esc(l)}</span></div>`;
   body.innerHTML=`<p class="ln-lead">${esc(ln('lead'))}</p>
     <div class="ln-stats">${stat(st.reduce((n,s)=>n+(+s.total||0),0),ln('sTotal'),'is-total')}${stat(open.length,ln('sOut'),'is-out')}${stat(st.reduce((n,s)=>n+Loans.avail(s),0),ln('sIn'),'is-in')}${stat(new Set(open.map(l=>l.student_id)).size,ln('sDebtors'),'is-debt')}</div>
-    <div class="ln-seg">${['classes','stock'].map(v=>`<button type="button" data-ln-view="${v}" class="${lnView===v?'is-on':''}" aria-pressed="${lnView===v}">${icon(v==='classes'?'user':'stack')}<span>${esc(ln(v==='classes'?'vClasses':'vStock'))}</span></button>`).join('')}</div>
+    <div class="ln-seg">${['classes','debtors','stock'].map(v=>`<button type="button" data-ln-view="${v}" class="${lnView===v?'is-on':''}" aria-pressed="${lnView===v}">${icon(v==='classes'?'user':v==='debtors'?'clock':'stack')}<span>${esc(ln(v==='classes'?'vClasses':v==='debtors'?'vDebtors':'vStock'))}</span></button>`).join('')}</div>
     <div class="ln-main"></div>
     <p class="ln-privacy">${icon('user')}<span>${esc(ln('privacy'))}</span></p>`;
   const main=$('.ln-main',body);
-  if(lnView==='stock')lnStockView(main);else lnClassesView(main);
+  if(lnView==='stock')lnStockView(main);else if(lnView==='debtors')lnDebtorsView(main);else lnClassesView(main);
   lnFilter(body);
   body.onclick=e=>lnClick(e,body);
   body.onsubmit=e=>lnSubmit(e,body);
@@ -1926,6 +1940,16 @@ function lnFilter(body){const q=norm(lnQuery);$$('.ln-st',body).forEach(li=>{li.
 function lnOptions(){
   return Loans.stock.slice().sort((x,y)=>lnTitle(x).localeCompare(lnTitle(y))).map(s=>{const n=Loans.avail(s);
     return `<option value="${s.id}"${n?'':' disabled'}>${esc(lnTitle(s))} — ${esc(n?ln('left',n):ln('none'))}</option>`;}).join('');
+}
+function lnDebtChip(l){const k=Loans.item(l.stock_id);const old=k&&k.kind!=='textbook'&&lnDays(l.issued_at)>30;
+  return `<span class="ln-debt${old?' is-old':''}">${icon(k?.kind==='textbook'?'cap':'book')}<span class="ln-debt-t">${esc(lnTitle(k))}<small>${esc(ln('since',lnDate(l.issued_at)))}${old?` · ${esc(ln('old'))}`:''}</small></span><button type="button" class="ln-ret" data-ln-ret="${l.id}">${icon('check')}<span>${esc(ln('returned'))}</span></button></span>`;}
+let lnDebtTb=false;
+function lnDebtorsView(main){
+  const open=Loans.open().filter(l=>lnDebtTb||Loans.item(l.stock_id)?.kind!=='textbook');
+  const by=new Map();open.forEach(l=>{if(!by.has(l.student_id))by.set(l.student_id,[]);by.get(l.student_id).push(l);});
+  const rows=[...by.entries()].map(([id,ls])=>({s:Loans.student(id),ls:ls.sort((x,y)=>String(x.issued_at).localeCompare(String(y.issued_at)))})).filter(r=>r.s).sort((x,y)=>String(x.ls[0].issued_at).localeCompare(String(y.ls[0].issued_at)));
+  main.innerHTML=`<section class="ln-panel"><div class="ln-head"><div><h3>${esc(ln('vDebtors'))}</h3><p>${esc(ln('debtLead'))}</p></div><label class="ln-check"><input type="checkbox" data-ln-debttb ${lnDebtTb?'checked':''}> ${esc(ln('debtTb'))}</label></div>
+    ${rows.length?`<ol class="ln-list">${rows.map((r,i)=>`<li class="ln-st has-debt"><span class="ln-num">${i+1}</span><div class="ln-st-main"><div class="ln-st-top"><b>${esc(r.s.full_name)}</b><button type="button" class="ln-cls-chip" data-ln-class="${r.s.grade}|${esc(r.s.class_letter||'')}" data-ln-goclass title="${esc(ln('debtOpen'))}">${r.s.grade}${r.s.class_letter?` «${esc(r.s.class_letter)}»`:''}</button><i class="ln-count">${r.ls.length}</i></div><div class="ln-debts">${r.ls.map(lnDebtChip).join('')}</div></div></li>`).join('')}</ol>`:`<p class="ln-empty">${esc(ln('debtNone'))}</p>`}</section>`;
 }
 function lnClassesView(main){
   const cls=Loans.classes();
@@ -1985,7 +2009,7 @@ function lnStockView(main){
 async function lnClick(e,body){
   const g=s=>e.target.closest(s);let x;
   if((x=g('[data-ln-view]'))){lnView=x.dataset.lnView;lnOpen='';lnForm='';return lnDraw(body);}
-  if((x=g('[data-ln-class]'))){lnClass=x.dataset.lnClass;lnNewClass=false;lnForm='';lnOpen='';lnQuery='';return lnDraw(body);}
+  if((x=g('[data-ln-class]'))){if(x.hasAttribute('data-ln-goclass'))lnView='classes';lnClass=x.dataset.lnClass;lnNewClass=false;lnForm='';lnOpen='';lnQuery='';return lnDraw(body);}
   if((x=g('[data-ln]'))){const k=x.dataset.ln;
     if(k==='newclass')lnNewClass=true;else if(k==='cancelclass')lnNewClass=false;
     else if(k==='issueall'||k==='addst')lnForm=lnForm===k?'':k;else if(k==='closeform')lnForm='';else if(k==='closeissue')lnOpen='';
@@ -2006,6 +2030,7 @@ async function lnClick(e,body){
     Loans.stock=Loans.stock.filter(y=>y.id!==s.id);Loans.loans=Loans.loans.filter(l=>l.stock_id!==s.id);return lnDraw(body);}
 }
 async function lnChange(e,body){
+  if(e.target.matches('[data-ln-debttb]')){lnDebtTb=e.target.checked;return lnDraw(body);}
   const i=e.target.closest('[data-ln-total]');if(!i)return;const s=Loans.item(i.dataset.lnTotal);if(!s)return;
   const out=Loans.outOf(s.id),v=Math.round(+i.value);
   if(!(v>=out)||v>100000){toast(ln('minTotal',out));i.value=+s.total||0;return;}
@@ -2255,14 +2280,14 @@ async function dySubmit(e,body){
 /* ---------- teacher panel ---------- */
 function renderTeacher(arg,params){
   const view=$('#view-teacher');document.title=`${c('pTitle')} — qytaphana69`;
-  const gate=msg=>`<div class="wrap page adm"><h1 class="page-title">${c('pTitle')}</h1><p class="page-lead">${msg}</p><div class="empty-actions" style="justify-content:flex-start">${Account.configured()&&!Account.user?`<button type="button" class="btn btn-primary" data-open-auth="login">${t('acctLogin')}</button>`:''}<a class="btn btn-quiet" href="demo-panel.html?role=teacher#/teacher">${a('demo')}</a></div></div>`;
+  const gate=msg=>`<div class="wrap page adm"><h1 class="page-title">${c('pTitle')}</h1><p class="page-lead">${msg}</p><div class="empty-actions" style="justify-content:flex-start">${Account.configured()&&!Account.user?`<button type="button" class="btn btn-primary" data-open-auth="login">${t('acctLogin')}</button>`:''}<button type="button" class="btn btn-quiet" data-open-staff>${icon('sliders')}<span>${esc(a('staffBtn'))}</span></button></div></div>`;
   if(!Account.configured()){view.innerHTML=gate(c('noConfig'));return;}
   if(!Account.user){view.innerHTML=gate(c('noUser'));return;}
   if(!isTeacher()){view.innerHTML=gate(c('noRole'));return;}
   if(arg==='edit')return renderListForm(params?.get('id')||'');
   const mine=(Lib.lists||[]).filter(l=>l.owner===Account.user.id||isLibrarian()).sort((x,y)=>x.grade-y.grade);
   view.innerHTML=`<div class="wrap page adm">
-    <header class="adm-head"><div><p class="eyebrow">qytaphana69</p><h1 class="page-title">${c('pTitle')}</h1><p class="page-lead">${c('pLead')}</p></div></header>
+    <header class="adm-head"><div><p class="eyebrow">qytaphana69</p><h1 class="page-title">${c('pTitle')}</h1><p class="page-lead">${c('pLead')}</p></div>${isLibrarian()?`<button type="button" class="btn btn-quiet btn-sm adm-exit" data-staff-exit>${icon('arrow-left')}<span>${esc(a('staffExit'))}</span></button>`:''}</header>
     ${isLibrarian()?admTabsHTML('classes'):''}
     <div class="adm-bar"><span></span><a class="btn btn-primary" href="#/teacher/edit">${icon('plus')}<span>${c('newList')}</span></a></div>
     <ul class="adm-list">${mine.length?mine.map(l=>`<li class="adm-row${l.published?'':' is-hidden'}"><span class="cl-badge is-sm"><b>${l.grade}</b>${l.class_letter?`<i>${esc(l.class_letter)}</i>`:''}</span>
