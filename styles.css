@@ -2069,3 +2069,5 @@ body.intro-leaving #view-home>.pk{opacity:0;transform:translateY(10px);transitio
 .dy-table tbody th{z-index:1}
 .dy-sum td,.dy-sum th{height:40px}
 .dy-sum.is-month th,.dy-sum.is-month td{border-top:2px solid #1c2370}
+/* panels (librarian / teacher): plain titles, no yellow wavy underline */
+body.mode-kids .adm .page-title{text-decoration:none}
