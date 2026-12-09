@@ -12,6 +12,26 @@
     lib_news:[{id:'demo-news-1',type:'meeting',date:today,title:{ru:'Пример новости из панели',kk:'Панельден қосылған жаңалық мысалы',en:'Example news added in the panel'},text:{ru:'Так выглядит новость, которую библиотекарь добавил через панель.',kk:'Кітапханашы панель арқылы қосқан жаңалық осылай көрінеді.',en:'This is how a news item added through the panel looks.'},image_url:null,link:null,published:true}],
     class_lists:[{id:'demo-list-1',owner:role==='teacher'?uid:'someone-else',grade:5,class_letter:'А',title:'Пример: летнее чтение',teacher_name:'Учитель (пример)',note:'Так выглядит список, который учитель собрал для своего класса.',book_ids:['s017','s011','s018'],published:true,updated_at:new Date().toISOString()}]
   };
+  /* «Выдача книг»: sample classes, stock and loans (names are made up for the demo) */
+  (function(){
+    const dago=n=>{const z=new Date(Date.now()-n*864e5);return new Date(z-z.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
+    const id=p=>p+'-'+Math.random().toString(36).slice(2,10);
+    const cls=[[1,'Б',['Айгерім Серікқызы','Нұрислам Әбенов','Медина Қайратқызы','Алихан Төлеуов','Інжу Мұратқызы','Ерасыл Бекболатов','Томирис Асанқызы','Дамир Жұмабаев','Аружан Нұрланқызы','Санжар Ермеков','Әмина Болатқызы','Ислам Қасымов','Зере Дәулетқызы','Ахмет Оспанов']],
+               [5,'А',['Ақниет Сағынқызы','Бексұлтан Мұқанов','Дана Ерланқызы','Әли Нұрпейісов','Камила Жанатқызы','Нұрәлі Сейітов','Мадина Әскерқызы','Абылай Тұрсынов','Жансая Қанатқызы','Ерхан Байжанов']]];
+    DB.lib_students=[];cls.forEach(([g,l,names])=>names.forEach(n=>DB.lib_students.push({id:id('st'),grade:g,class_letter:l,full_name:n})));
+    const stock=[['Әліппе',null,'textbook',30],['Ана тілі',null,'textbook',30],['Математика 1-бөлім',null,'textbook',30],['Математика 2-бөлім',null,'textbook',30],['Дүниетану',null,'textbook',30],['Жаратылыстану',null,'textbook',30],['Музыка',null,'textbook',28],
+                 ['Гауһар тас','s001','book',5],['Дермене','s004','book',4],['Алғашқы ұстаз','s018','book',6],['Менің атым Қожа','s043','book',8],['Мейірімді Асқар','s042','book',3],['Нағыз әже қайда?','s051','book',3]];
+    DB.lib_stock=stock.map(([title,book_id,kind,total])=>({id:id('sk'),title,book_id,kind,total}));
+    const sk=t=>DB.lib_stock.find(s=>s.title===t).id;
+    DB.lib_loans=[];
+    const loan=(sid,t,ago,back)=>DB.lib_loans.push({id:id('ln'),student_id:sid,stock_id:sk(t),issued_at:dago(ago),returned_at:back==null?null:dago(back)});
+    const g1=DB.lib_students.filter(s=>s.grade===1),g5=DB.lib_students.filter(s=>s.grade===5);
+    g1.forEach((s,i)=>{loan(s.id,'Әліппе',95);loan(s.id,'Ана тілі',95);loan(s.id,'Математика 1-бөлім',95,i<3?10:null);});
+    loan(g1[4].id,'Мейірімді Асқар',6);loan(g1[7].id,'Нағыз әже қайда?',3);
+    loan(g5[0].id,'Менің атым Қожа',12);loan(g5[0].id,'Алғашқы ұстаз',12);loan(g5[2].id,'Менің атым Қожа',5);loan(g5[3].id,'Гауһар тас',48);
+    loan(g5[5].id,'Менің атым Қожа',20,4);loan(g5[6].id,'Дермене',9);loan(g5[8].id,'Алғашқы ұстаз',2);
+  })();
+  const LOAN_TABLES=['lib_students','lib_stock','lib_loans'];
   const DEF={class_lists:{owner:uid,published:true,book_ids:[],note:'',teacher_name:'',class_letter:''},lib_books:{in_library:true,hidden:false,about:{},author:'',section:'II',lang:'kk'},lib_news:{published:true,text:{}}};
   const user={id:uid,email:role+'@demo.local',user_metadata:{username:DB.profiles[0].username}};
   function q(table){
@@ -21,9 +41,11 @@
       if(st.op==='select'){let out=rows.filter(match).map(r=>({...r}));
         if(table==='class_lists')out=out.filter(r=>r.published||r.owner===uid||role==='librarian');
         if(table==='lib_news')out=out.filter(r=>r.published||role==='librarian').sort((a,b)=>String(b.date).localeCompare(a.date));
+        if(LOAN_TABLES.includes(table)&&role!=='librarian')out=[];
         return {data:st.single?(out[0]||null):out,error:null};}
       if(role==='reader'&&table!=='user_state')return {data:null,error:{message:'demo: no rights'}};
-      if(st.op==='insert'){const r={id:crypto.randomUUID(),...(DEF[table]||{}),...st.row};rows.push(r);return {data:[r],error:null};}
+      if(LOAN_TABLES.includes(table)&&role!=='librarian')return {data:null,error:{message:'demo: no rights'}};
+      if(st.op==='insert'){const add=(Array.isArray(st.row)?st.row:[st.row]).map(x=>({id:crypto.randomUUID(),...(DEF[table]||{}),...x}));rows.push(...add);return {data:add.map(r=>({...r})),error:null};}
       if(st.op==='update'){rows.filter(match).forEach(r=>Object.assign(r,st.row));return {data:null,error:null};}
       if(st.op==='delete'){DB[table]=rows.filter(r=>!match(r));return {data:null,error:null};}
       if(st.op==='upsert'){const key=table==='lib_settings'?'key':table==='user_state'?'user_id':'id';const ex=rows.find(r=>r[key]===st.row[key]);if(ex)Object.assign(ex,st.row);else rows.push({...st.row});return {data:null,error:null};}
@@ -44,7 +66,7 @@
 
   /* demo bar */
   const names={librarian:'Библиотекарь',teacher:'Учитель',reader:'Ученик'};
-  const start={librarian:'#/admin',teacher:'#/teacher',reader:'#/'};
+  const start={librarian:'#/admin/loans',teacher:'#/teacher',reader:'#/'};
   addEventListener('DOMContentLoaded',()=>{
     const bar=document.createElement('div');bar.className='demo-bar';
     bar.innerHTML=`<b>ДЕМО</b><span>Вы смотрите как: <strong>${names[role]}</strong>. Ничего не сохраняется — после перезагрузки всё сбросится.</span>

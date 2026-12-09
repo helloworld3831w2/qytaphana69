@@ -204,3 +204,49 @@ create policy "avatar delete own" on storage.objects for delete to authenticated
 drop policy if exists "avatar read own" on storage.objects;
 create policy "avatar read own" on storage.objects for select to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- ====================================================================
+-- 9. «Выдача книг» (#/admin/loans): students by class, copies in stock, who has which book.
+--    ONLY the librarian can read or change these tables: student names and loans are personal data.
+--    One lib_loans row = one copy given to one student; returned_at empty = the student still has it.
+--    Copies in the library = lib_stock.total minus open loans (the site counts it).
+create table if not exists public.lib_students (
+  id uuid primary key default gen_random_uuid(),
+  grade int not null check (grade between 0 and 11),
+  class_letter text not null default '' check (char_length(class_letter) <= 3),
+  full_name text not null check (char_length(full_name) between 1 and 120),
+  created_at timestamptz not null default now()
+);
+create table if not exists public.lib_stock (
+  id uuid primary key default gen_random_uuid(),
+  book_id text,                                   -- 's043' when it is a book from the catalog, empty for textbooks
+  title text not null check (char_length(title) between 1 and 200),
+  kind text not null default 'book' check (kind in ('book','textbook')),
+  total int not null default 0 check (total between 0 and 100000),
+  created_at timestamptz not null default now()
+);
+create table if not exists public.lib_loans (
+  id uuid primary key default gen_random_uuid(),
+  student_id uuid not null references public.lib_students(id) on delete cascade,
+  stock_id uuid not null references public.lib_stock(id) on delete cascade,
+  issued_at date not null default current_date,
+  returned_at date,
+  created_at timestamptz not null default now()
+);
+create index if not exists lib_loans_student on public.lib_loans(student_id);
+create index if not exists lib_loans_stock on public.lib_loans(stock_id);
+
+alter table public.lib_students enable row level security;
+alter table public.lib_stock enable row level security;
+alter table public.lib_loans enable row level security;
+drop policy if exists "students librarian" on public.lib_students;
+create policy "students librarian" on public.lib_students for all to authenticated
+  using (public.is_librarian()) with check (public.is_librarian());
+drop policy if exists "stock librarian" on public.lib_stock;
+create policy "stock librarian" on public.lib_stock for all to authenticated
+  using (public.is_librarian()) with check (public.is_librarian());
+drop policy if exists "loans librarian" on public.lib_loans;
+create policy "loans librarian" on public.lib_loans for all to authenticated
+  using (public.is_librarian()) with check (public.is_librarian());
+revoke all on public.lib_students, public.lib_stock, public.lib_loans from anon;
+grant select, insert, update, delete on public.lib_students, public.lib_stock, public.lib_loans to authenticated;

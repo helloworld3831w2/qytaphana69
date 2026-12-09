@@ -36,7 +36,7 @@ ru:{
   days:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],
   faqTitle:'Частые вопросы',faq1:'Как найти нужную книгу?',faq1a:'Введи название или автора в поиске на главной или открой каталог. Фильтры помогут выбрать раздел, жанр и язык.',faq2:'Как взять книгу домой?',faq2a:'Если у книги отметка «Есть в школьной библиотеке», подойди к библиотекарю — он подскажет, как её получить.',faq3:'Как предложить книгу или идею?',faq3a:'Заполни форму внизу главной страницы. В бета-версии она ничего не отправляет — это макет для обсуждения.',faq4:'Можно ли читать книги онлайн?',faq4a:'Да, если у книги есть кнопка «Читать онлайн». Материалы с отметкой «Только онлайн» открываются на сайте источника.',
   ideaTitle:'Предложи книгу или идею',ideaLead:'Чего не хватает библиотеке? Это демонстрационная форма — она пока ничего не отправляет.',ideaLabel:'Тема',ideaText:'Сообщение',ideaBook:'Предложить книгу',ideaEvent:'Предложить событие',ideaFeature:'Предложить функцию',ideaOther:'Другое',ideaPlaceholder:'Напиши пару слов — что было бы полезно? Имя и контакты указывать не нужно.',sendIdea:'Отправить идею',formToast:'Спасибо! В бета-версии форма пока ничего не отправляет.',formEmpty:'Напиши хотя бы пару слов.',
-  footerBeta:'Бета-версия · новости — демонстрационные примеры',backTop:'Наверх',
+  footerDemo:'Демо: панель библиотекаря и учителя',footerBeta:'Бета-версия · новости — демонстрационные примеры',backTop:'Наверх',
   catTitle:'Каталог книг',catTotal:(a,b,c)=>`${a} книг в школьном фонде · ${b} онлайн-книг · ${c} цифровых ресурсов`,catSearch:'Название или автор',allSections:'Все разделы',allSubs:'Все',filterGenre:'Жанр',filterLang:'Язык',filterAvail:'Наличие',filterGrade:'Класс',any:'Любой',anyAvail:'Все',availFund:'В школьном фонде',availOnline:'Только онлайн',reset:'Сбросить',
   found:n=>`Найдено: ${n} ${plural(n,['книга','книги','книг'])}`,nothing:'Ничего не нашлось. Попробуй другое название или автора, сбрось фильтры или загляни в подборки.',catNote:'Книги с отметкой «Онлайн · читать на сайте» открываются прямо здесь — текст загружается с Викитеки. Материалы «Только онлайн» открываются на сайте источника.',
   g_fairy:'Сказки',g_prose:'Художественная проза',g_poetry:'Поэзия',g_historical:'Исторический роман',g_nonfiction:'Нон-фикшн и справочники',g_dictionary:'Словари',g_encyclopedia:'Энциклопедии',g_periodical:'Периодика',g_textbook:'Учебники',
@@ -86,7 +86,7 @@ kk:{
   days:['Дүйсенбі','Сейсенбі','Сәрсенбі','Бейсенбі','Жұма','Сенбі','Жексенбі'],
   faqTitle:'Жиі қойылатын сұрақтар',faq1:'Керек кітапты қалай табамын?',faq1a:'Басты беттегі іздеуге кітап атауын не авторын жаз немесе каталогты аш. Сүзгілер бөлім, жанр және тілді таңдауға көмектеседі.',faq2:'Кітапты үйге қалай аламын?',faq2a:'Кітапта «Мектеп кітапханасында бар» белгісі болса, кітапханашыға бар — ол қалай алуға болатынын айтады.',faq3:'Кітапты немесе идеяны қалай ұсынамын?',faq3a:'Басты беттің төменгі жағындағы пішінді толтыр. Бета-нұсқада ол ештеңе жібермейді.',faq4:'Кітапты онлайн оқуға бола ма?',faq4a:'Иә, егер кітапта «Онлайн оқу» батырмасы болса. «Тек онлайн» материалдары дереккөз сайтында ашылады.',
   ideaTitle:'Кітап немесе идея ұсын',ideaLead:'Кітапханаға не жетіспейді? Бұл көрсетілім пішіні — әзірге ештеңе жібермейді.',ideaLabel:'Тақырып',ideaText:'Хабарлама',ideaBook:'Кітап ұсыну',ideaEvent:'Іс-шара ұсыну',ideaFeature:'Функция ұсыну',ideaOther:'Басқа',ideaPlaceholder:'Пайдалы болар еді деген ойыңды жаз. Есім мен байланыс керек емес.',sendIdea:'Идеяны жіберу',formToast:'Рақмет! Бета-нұсқада пішін әзірге ештеңе жібермейді.',formEmpty:'Бірер сөз жазып көр.',
-  footerBeta:'Бета-нұсқа · жаңалықтар — көрсетілім үлгілері',backTop:'Жоғары',
+  footerDemo:'Демо: кітапханашы мен мұғалім панелі',footerBeta:'Бета-нұсқа · жаңалықтар — көрсетілім үлгілері',backTop:'Жоғары',
   catTitle:'Кітап каталогы',catTotal:(a,b,c)=>`${a} кітап мектеп қорында · ${b} онлайн кітап · ${c} цифрлық ресурс`,catSearch:'Атауы немесе авторы',allSections:'Барлық бөлім',allSubs:'Барлығы',filterGenre:'Жанр',filterLang:'Тіл',filterAvail:'Қолжетімділік',filterGrade:'Сынып',any:'Кез келген',anyAvail:'Барлығы',availFund:'Мектеп қорында',availOnline:'Тек онлайн',reset:'Тазарту',
   found:n=>`Табылды: ${n} кітап`,nothing:'Ештеңе табылмады. Басқа атау не автор жазып көр, сүзгілерді тазарт немесе топтамаларды қара.',catNote:'«Онлайн · сайтта оқу» белгісі бар кітаптар осы жерде ашылады — мәтін Уикидереккөзден жүктеледі. «Тек онлайн» материалдары дереккөз сайтында ашылады.',
   g_fairy:'Ертегілер',g_prose:'Көркем проза',g_poetry:'Поэзия',g_historical:'Тарихи роман',g_nonfiction:'Танымдық және анықтамалық',g_dictionary:'Сөздіктер',g_encyclopedia:'Энциклопедиялар',g_periodical:'Мерзімді басылымдар',g_textbook:'Оқулықтар',
@@ -136,7 +136,7 @@ en:{
   days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
   faqTitle:'Frequently asked questions',faq1:'How do I find a book?',faq1a:'Type a title or author in the search on the home page or open the catalog. Filters help you pick a section, genre and language.',faq2:'How can I borrow a book?',faq2a:'If the book says “In the school library”, ask the librarian how to borrow it.',faq3:'How do I suggest a book or idea?',faq3a:'Use the form at the bottom of the home page. This beta form doesn’t send anything yet.',faq4:'Can I read books online?',faq4a:'Yes, when the book has a “Read online” button. “Online only” items open on the source website.',
   ideaTitle:'Suggest a book or idea',ideaLead:'What is your library missing? This demo form doesn’t send anything yet.',ideaLabel:'Topic',ideaText:'Message',ideaBook:'Suggest a book',ideaEvent:'Suggest an event',ideaFeature:'Suggest a feature',ideaOther:'Other',ideaPlaceholder:'A few words about what would be useful. No name or contacts needed.',sendIdea:'Send idea',formToast:'Thanks! This beta form doesn’t send anything yet.',formEmpty:'Write at least a few words.',
-  footerBeta:'Beta · news items are demo samples',backTop:'Back to top',
+  footerDemo:'Demo: librarian and teacher panel',footerBeta:'Beta · news items are demo samples',backTop:'Back to top',
   catTitle:'Book catalog',catTotal:(a,b,c)=>`${a} books in the school collection · ${b} online books · ${c} digital resources`,catSearch:'Title or author',allSections:'All sections',allSubs:'All',filterGenre:'Genre',filterLang:'Language',filterAvail:'Availability',filterGrade:'Grade',any:'Any',anyAvail:'All',availFund:'In the school library',availOnline:'Online only',reset:'Reset',
   found:n=>`Found: ${n} ${n===1?'book':'books'}`,nothing:'Nothing found. Try another title or author, reset the filters or browse the collections.',catNote:'Books marked “Online · read here” open right on this site — the text loads from Wikisource. “Online only” items open on the source website.',
   g_fairy:'Fairy tales',g_prose:'Fiction',g_poetry:'Poetry',g_historical:'Historical novel',g_nonfiction:'Non-fiction & reference',g_dictionary:'Dictionaries',g_encyclopedia:'Encyclopedias',g_periodical:'Periodicals',g_textbook:'Textbooks',
@@ -1542,6 +1542,7 @@ function refreshAll(){
   $$('[data-reveal]').forEach(el=>el.classList.add('is-in'));
 }
 const isLibrarian=()=>!!(Account.user&&Account.profile?.role==='librarian');
+const admTabsHTML=cur=>`<nav class="adm-tabs">${[['loans',ln('tab'),'#/admin/loans'],['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']].map(([k,l,h])=>`<a href="${h}" class="${k===cur?'is-on':''}" ${k===cur?'aria-current="page"':''}>${k==='loans'?icon('book'):''}${esc(l)}</a>`).join('')}</nav>`;
 
 /* ---------- uploads ---------- */
 async function libUpload(file,folder,maxMB){
@@ -1557,20 +1558,19 @@ async function libUpload(file,folder,maxMB){
 let admFilter='all',admQuery='';
 function renderAdmin(arg,params){
   const view=$('#view-admin');document.title=`${a('title')} — qytaphana69`;
-  const gate=msg=>`<div class="wrap page adm"><h1 class="page-title">${a('title')}</h1><p class="page-lead">${msg}</p>${Account.configured()&&!Account.user?`<div class="empty-actions" style="justify-content:flex-start"><button type="button" class="btn btn-primary" data-open-auth="login">${t('acctLogin')}</button></div>`:''}</div>`;
-  if(!Account.configured()){view.innerHTML=gate(a('noConfig'));$('.adm',view).insertAdjacentHTML('beforeend',`<a class="btn btn-quiet" href="demo-panel.html?role=librarian#/admin">${a('demo')}</a>`);return;}
+  const gate=msg=>`<div class="wrap page adm"><h1 class="page-title">${a('title')}</h1><p class="page-lead">${msg}</p><div class="empty-actions" style="justify-content:flex-start">${Account.configured()&&!Account.user?`<button type="button" class="btn btn-primary" data-open-auth="login">${t('acctLogin')}</button>`:''}<a class="btn btn-quiet" href="demo-panel.html?role=librarian#/admin/loans">${a('demo')}</a></div></div>`;
+  if(!Account.configured()){view.innerHTML=gate(a('noConfig'));return;}
   if(!Account.user){view.innerHTML=gate(a('noUser'));return;}
   if(!isLibrarian()){view.innerHTML=gate(a('noRole'));return;}
-  const tab=['news','library'].includes(arg)?arg:'books';
+  const tab=['news','library','loans'].includes(arg)?arg:'books';
   if(arg==='book')return renderBookForm(params?.get('id')||'');
   if(arg==='newsitem')return renderNewsForm(params?.get('id')||'');
-  const tabs=[['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']];
   view.innerHTML=`<div class="wrap page adm">
     <header class="adm-head"><div><p class="eyebrow">qytaphana69</p><h1 class="page-title">${a('title')}</h1><p class="page-lead">${a('lead')}</p></div></header>
-    <nav class="adm-tabs">${tabs.map(([k,l,h])=>`<a href="${h}" class="${k===tab?'is-on':''}" ${k===tab?'aria-current="page"':''}>${esc(l)}</a>`).join('')}</nav>
+    ${admTabsHTML(tab)}
     <div class="adm-body"></div></div>`;
   const body=$('.adm-body',view);
-  if(tab==='books')admBooks(body);else if(tab==='news')admNews(body);else admLibrary(body);
+  if(tab==='books')admBooks(body);else if(tab==='news')admNews(body);else if(tab==='loans')admLoans(body);else admLibrary(body);
 }
 function admItems(){
   const all=[...(Lib.added||[]),...BASE.all];
@@ -1813,18 +1813,258 @@ function renderClassList(id){
   document.title=`${l.title} — qytaphana69`;
 }
 
+/* ================================================================== BOOK LOANS («Выдача книг», librarian only)
+   Tables lib_students, lib_stock, lib_loans (supabase/schema.sql, section 9): only librarians can read or change them.
+   One lib_loans row = one copy handed to one student; empty returned_at = the student still has it.
+   In the library = copies in the stock minus copies on loan, so issuing lowers it and «Вернул» raises it again. */
+const LN={
+ru:{tab:'Выдача книг',lead:'Кто из учеников какие книги взял. Выдали книгу — она записывается ученику как долг, а в фонде становится на одну меньше. Ученик вернул — нажмите «Вернул», и книга снова в фонде.',
+  sTotal:'Экземпляров в фонде',sOut:'На руках у учеников',sIn:'Сейчас в библиотеке',sDebtors:'Учеников с долгом',
+  vClasses:'Классы и ученики',vStock:'Фонд: сколько экземпляров',
+  noClasses:'Классов пока нет. Добавьте класс и впишите учеников.',newClass:'Новый класс',cGrade:'Класс',cLetter:'Буква',cNames:'Ученики — каждый с новой строки',cAdd:'Добавить класс',
+  classTitle:(g,l)=>l?`${g} «${l}» класс`:`${g} класс`,
+  nStudents:n=>`${n} ${plural(n,['ученик','ученика','учеников'])}`,onHands:n=>`на руках ${n} ${plural(n,['книга','книги','книг'])}`,
+  addStudents:'Добавить учеников',addStudentsBtn:'Добавить',
+  issueAll:'Выдать всему классу',issueAllHint:'Каждый ученик класса, у которого этой книги ещё нет, получит по одному экземпляру — как в бланке выдачи учебников.',issueAllBtn:'Выдать классу',
+  find:'Найти ученика',issue:'Выдать',issueBtn:'Выдать',pick:'Выберите книгу из фонда',left:n=>`осталось ${n}`,none:'нет в наличии',qty:'Сколько экземпляров',
+  noDebt:'Долгов нет',returned:'Вернул',returnedToast:(b,s)=>`«${b}» вернули: ${s}. Книга снова в фонде.`,issuedToast:(b,s)=>`«${b}» выдана: ${s}`,
+  issuedAllToast:(n,b)=>`«${b}» выдана ${n} ${plural(n,['ученику','ученикам','ученикам'])}`,
+  notEnough:n=>`В библиотеке осталось только ${n}.`,allHave:'У всех учеников класса эта книга уже есть.',minTotal:n=>`Не меньше, чем сейчас на руках: ${n}.`,
+  delStudent:'Удалить ученика',confirmDelStudent:'Удалить ученика «%s» из списка?',hasDebt:'Сначала ученик должен вернуть книги.',
+  summary:'Сводка по классу',sumBook:'Учебник или книга',sumGiven:'Выдано',sumBack:'Сдано',sumOut:'На руках',sumEmpty:'Этому классу пока ничего не выдавали.',
+  stockAdd:'Добавить в фонд',stTitle:'Название',stTitleHint:'Например: Әліппе — или выберите книгу из каталога',stKind:'Что это',kBook:'Книга',kTextbook:'Учебник',stTotal:'Сколько экземпляров',stAdded:n=>`Добавлено. Всего экземпляров: ${n}.`,
+  stEmpty:'В фонде пока пусто. Впишите книги и учебники и сколько экземпляров каждой есть в библиотеке.',
+  stCols:['Название','Всего','На руках','В библиотеке',''],delStock:'Убрать из фонда',confirmDelStock:'Убрать «%s» из фонда?',stockOut:'Сначала все экземпляры должны вернуться в библиотеку.',
+  since:d=>`с ${d}`,old:'больше месяца',
+  failLoad:'Журнал выдачи ещё не подключён: в Supabase нужно ещё раз запустить файл supabase/schema.sql (он добавит раздел 9).',fail:'Не получилось сохранить. Попробуйте ещё раз.',
+  needNames:'Впишите хотя бы одного ученика.',needTitle:'Впишите название.',saved:'Сохранено',
+  privacy:'Списки учеников и долги видит только библиотекарь.'},
+kk:{tab:'Кітап беру',lead:'Қай оқушы қандай кітап алды. Кітап берілсе — ол оқушыға қарыз болып жазылады, ал қорда біреуге азаяды. Оқушы қайтарса — «Қайтарды» батырмасын басыңыз, кітап қайтадан қорда.',
+  sTotal:'Қордағы дана',sOut:'Оқушылардың қолында',sIn:'Қазір кітапханада',sDebtors:'Қарызы бар оқушылар',
+  vClasses:'Сыныптар мен оқушылар',vStock:'Қор: неше дана',
+  noClasses:'Әзірге сынып жоқ. Сынып қосып, оқушыларды жазыңыз.',newClass:'Жаңа сынып',cGrade:'Сынып',cLetter:'Әрпі',cNames:'Оқушылар — әрқайсысы жаңа жолдан',cAdd:'Сынып қосу',
+  classTitle:(g,l)=>l?`${g} «${l}» сынып`:`${g} сынып`,
+  nStudents:n=>`${n} оқушы`,onHands:n=>`қолында ${n} кітап`,
+  addStudents:'Оқушы қосу',addStudentsBtn:'Қосу',
+  issueAll:'Бүкіл сыныпқа беру',issueAllHint:'Бұл кітабы әлі жоқ әр оқушыға бір данадан беріледі — оқулық беру бланкісіндегідей.',issueAllBtn:'Сыныпқа беру',
+  find:'Оқушыны табу',issue:'Беру',issueBtn:'Беру',pick:'Қордан кітап таңдаңыз',left:n=>`${n} қалды`,none:'қолда жоқ',qty:'Неше дана',
+  noDebt:'Қарызы жоқ',returned:'Қайтарды',returnedToast:(b,s)=>`«${b}» қайтарылды: ${s}. Кітап қайтадан қорда.`,issuedToast:(b,s)=>`«${b}» берілді: ${s}`,
+  issuedAllToast:(n,b)=>`«${b}» ${n} оқушыға берілді`,
+  notEnough:n=>`Кітапханада тек ${n} қалды.`,allHave:'Сыныптағы барлық оқушыда бұл кітап бар.',minTotal:n=>`Қазір қолдағыдан кем болмауы керек: ${n}.`,
+  delStudent:'Оқушыны өшіру',confirmDelStudent:'«%s» оқушысын тізімнен өшіру керек пе?',hasDebt:'Алдымен оқушы кітаптарды қайтаруы керек.',
+  summary:'Сынып бойынша жиынтық',sumBook:'Оқулық не кітап',sumGiven:'Берілгені',sumBack:'Тапсырғаны',sumOut:'Қолында',sumEmpty:'Бұл сыныпқа әзірге ештеңе берілмеген.',
+  stockAdd:'Қорға қосу',stTitle:'Атауы',stTitleHint:'Мысалы: Әліппе — немесе каталогтан кітап таңдаңыз',stKind:'Бұл не',kBook:'Кітап',kTextbook:'Оқулық',stTotal:'Неше дана',stAdded:n=>`Қосылды. Барлығы: ${n} дана.`,
+  stEmpty:'Қор әзірге бос. Кітаптар мен оқулықтарды және кітапханада әрқайсысынан неше дана бар екенін жазыңыз.',
+  stCols:['Атауы','Барлығы','Қолында','Кітапханада',''],delStock:'Қордан алып тастау',confirmDelStock:'«%s» қордан алынсын ба?',stockOut:'Алдымен барлық дана кітапханаға қайтуы керек.',
+  since:d=>`${d} бастап`,old:'бір айдан көп',
+  failLoad:'Кітап беру журналы әлі қосылмаған: Supabase-те supabase/schema.sql файлын қайта іске қосу керек (9-бөлім қосылады).',fail:'Сақталмады. Қайталап көріңіз.',
+  needNames:'Кемінде бір оқушыны жазыңыз.',needTitle:'Атауын жазыңыз.',saved:'Сақталды',
+  privacy:'Оқушылар тізімі мен қарыздарды тек кітапханашы көреді.'},
+en:{tab:'Loans',lead:'Which student has which books. Hand a book out and it is recorded as the student’s loan, with one copy fewer in the library. When it comes back, press «Returned» and the copy is back in stock.',
+  sTotal:'Copies in stock',sOut:'Out with students',sIn:'In the library now',sDebtors:'Students with loans',
+  vClasses:'Classes and students',vStock:'Stock: how many copies',
+  noClasses:'No classes yet. Add a class and type in the students.',newClass:'New class',cGrade:'Grade',cLetter:'Letter',cNames:'Students — one per line',cAdd:'Add class',
+  classTitle:(g,l)=>l?`Grade ${g} «${l}»`:`Grade ${g}`,
+  nStudents:n=>`${n} student${n===1?'':'s'}`,onHands:n=>`${n} book${n===1?'':'s'} out`,
+  addStudents:'Add students',addStudentsBtn:'Add',
+  issueAll:'Issue to the whole class',issueAllHint:'Every student in the class who does not have this book yet gets one copy — like the textbook issue sheet.',issueAllBtn:'Issue to class',
+  find:'Find a student',issue:'Issue',issueBtn:'Issue',pick:'Pick a book from the stock',left:n=>`${n} left`,none:'none left',qty:'How many copies',
+  noDebt:'No loans',returned:'Returned',returnedToast:(b,s)=>`«${b}» returned by ${s}. The copy is back in stock.`,issuedToast:(b,s)=>`«${b}» issued to ${s}`,
+  issuedAllToast:(n,b)=>`«${b}» issued to ${n} student${n===1?'':'s'}`,
+  notEnough:n=>`Only ${n} left in the library.`,allHave:'Every student in the class already has this book.',minTotal:n=>`Cannot be less than the copies out now: ${n}.`,
+  delStudent:'Remove student',confirmDelStudent:'Remove «%s» from the list?',hasDebt:'The student has to return the books first.',
+  summary:'Class summary',sumBook:'Textbook or book',sumGiven:'Issued',sumBack:'Returned',sumOut:'Out',sumEmpty:'Nothing has been issued to this class yet.',
+  stockAdd:'Add to stock',stTitle:'Title',stTitleHint:'E.g. Әліппе — or pick a book from the catalog',stKind:'Type',kBook:'Book',kTextbook:'Textbook',stTotal:'Number of copies',stAdded:n=>`Added. Copies in total: ${n}.`,
+  stEmpty:'The stock is empty. Type in the books and textbooks and how many copies of each the library has.',
+  stCols:['Title','Total','Out','In the library',''],delStock:'Remove from stock',confirmDelStock:'Remove «%s» from the stock?',stockOut:'All copies have to be back in the library first.',
+  since:d=>`since ${d}`,old:'over a month',
+  failLoad:'Loans are not connected yet: run supabase/schema.sql again in Supabase (it adds section 9).',fail:'Could not save. Please try again.',
+  needNames:'Type in at least one student.',needTitle:'Type in a title.',saved:'Saved',
+  privacy:'Only the librarian can see student lists and loans.'}};
+const ln=(k,...x)=>{const v=(LN[lang]||LN.ru)[k]??LN.ru[k];return typeof v==='function'?v(...x):v;};
+const lnToday=()=>{const z=new Date();return new Date(z-z.getTimezoneOffset()*6e4).toISOString().slice(0,10);};
+const lnDate=d=>String(d||'').slice(0,10).split('-').reverse().join('.');
+const lnDays=d=>(Date.now()-new Date(String(d).slice(0,10)+'T00:00:00'))/864e5;
+const Loans={students:[],stock:[],loans:[],
+  async load(){
+    const r=await Promise.all(['lib_students','lib_stock','lib_loans'].map(tb=>Account.sb.from(tb).select('*')));
+    const bad=r.find(x=>x.error);if(bad)throw bad.error;
+    [this.students,this.stock,this.loans]=r.map(x=>x.data||[]);
+  },
+  open(){return this.loans.filter(l=>!l.returned_at);},
+  outOf(id){return this.loans.filter(l=>l.stock_id===id&&!l.returned_at).length;},
+  avail(s){return Math.max(0,(+s.total||0)-this.outOf(s.id));},
+  item(id){return this.stock.find(s=>s.id===id);},
+  student(id){return this.students.find(s=>s.id===id);},
+  classes(){const m=new Map();this.students.forEach(s=>{const k=s.grade+'|'+(s.class_letter||'');if(!m.has(k))m.set(k,{key:k,grade:s.grade,letter:s.class_letter||'',students:[]});m.get(k).students.push(s);});
+    return [...m.values()].sort((x,y)=>x.grade-y.grade||x.letter.localeCompare(y.letter));}
+};
+const lnTitle=s=>s?((s.book_id&&byId[s.book_id]?.title)||s.title||'—'):'—';
+let lnView='classes',lnClass='',lnQuery='',lnOpen='',lnForm='',lnNewClass=false;
+async function admLoans(body){
+  body.innerHTML=`<p class="adm-count">…</p>`;
+  try{await Loans.load();}catch(e){console.warn('loans',e);body.innerHTML=`<p class="ln-note">${esc(ln('failLoad'))}</p>`;return;}
+  lnDraw(body);
+}
+function lnDraw(body){
+  const st=Loans.stock,open=Loans.open();
+  const stat=(n,l,cls)=>`<div class="ln-stat ${cls}"><b>${n}</b><span>${esc(l)}</span></div>`;
+  body.innerHTML=`<p class="ln-lead">${esc(ln('lead'))}</p>
+    <div class="ln-stats">${stat(st.reduce((n,s)=>n+(+s.total||0),0),ln('sTotal'),'is-total')}${stat(open.length,ln('sOut'),'is-out')}${stat(st.reduce((n,s)=>n+Loans.avail(s),0),ln('sIn'),'is-in')}${stat(new Set(open.map(l=>l.student_id)).size,ln('sDebtors'),'is-debt')}</div>
+    <div class="ln-seg">${['classes','stock'].map(v=>`<button type="button" data-ln-view="${v}" class="${lnView===v?'is-on':''}" aria-pressed="${lnView===v}">${icon(v==='classes'?'user':'stack')}<span>${esc(ln(v==='classes'?'vClasses':'vStock'))}</span></button>`).join('')}</div>
+    <div class="ln-main"></div>
+    <p class="ln-privacy">${icon('user')}<span>${esc(ln('privacy'))}</span></p>`;
+  const main=$('.ln-main',body);
+  if(lnView==='stock')lnStockView(main);else lnClassesView(main);
+  lnFilter(body);
+  body.onclick=e=>lnClick(e,body);
+  body.onsubmit=e=>lnSubmit(e,body);
+  body.onchange=e=>lnChange(e,body);
+  body.oninput=e=>{if(e.target.id==='lnFind'){lnQuery=e.target.value;lnFilter(body);}};
+}
+function lnFilter(body){const q=norm(lnQuery);$$('.ln-st',body).forEach(li=>{li.hidden=!!q&&!li.dataset.name.includes(q);});}
+function lnOptions(){
+  return Loans.stock.slice().sort((x,y)=>lnTitle(x).localeCompare(lnTitle(y))).map(s=>{const n=Loans.avail(s);
+    return `<option value="${s.id}"${n?'':' disabled'}>${esc(lnTitle(s))} — ${esc(n?ln('left',n):ln('none'))}</option>`;}).join('');
+}
+function lnClassesView(main){
+  const cls=Loans.classes();
+  if(!cls.some(c=>c.key===lnClass))lnClass=cls[0]?.key||'';
+  const open=Loans.open();
+  const cur=cls.find(c=>c.key===lnClass);
+  const chip=c=>{const ids=new Set(c.students.map(s=>s.id));const n=open.filter(l=>ids.has(l.student_id)).length;
+    return `<button type="button" class="ln-class${c.key===lnClass&&!lnNewClass?' is-on':''}" data-ln-class="${esc(c.key)}"><b>${c.grade}${c.letter?` «${esc(c.letter)}»`:''}</b><small>${esc(ln('nStudents',c.students.length))}</small>${n?`<i title="${esc(ln('sOut'))}">${n}</i>`:''}</button>`;};
+  main.innerHTML=`<div class="ln-classes">
+      <aside class="ln-side">${cls.map(chip).join('')}<button type="button" class="ln-class is-add${lnNewClass||!cur?' is-on':''}" data-ln="newclass">${icon('plus')}<span>${esc(ln('newClass'))}</span></button></aside>
+      <section class="ln-panel">${lnNewClass||!cur?lnNewClassForm(!cur):lnClassPanel(cur)}</section></div>`;
+}
+function lnNewClassForm(first){
+  return `<form class="ln-form" data-ln-form="newclass">
+    ${first?`<p class="ln-empty">${esc(ln('noClasses'))}</p>`:`<h3>${esc(ln('newClass'))}</h3>`}
+    <div class="ln-row"><label>${esc(ln('cGrade'))}<select name="grade">${Array.from({length:11},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></label>
+      <label>${esc(ln('cLetter'))}<input name="letter" maxlength="3" placeholder="А" autocomplete="off"></label></div>
+    <label>${esc(ln('cNames'))}<textarea name="names" rows="8"></textarea></label>
+    <div class="ln-actions"><button class="btn btn-primary" type="submit">${icon('plus')}<span>${esc(ln('cAdd'))}</span></button>${first?'':`<button type="button" class="btn btn-quiet" data-ln="cancelclass">${esc(a('cancel'))}</button>`}</div></form>`;
+}
+function lnClassPanel(c){
+  const open=Loans.open(),ids=new Set(c.students.map(s=>s.id));
+  const opts=lnOptions();
+  const students=c.students.slice().sort((x,y)=>x.full_name.localeCompare(y.full_name,'ru'));
+  const debt=l=>{const k=Loans.item(l.stock_id);const old=k&&k.kind!=='textbook'&&lnDays(l.issued_at)>30;
+    return `<span class="ln-debt${old?' is-old':''}">${icon(k?.kind==='textbook'?'cap':'book')}<span class="ln-debt-t">${esc(lnTitle(k))}<small>${esc(ln('since',lnDate(l.issued_at)))}${old?` · ${esc(ln('old'))}`:''}</small></span><button type="button" class="ln-ret" data-ln-ret="${l.id}">${icon('check')}<span>${esc(ln('returned'))}</span></button></span>`;};
+  const row=(s,i)=>{const mine=open.filter(l=>l.student_id===s.id).sort((x,y)=>String(x.issued_at).localeCompare(String(y.issued_at)));
+    return `<li class="ln-st${mine.length?' has-debt':''}" data-name="${esc(norm(s.full_name))}">
+      <span class="ln-num">${i+1}</span>
+      <div class="ln-st-main"><div class="ln-st-top"><b>${esc(s.full_name)}</b>${mine.length?`<i class="ln-count">${mine.length}</i>`:''}</div>
+        <div class="ln-debts">${mine.length?mine.map(debt).join(''):`<span class="ln-ok">${esc(ln('noDebt'))}</span>`}</div>
+        ${lnOpen===s.id?`<form class="ln-issue" data-ln-form="issue" data-student="${s.id}"><select name="stock" required><option value="">${esc(ln('pick'))}</option>${opts}</select><input type="number" name="qty" min="1" max="10" value="1" title="${esc(ln('qty'))}" aria-label="${esc(ln('qty'))}"><button class="btn btn-primary btn-sm" type="submit">${esc(ln('issueBtn'))}</button><button type="button" class="btn btn-quiet btn-sm" data-ln="closeissue">${esc(a('cancel'))}</button></form>`:''}
+      </div>
+      <div class="ln-st-act"><button type="button" class="btn btn-quiet btn-sm" data-ln-issue="${s.id}">${icon('plus')}<span>${esc(ln('issue'))}</span></button><button type="button" class="icon-btn ln-del" data-ln-delst="${s.id}" title="${esc(ln('delStudent'))}" aria-label="${esc(ln('delStudent'))}">${icon('close')}</button></div></li>`;};
+  const sum=new Map();Loans.loans.filter(l=>ids.has(l.student_id)).forEach(l=>{const r=sum.get(l.stock_id)||{g:0,b:0};r.g++;if(l.returned_at)r.b++;sum.set(l.stock_id,r);});
+  const sumRows=[...sum.entries()].map(([id,r])=>({k:Loans.item(id),...r})).sort((x,y)=>lnTitle(x.k).localeCompare(lnTitle(y.k)));
+  const classOut=open.filter(l=>ids.has(l.student_id)).length;
+  return `<header class="ln-head"><div><h3>${esc(ln('classTitle',c.grade,c.letter))}</h3><p>${esc(ln('nStudents',c.students.length))} · ${esc(ln('onHands',classOut))}</p></div>
+      <div class="ln-head-act"><button type="button" class="btn btn-quiet btn-sm" data-ln="addst">${icon('plus')}<span>${esc(ln('addStudents'))}</span></button><button type="button" class="btn btn-primary btn-sm" data-ln="issueall">${icon('stack')}<span>${esc(ln('issueAll'))}</span></button></div></header>
+    ${lnForm==='issueall'?`<form class="ln-form is-inline" data-ln-form="issueall"><p>${esc(ln('issueAllHint'))}</p><div class="ln-row"><select name="stock" required><option value="">${esc(ln('pick'))}</option>${opts}</select><button class="btn btn-primary btn-sm" type="submit">${esc(ln('issueAllBtn'))}</button><button type="button" class="btn btn-quiet btn-sm" data-ln="closeform">${esc(a('cancel'))}</button></div></form>`:''}
+    ${lnForm==='addst'?`<form class="ln-form is-inline" data-ln-form="addst"><label>${esc(ln('cNames'))}<textarea name="names" rows="5"></textarea></label><div class="ln-actions"><button class="btn btn-primary btn-sm" type="submit">${esc(ln('addStudentsBtn'))}</button><button type="button" class="btn btn-quiet btn-sm" data-ln="closeform">${esc(a('cancel'))}</button></div></form>`:''}
+    <label class="adm-search ln-find">${icon('search')}<input type="search" id="lnFind" placeholder="${esc(ln('find'))}" value="${esc(lnQuery)}" autocomplete="off"></label>
+    <ol class="ln-list">${students.map(row).join('')}</ol>
+    <details class="ln-sum" open><summary>${esc(ln('summary'))}</summary>${sumRows.length?`<div class="ln-table-wrap"><table class="ln-table"><thead><tr><th>${esc(ln('sumBook'))}</th><th>${esc(ln('sumGiven'))}</th><th>${esc(ln('sumBack'))}</th><th>${esc(ln('sumOut'))}</th></tr></thead><tbody>${sumRows.map(r=>`<tr><td>${esc(lnTitle(r.k))}</td><td>${r.g}</td><td>${r.b}</td><td><b>${r.g-r.b}</b></td></tr>`).join('')}</tbody></table></div>`:`<p class="ln-empty">${esc(ln('sumEmpty'))}</p>`}</details>`;
+}
+function lnStockView(main){
+  const rows=Loans.stock.slice().sort((x,y)=>(x.kind===y.kind?0:x.kind==='textbook'?-1:1)||lnTitle(x).localeCompare(lnTitle(y)));
+  main.innerHTML=`<form class="ln-form ln-stock-add" data-ln-form="stock"><h3>${esc(ln('stockAdd'))}</h3>
+      <div class="ln-row"><label class="is-grow">${esc(ln('stTitle'))}<input name="title" list="lnBooks" required maxlength="200" placeholder="${esc(ln('stTitleHint'))}" autocomplete="off"></label>
+        <label>${esc(ln('stKind'))}<select name="kind"><option value="textbook">${esc(ln('kTextbook'))}</option><option value="book">${esc(ln('kBook'))}</option></select></label>
+        <label>${esc(ln('stTotal'))}<input type="number" name="total" min="1" max="100000" value="1" required></label>
+        <button class="btn btn-primary" type="submit">${icon('plus')}<span>${esc(ln('stockAdd'))}</span></button></div>
+      <datalist id="lnBooks">${ALL.filter(b=>b.kind==='school').map(b=>`<option value="${esc(b.title)}">${esc(b.author||'')}</option>`).join('')}</datalist></form>
+    ${rows.length?`<div class="ln-table-wrap"><table class="ln-table ln-stock"><thead><tr>${ln('stCols').map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(s=>{const out=Loans.outOf(s.id),av=Loans.avail(s);
+      return `<tr><td><span class="ln-title">${icon(s.kind==='textbook'?'cap':'book')}<b>${esc(lnTitle(s))}</b></span></td><td><input type="number" class="ln-total" data-ln-total="${s.id}" min="${out}" max="100000" value="${+s.total||0}" aria-label="${esc(ln('stTotal'))}"></td><td>${out}</td><td><b class="ln-avail${av?'':' is-zero'}">${av}</b></td><td><button type="button" class="icon-btn ln-del" data-ln-delstock="${s.id}" title="${esc(ln('delStock'))}" aria-label="${esc(ln('delStock'))}">${icon('close')}</button></td></tr>`;}).join('')}</tbody></table></div>`:`<p class="ln-empty">${esc(ln('stEmpty'))}</p>`}`;
+}
+async function lnClick(e,body){
+  const g=s=>e.target.closest(s);let x;
+  if((x=g('[data-ln-view]'))){lnView=x.dataset.lnView;lnOpen='';lnForm='';return lnDraw(body);}
+  if((x=g('[data-ln-class]'))){lnClass=x.dataset.lnClass;lnNewClass=false;lnForm='';lnOpen='';lnQuery='';return lnDraw(body);}
+  if((x=g('[data-ln]'))){const k=x.dataset.ln;
+    if(k==='newclass')lnNewClass=true;else if(k==='cancelclass')lnNewClass=false;
+    else if(k==='issueall'||k==='addst')lnForm=lnForm===k?'':k;else if(k==='closeform')lnForm='';else if(k==='closeissue')lnOpen='';
+    lnDraw(body);$('.ln-panel form select, .ln-panel form textarea',body)?.focus();return;}
+  if((x=g('[data-ln-issue]'))){lnOpen=lnOpen===x.dataset.lnIssue?'':x.dataset.lnIssue;lnDraw(body);$('.ln-issue select',body)?.focus();return;}
+  if((x=g('[data-ln-ret]'))){const l=Loans.loans.find(y=>y.id===x.dataset.lnRet);if(!l)return;x.disabled=true;const d=lnToday();
+    const res=await Account.sb.from('lib_loans').update({returned_at:d}).eq('id',l.id);if(res.error){toast(ln('fail'));x.disabled=false;return;}
+    l.returned_at=d;toast(ln('returnedToast',lnTitle(Loans.item(l.stock_id)),Loans.student(l.student_id)?.full_name||''));return lnDraw(body);}
+  if((x=g('[data-ln-delst]'))){const s=Loans.student(x.dataset.lnDelst);if(!s)return;
+    if(Loans.open().some(l=>l.student_id===s.id)){toast(ln('hasDebt'));return;}
+    if(!confirm(ln('confirmDelStudent').replace('%s',s.full_name)))return;
+    const res=await Account.sb.from('lib_students').delete().eq('id',s.id);if(res.error){toast(ln('fail'));return;}
+    Loans.students=Loans.students.filter(y=>y.id!==s.id);Loans.loans=Loans.loans.filter(l=>l.student_id!==s.id);return lnDraw(body);}
+  if((x=g('[data-ln-delstock]'))){const s=Loans.item(x.dataset.lnDelstock);if(!s)return;
+    if(Loans.outOf(s.id)){toast(ln('stockOut'));return;}
+    if(!confirm(ln('confirmDelStock').replace('%s',lnTitle(s))))return;
+    const res=await Account.sb.from('lib_stock').delete().eq('id',s.id);if(res.error){toast(ln('fail'));return;}
+    Loans.stock=Loans.stock.filter(y=>y.id!==s.id);Loans.loans=Loans.loans.filter(l=>l.stock_id!==s.id);return lnDraw(body);}
+}
+async function lnChange(e,body){
+  const i=e.target.closest('[data-ln-total]');if(!i)return;const s=Loans.item(i.dataset.lnTotal);if(!s)return;
+  const out=Loans.outOf(s.id),v=Math.round(+i.value);
+  if(!(v>=out)||v>100000){toast(ln('minTotal',out));i.value=+s.total||0;return;}
+  const res=await Account.sb.from('lib_stock').update({total:v}).eq('id',s.id);if(res.error){toast(ln('fail'));i.value=+s.total||0;return;}
+  s.total=v;toast(ln('saved'));lnDraw(body);
+}
+async function lnSubmit(e,body){
+  const f=e.target.closest('[data-ln-form]');if(!f)return;e.preventDefault();
+  const kind=f.dataset.lnForm,fd=new FormData(f),sb=Account.sb,btn=f.querySelector('[type=submit]');
+  const stop=m=>{if(m)toast(m);if(btn)btn.disabled=false;};
+  if(btn)btn.disabled=true;
+  try{
+    if(kind==='newclass'||kind==='addst'){
+      const names=String(fd.get('names')||'').split(/\n+/).map(s=>s.trim().replace(/\s+/g,' ').slice(0,120)).filter(Boolean).slice(0,60);
+      if(!names.length)return stop(ln('needNames'));
+      let grade,letter;
+      if(kind==='newclass'){grade=Math.max(1,Math.min(11,+fd.get('grade')||1));letter=String(fd.get('letter')||'').trim().toLocaleUpperCase('ru').slice(0,3);}
+      else{const c=Loans.classes().find(c=>c.key===lnClass);if(!c)return stop();grade=c.grade;letter=c.letter;}
+      const res=await sb.from('lib_students').insert(names.map(n=>({grade,class_letter:letter,full_name:n}))).select();if(res.error)throw res.error;
+      Loans.students.push(...(res.data||[]));lnClass=grade+'|'+letter;lnNewClass=false;lnForm='';toast(ln('saved'));return lnDraw(body);
+    }
+    if(kind==='issue'||kind==='issueall'){
+      const k=Loans.item(fd.get('stock'));if(!k)return stop(ln('pick'));
+      let who;
+      if(kind==='issue'){const q=Math.max(1,Math.min(10,Math.round(+fd.get('qty')||1)));who=Array(q).fill(f.dataset.student);}
+      else{const c=Loans.classes().find(c=>c.key===lnClass);if(!c)return stop();const open=Loans.open();
+        who=c.students.filter(s=>!open.some(l=>l.student_id===s.id&&l.stock_id===k.id)).map(s=>s.id);if(!who.length)return stop(ln('allHave'));}
+      const av=Loans.avail(k);if(who.length>av)return stop(ln('notEnough',av));
+      const d=lnToday();
+      const res=await sb.from('lib_loans').insert(who.map(id=>({student_id:id,stock_id:k.id,issued_at:d}))).select();if(res.error)throw res.error;
+      Loans.loans.push(...(res.data||[]));
+      toast(kind==='issue'?ln('issuedToast',lnTitle(k),Loans.student(who[0])?.full_name||''):ln('issuedAllToast',who.length,lnTitle(k)));
+      lnOpen='';lnForm='';return lnDraw(body);
+    }
+    if(kind==='stock'){
+      const title=String(fd.get('title')||'').trim().replace(/\s+/g,' ').slice(0,200);if(!title)return stop(ln('needTitle'));
+      const total=Math.max(1,Math.min(100000,Math.round(+fd.get('total')||1)));
+      const ex=Loans.stock.find(s=>norm(lnTitle(s))===norm(title));
+      if(ex){const v=(+ex.total||0)+total;const res=await sb.from('lib_stock').update({total:v}).eq('id',ex.id);if(res.error)throw res.error;ex.total=v;toast(ln('stAdded',v));}
+      else{const b=ALL.find(b=>b.kind==='school'&&norm(b.title)===norm(title));
+        const res=await sb.from('lib_stock').insert({title:b?b.title:title,book_id:b?b.id:null,kind:fd.get('kind')==='book'||b?'book':'textbook',total}).select();if(res.error)throw res.error;
+        Loans.stock.push(...(res.data||[]));toast(ln('stAdded',total));}
+      return lnDraw(body);
+    }
+  }catch(err){console.warn('loans',err);stop(ln('fail'));}
+}
+
 /* ---------- teacher panel ---------- */
 function renderTeacher(arg,params){
   const view=$('#view-teacher');document.title=`${c('pTitle')} — qytaphana69`;
-  const gate=msg=>`<div class="wrap page adm"><h1 class="page-title">${c('pTitle')}</h1><p class="page-lead">${msg}</p>${Account.configured()&&!Account.user?`<div class="empty-actions" style="justify-content:flex-start"><button type="button" class="btn btn-primary" data-open-auth="login">${t('acctLogin')}</button></div>`:''}</div>`;
-  if(!Account.configured()){view.innerHTML=gate(c('noConfig'));$('.adm',view).insertAdjacentHTML('beforeend',`<a class="btn btn-quiet" href="demo-panel.html?role=teacher#/teacher">${a('demo')}</a>`);return;}
+  const gate=msg=>`<div class="wrap page adm"><h1 class="page-title">${c('pTitle')}</h1><p class="page-lead">${msg}</p><div class="empty-actions" style="justify-content:flex-start">${Account.configured()&&!Account.user?`<button type="button" class="btn btn-primary" data-open-auth="login">${t('acctLogin')}</button>`:''}<a class="btn btn-quiet" href="demo-panel.html?role=teacher#/teacher">${a('demo')}</a></div></div>`;
+  if(!Account.configured()){view.innerHTML=gate(c('noConfig'));return;}
   if(!Account.user){view.innerHTML=gate(c('noUser'));return;}
   if(!isTeacher()){view.innerHTML=gate(c('noRole'));return;}
   if(arg==='edit')return renderListForm(params?.get('id')||'');
   const mine=(Lib.lists||[]).filter(l=>l.owner===Account.user.id||isLibrarian()).sort((x,y)=>x.grade-y.grade);
   view.innerHTML=`<div class="wrap page adm">
     <header class="adm-head"><div><p class="eyebrow">qytaphana69</p><h1 class="page-title">${c('pTitle')}</h1><p class="page-lead">${c('pLead')}</p></div></header>
-    ${isLibrarian()?`<nav class="adm-tabs"><a href="#/admin">${esc(a('tabBooks'))}</a><a href="#/admin/news">${esc(a('tabNews'))}</a><a href="#/admin/library">${esc(a('tabLib'))}</a><a href="#/teacher" class="is-on" aria-current="page">${esc(c('title'))}</a></nav>`:''}
+    ${isLibrarian()?admTabsHTML('classes'):''}
     <div class="adm-bar"><span></span><a class="btn btn-primary" href="#/teacher/edit">${icon('plus')}<span>${c('newList')}</span></a></div>
     <ul class="adm-list">${mine.length?mine.map(l=>`<li class="adm-row${l.published?'':' is-hidden'}"><span class="cl-badge is-sm"><b>${l.grade}</b>${l.class_letter?`<i>${esc(l.class_letter)}</i>`:''}</span>
       <span class="adm-main"><b>${esc(l.title)}</b><small>${esc(c('books',(l.book_ids||[]).length))}${l.teacher_name?' · '+esc(l.teacher_name):''}</small><span class="adm-badges"><i class="${l.published?'is-new':'is-hid'}">${c(l.published?'published':'draft')}</i></span></span>
@@ -2121,7 +2361,9 @@ function route(){
     pendingEl=null;
     if(prev.name==='book'&&!pendingCover)pendingCover=prev.arg;
     if(fromCover)fromCover.style.viewTransitionName='book-cover';
-    const vt=document.startViewTransition(update);
+    // safety net: if the browser stalls the transition (e.g. right after the opening animation), switch the page anyway
+    let swapped=false;const swap=()=>{if(swapped)return;swapped=true;update();};
+    const vt=document.startViewTransition(swap);setTimeout(swap,400);
     vt.ready.catch(()=>{});
     vt.finished.catch(()=>{}).finally(()=>{$$('[style*="view-transition-name"]').forEach(el=>el.style.viewTransitionName='');pendingCover=null;});
   }else{update();$$('[style*="view-transition-name"]').forEach(el=>el.style.viewTransitionName='');pendingCover=null;pendingEl=null;}
