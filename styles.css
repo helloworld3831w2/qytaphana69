@@ -1883,6 +1883,3 @@ body.mode-adult .lt-ico{border-radius:8px;background:#ece9e2;color:var(--accent)
 .bm-dur{font-size:.82rem;color:var(--ink-3)}
 @media (max-width:760px){.bm-video-frame{aspect-ratio:4/5}}
 
-/* «Путь к знаниям» (photo + rolling cards 01–05) is part of the welcome screen too, under «Рекомендуем прочитать» */
-body.intro #view-home>.pk{display:block!important}
-body.intro-leaving #view-home>.pk{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .5s var(--ease)}
