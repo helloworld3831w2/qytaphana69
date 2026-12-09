@@ -1984,3 +1984,9 @@ body.intro-leaving #view-home>.pk{opacity:0;transform:translateY(10px);transitio
   .ln-st{grid-template-columns:28px minmax(0,1fr)}
   .ln-st-act{grid-column:2;justify-content:flex-start}
 }
+/* «Журнал выдачи» — a visible button in the menu that opens the librarian loans journal (demo) */
+.main-nav a.nav-journal{display:inline-flex;align-items:center;gap:6px;align-self:center;padding:7px 14px;border-radius:999px;background:#f5b40f;color:#1c2370;font-weight:800;white-space:nowrap;box-shadow:0 8px 18px -12px rgba(194,122,0,.8);transition:transform .2s,box-shadow .2s}
+.main-nav a.nav-journal::after{display:none}
+.main-nav a.nav-journal:hover{color:#1c2370;transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(194,122,0,.9)}
+.main-nav a.nav-journal .i{width:16px;height:16px}
+.m-tabs a.nav-journal{background:#f5b40f;color:#1c2370;font-weight:800}
