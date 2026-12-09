@@ -84,23 +84,7 @@
   window.SUPABASE_CONFIG={url:'https://demo.invalid',anonKey:'demo'};
   window.QYT_DEMO=true;
 
-  /* the demo panel opens after the librarian code (same check as «Панель библиотекаря» in the sign-in window).
-     It only guards the way in to sample data — there is no real data in the demo. */
-  const STAFF_HASH='9b7db63b1e95c2891660533fdcc7e5300af42e36966247b4928db477cd5a0f77';
-  const staffOk=()=>{try{return sessionStorage.getItem('qytaphana69-staff')==='1';}catch{return false;}};
-  async function codeOk(code){if(!code||!crypto.subtle)return false;const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===STAFF_HASH;}
-  function staffGate(){
-    if(staffOk())return;
-    const g=document.createElement('div');g.className='demo-gate';
-    g.innerHTML=`<form class="demo-gate-card"><img src="assets/emblem-69.jpg" alt=""><h2>Панель библиотекаря</h2><p>Введите код библиотекаря</p>
-      <input type="password" inputmode="numeric" maxlength="12" autocomplete="off" aria-label="Код библиотекаря" required>
-      <button class="btn btn-primary" type="submit">Войти в панель</button><p class="demo-gate-msg" role="status"></p><a href="index.html">← На сайт</a></form>`;
-    document.body.append(g);document.body.classList.add('no-scroll');
-    const inp=g.querySelector('input');setTimeout(()=>inp.focus(),50);
-    g.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();
-      if(await codeOk(inp.value.trim())){try{sessionStorage.setItem('qytaphana69-staff','1');}catch{}g.remove();document.body.classList.remove('no-scroll');}
-      else{g.querySelector('.demo-gate-msg').textContent='Неверный код. Попробуйте ещё раз.';inp.value='';inp.focus();}});
-  }
+  /* the demo has sample data only, so it opens without the librarian code (the real panel is checked by the Supabase server) */
 
   /* demo bar */
   const names={librarian:'Библиотекарь',teacher:'Учитель',reader:'Ученик'};
@@ -113,6 +97,5 @@
     // skip the opening animation in the demo
     const skip=()=>{const art=document.querySelector('.mk-art');if(document.body.classList.contains('intro')&&art){art.click();}};
     setTimeout(skip,400);
-    staffGate();
   });
 })();

@@ -1343,16 +1343,28 @@ $('#acctBtn')?.addEventListener('click',()=>{if(Account.user)location.hash='#/pr
 /* ---------- sign in / sign up dialog ---------- */
 let authEl=null;
 function closeAuth(){if(!authEl)return;const el=authEl;authEl=null;el.classList.remove('is-open');setTimeout(()=>el.remove(),200);unlockScroll();}
-/* «Панель библиотекаря» in the sign-in window: a librarian code opens the panel.
-   NOTE: a code checked in the browser only decides which page opens — it is not protection for data.
-   Real student lists, loans and the diary are guarded by the server (Supabase RLS: only accounts with role = 'librarian').
-   Without such an account the code opens the demo panel with sample data. */
-const STAFF_HASH='9b7db63b1e95c2891660533fdcc7e5300af42e36966247b4928db477cd5a0f77',STAFF_KEY='qytaphana69-staff';
-async function staffCodeOk(code){if(!code||!crypto.subtle)return false;const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===STAFF_HASH;}
-function staffOpen(){try{sessionStorage.setItem(STAFF_KEY,'1');}catch{}}
-function staffClose(){try{sessionStorage.removeItem(STAFF_KEY);}catch{}}
-function openStaffPanel(){if(isLibrarian()||window.QYT_DEMO){location.hash='#/admin/loans';return;}location.href='demo-panel.html?role=librarian#/admin/loans';}
-document.addEventListener('click',e=>{if(e.target.closest('[data-open-staff]')){e.preventDefault();openAuth('staff');}if(e.target.closest('[data-staff-exit]')){e.preventDefault();staffClose();if(window.QYT_DEMO)location.href='index.html';else location.hash='#/';}});
+/* «Панель библиотекаря» in the sign-in window.
+   The librarian code is the password of the school's librarian account in Supabase (STAFF_EMAIL, password = STAFF_PREFIX + code).
+   The Supabase SERVER checks it, and its rules (RLS) give student lists, loans, the diary and all panel changes only to
+   accounts with role = 'librarian'. Nothing secret is stored in the site code: no code, no hash.
+   The demo page (demo-panel.html, sample data only) opens the panel without a code. */
+const STAFF_EMAIL='librarian@qytaphana69.invalid',STAFF_PREFIX='qytaphana69-';
+async function staffSignIn(code){
+  if(window.QYT_DEMO)return {ok:true};
+  if(!Account.sb)return {ok:false,msg:t('acctNotReady')};
+  if(!/^\d{4,12}$/.test(code))return {ok:false,msg:a('staffWrong')};
+  const {error}=await Account.sb.auth.signInWithPassword({email:STAFF_EMAIL,password:STAFF_PREFIX+code});
+  if(error){const m=String(error.message||error);return {ok:false,msg:/Invalid login/i.test(m)?a('staffWrong'):/rate limit/i.test(m)?t('acctTooMany'):/Failed to fetch|NetworkError|Load failed/i.test(m)?t('acctNetwork'):m};}
+  return {ok:true};
+}
+const isStaffAccount=()=>!!(Account.user&&String(Account.user.email||'').toLowerCase()===STAFF_EMAIL);
+document.addEventListener('click',async e=>{
+  if(e.target.closest('[data-open-staff]')){e.preventDefault();openAuth('staff');}
+  if(e.target.closest('[data-staff-exit]')){e.preventDefault();
+    if(window.QYT_DEMO){location.href='index.html';return;}
+    if(isStaffAccount()&&Account.sb){try{await Account.push?.();}catch{}await Account.sb.auth.signOut();}
+    location.hash='#/';}
+});
 function openAuth(mode,reason){
   closeAuth();
   const el=document.createElement('div');el.className='auth-layer';
@@ -1387,7 +1399,9 @@ function openAuth(mode,reason){
   }
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    if(mode==='staff'){const code=String(new FormData(form).get('code')||'').trim();if(await staffCodeOk(code)){staffOpen();say('',true);closeAuth();openStaffPanel();}else{say(a('staffWrong'));$('input',form).value='';$('input',form).focus();}return;}
+    if(mode==='staff'){const code=String(new FormData(form).get('code')||'').trim();const sb=$('button[type=submit]',form);sb.disabled=true;say(t('acctWait'),true);
+      const r=await staffSignIn(code);sb.disabled=false;
+      if(r.ok){say('',true);closeAuth();location.hash='#/admin/loans';}else{say(r.msg);$('input',form).value='';$('input',form).focus();}return;}
     if(!Account.sb){say(t('acctNotReady'));return;}
     const f=Object.fromEntries(new FormData(form));const btn=$('button[type=submit]',form);btn.disabled=true;say(t('acctWait'),true);
     try{

@@ -6,14 +6,3 @@
 .demo-bar nav a{padding:6px 12px;border-radius:999px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3)}
 .demo-bar nav a.is-on{background:#fff;color:#1c2370;border-color:#fff}
 @media (max-width:600px){.demo-bar{bottom:8px;padding:8px 10px;gap:8px}.demo-bar span{display:none}}
-/* librarian code before the demo panel */
-.demo-gate{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px;background:rgba(17,21,63,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.demo-gate-card{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(360px,100%);padding:28px 24px 22px;border-radius:26px;background:#fff;text-align:center;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);font-family:Manrope,system-ui,sans-serif}
-.demo-gate-card img{width:64px;height:64px;border-radius:50%}
-.demo-gate-card h2{margin:4px 0 0;font:800 1.4rem Unbounded,Manrope,sans-serif;color:#1c2370}
-.demo-gate-card p{margin:0;color:#5a5f7a}
-.demo-gate-card input{width:100%;padding:12px 14px;border:2px solid rgba(28,35,112,.18);border-radius:14px;font:700 1.4rem Manrope,sans-serif;letter-spacing:.4em;text-align:center}
-.demo-gate-card input:focus{outline:none;border-color:#1c2370}
-.demo-gate-card .btn{width:100%;justify-content:center}
-.demo-gate-msg{min-height:1.2em;color:#b8434f!important;font-weight:700;font-size:.9rem}
-.demo-gate-card a{color:#5a5f7a;font-size:.9rem}

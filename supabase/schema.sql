@@ -34,7 +34,9 @@ create policy "own state delete" on public.user_state for delete using (auth.uid
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, username) values (new.id, new.raw_user_meta_data->>'username');
+  -- accounts made in the Supabase dashboard (e.g. the librarian account) have no username: give them a temporary one
+  insert into public.profiles (id, username)
+  values (new.id, coalesce(nullif(new.raw_user_meta_data->>'username',''), 'user' || substr(replace(new.id::text,'-',''),1,12)));
   return new;
 end; $$;
 drop trigger if exists on_auth_user_created on auth.users;
