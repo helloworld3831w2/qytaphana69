@@ -1542,7 +1542,7 @@ function refreshAll(){
   $$('[data-reveal]').forEach(el=>el.classList.add('is-in'));
 }
 const isLibrarian=()=>!!(Account.user&&Account.profile?.role==='librarian');
-const admTabsHTML=cur=>`<nav class="adm-tabs">${[['loans',ln('tab'),'#/admin/loans'],['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']].map(([k,l,h])=>`<a href="${h}" class="${k===cur?'is-on':''}" ${k===cur?'aria-current="page"':''}>${k==='loans'?icon('book'):''}${esc(l)}</a>`).join('')}</nav>`;
+const admTabsHTML=cur=>`<nav class="adm-tabs">${[['loans',ln('tab'),'#/admin/loans'],['diary',dy('tab'),'#/admin/diary'],['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']].map(([k,l,h])=>`<a href="${h}" class="${k===cur?'is-on':''}" ${k===cur?'aria-current="page"':''}>${k==='loans'?icon('book'):k==='diary'?icon('clock'):''}${esc(l)}</a>`).join('')}</nav>`;
 
 /* ---------- uploads ---------- */
 async function libUpload(file,folder,maxMB){
@@ -1562,7 +1562,7 @@ function renderAdmin(arg,params){
   if(!Account.configured()){view.innerHTML=gate(a('noConfig'));return;}
   if(!Account.user){view.innerHTML=gate(a('noUser'));return;}
   if(!isLibrarian()){view.innerHTML=gate(a('noRole'));return;}
-  const tab=['news','library','loans'].includes(arg)?arg:'books';
+  const tab=['news','library','loans','diary'].includes(arg)?arg:'books';
   if(arg==='book')return renderBookForm(params?.get('id')||'');
   if(arg==='newsitem')return renderNewsForm(params?.get('id')||'');
   view.innerHTML=`<div class="wrap page adm">
@@ -1570,7 +1570,7 @@ function renderAdmin(arg,params){
     ${admTabsHTML(tab)}
     <div class="adm-body"></div></div>`;
   const body=$('.adm-body',view);
-  if(tab==='books')admBooks(body);else if(tab==='news')admNews(body);else if(tab==='loans')admLoans(body);else admLibrary(body);
+  if(tab==='books')admBooks(body);else if(tab==='news')admNews(body);else if(tab==='loans')admLoans(body);else if(tab==='diary')admDiary(body);else admLibrary(body);
 }
 function admItems(){
   const all=[...(Lib.added||[]),...BASE.all];
@@ -2051,6 +2051,205 @@ async function lnSubmit(e,body){
       return lnDraw(body);
     }
   }catch(err){console.warn('loans',err);stop(ln('fail'));}
+}
+
+/* ================================================================== WORK DIARY («Мектеп кітапханасының жұмыс күнделігі», librarian only)
+   The school's paper diary in electronic form, with the same three sections:
+   1) readers and visits by day, 2) issues by day (type, content, language), 3) events.
+   The site counts «Барлығы», the month total, «Айдың басына қарай» (school year so far, before this month) and «Жыл басынан бері».
+   «Журналдан толтыру» fills section 2 from «Выдача книг» (textbooks are left out, as the diary rules say).
+   Table lib_diary (supabase/schema.sql, section 10): id 'readers:2026-12-05' / 'issues:…' / 'event:<random>', kind, day, data. */
+const DY_R=[ // section 1 columns (after «Барлық оқырмандар», which the site adds up)
+  {k:'rereg',kk:'Формуляр бойынша (қайта тіркеуден өткен)',ru:'По формуляру (перерегистрация)',en:'Re-registered'},
+  {k:'new',kk:'Жаңа оқырмандар саны',ru:'Новые читатели',en:'New readers'},
+  {k:'g14',kk:'1–4 сыныптар',ru:'1–4 классы',en:'Grades 1–4',sum:1},
+  {k:'g58',kk:'5–8 сыныптар',ru:'5–8 классы',en:'Grades 5–8',sum:1},
+  {k:'g911',kk:'9–11 сыныптар',ru:'9–11 классы',en:'Grades 9–11',sum:1},
+  {k:'teach',kk:'Ұстаздар',ru:'Учителя',en:'Teachers',sum:1},
+  {k:'other',kk:'Басқалары',ru:'Другие',en:'Others',sum:1},
+  {k:'visits',kk:'Келушілер саны',ru:'Посещений',en:'Visits'},
+  {k:'oral',kk:'Анықтама: ауызша',ru:'Справки устные',en:'Oral enquiries'},
+  {k:'written',kk:'Анықтама: жазбаша',ru:'Справки письменные',en:'Written enquiries'}];
+const DY_I=[ // section 2 columns (after «Барлығы» = books + electronic + periodicals)
+  {k:'books',kk:'Кітаптар',ru:'Книги',en:'Books',sum:1},
+  {k:'emedia',kk:'Электронды ақпарат құралдары',ru:'Электронные носители',en:'Electronic media',sum:1},
+  {k:'period',kk:'Мерзімді басылымдар',ru:'Периодика',en:'Periodicals',sum:1},
+  {k:'nat',kk:'Жаратылыстану',ru:'Естествознание',en:'Natural sciences'},
+  {k:'soc',kk:'Саяси-қоғамдық',ru:'Общественно-политическая',en:'Social & political'},
+  {k:'ling',kk:'Тіл білімі, әдебиеттану',ru:'Языкознание, литературоведение',en:'Linguistics & literary studies'},
+  {k:'fic',kk:'Көркем әдебиет',ru:'Художественная',en:'Fiction'},
+  {k:'psy',kk:'Психология, өнер',ru:'Психология, искусство',en:'Psychology & arts'},
+  {k:'uni',kk:'Әмбебап мазмұнды әдебиет',ru:'Универсальная',en:'General'},
+  {k:'lkk',kk:'Қазақ тілінде',ru:'На казахском',en:'In Kazakh'},
+  {k:'lru',kk:'Орыс тілінде',ru:'На русском',en:'In Russian'},
+  {k:'lfl',kk:'Шет тілінде',ru:'На иностранных',en:'In foreign languages'}];
+const DY={
+ru:{tab:'Дневник работы',title:'Дневник работы библиотеки',cover:'Мектеп кітапханасының жұмыс күнделігі',
+  lead:'Тот же дневник, что библиотека ведёт на бумаге, только на сайте. Впишите цифры за день — итоги за месяц и с начала года сайт считает сам. Страницу можно распечатать.',
+  year:y=>`${y}–${y+1} учебный год`,s1:'1. Читатели и посещения',s2:'2. Выдача изданий',s3:'3. Массовая работа',s4:'Правила ведения',
+  day:'Число',total1:'Всего читателей',total2:'Всего выдано',note:'Примечание',ofThem:'из них',enq:'Справки',content:'По содержанию',langs:'По языку',given:'Выдано',
+  start:'На начало месяца',month:'Всего за месяц',fromYear:'С начала учебного года',
+  print:'Распечатать',fill:'Заполнить из журнала выдачи',fillAsk:'Заполнить «Книги», «Художественная» и языки по журналу выдачи за этот месяц? Дни, где в журнале есть выдачи, будут перезаписаны. Учебники не считаются.',
+  filled:n=>`Заполнено дней: ${n}`,fillNone:'В журнале выдачи за этот месяц нет книг (учебники не считаются).',
+  evAdd:'Добавить мероприятие',evNum:'№',evDate:'Дата',evTitle:'Название и тема мероприятия',evGroup:'С какой группой читателей',evCount:'Участников',evWho:'Ответственный',evNote:'Примечание',
+  evEmpty:'В этом месяце мероприятий пока нет.',evDel:'Удалить',evConfirm:'Удалить мероприятие «%s»?',evHint:'Громкие чтения, обзоры, литературные вечера, читательские конференции, беседы, книжные выставки, клубы',
+  saved:'Сохранено',fail:'Не получилось сохранить. Попробуйте ещё раз.',failLoad:'Дневник ещё не подключён: в Supabase нужно ещё раз запустить файл supabase/schema.sql (он добавит раздел 10).',
+  needTitle:'Впишите название мероприятия.',weekend:'выходной',
+  rules:[['Раздел 1. Читатели и посещения',['«Всего читателей» — сколько читателей записано за день; сайт складывает классы, учителей и других.','Каждое посещение считается отдельно, даже если читатель пришёл несколько раз за день.','Выбывшими считаются читатели, которые заявили, что больше не пользуются библиотекой.']],
+    ['Раздел 2. Выдача изданий',['Единица учёта: книги и брошюры — экземпляр; журналы — номер; газеты — только подшивки.','Книга, срок которой продлили по просьбе читателя, считается выданной заново.','«Всего» = книги + электронные носители + периодика; разбивки по содержанию и языку — это части того же числа.','Выдача учебников в книговыдачу не входит (кроме пособий для личного пользования: подготовка к экзаменам, дополнительное чтение).']],
+    ['Раздел 3. Массовая работа',['Мероприятие записывается сразу после того, как прошло.','Указывайте, с какой группой читателей оно проводилось (возраст), и сколько было участников.','Для выставок отмечайте, какие издания были представлены; если число обслуженных определить нельзя, ставится прочерк.']]]},
+kk:{tab:'Жұмыс күнделігі',title:'Кітапхананың жұмыс күнделігі',cover:'Мектеп кітапханасының жұмыс күнделігі',
+  lead:'Кітапхана қағазда жүргізетін күнделіктің дәл өзі, тек сайтта. Күндік сандарды жазыңыз — айлық және жыл басынан бергі қорытындыны сайт өзі есептейді. Бетті басып шығаруға болады.',
+  year:y=>`${y}–${y+1} оқу жылы`,s1:'1 бөлім. Оқырмандар және келушілер',s2:'2 бөлім. Басылым беру есебі',s3:'3 бөлім. Көпшілік жұмыс',s4:'Күнделік жүргізу ережесі',
+  day:'Ай күндері',total1:'Барлық оқырмандар',total2:'Барлығы берілді',note:'Ескерту',ofThem:'Оның ішінде',enq:'Анықтама берілді',content:'Мазмұны бойынша',langs:'Тілі бойынша',given:'Берілді',
+  start:'Айдың басына қарай',month:'Ай ішінде барлығы',fromYear:'Жыл басынан бері',
+  print:'Басып шығару',fill:'Кітап беру журналынан толтыру',fillAsk:'Осы айдағы «Кітаптар», «Көркем әдебиет» және тілдер бағандарын кітап беру журналы бойынша толтырамыз ба? Журналда беру бар күндер қайта жазылады. Оқулықтар саналмайды.',
+  filled:n=>`Толтырылған күндер: ${n}`,fillNone:'Осы айда журналда кітап берілмеген (оқулықтар саналмайды).',
+  evAdd:'Шара қосу',evNum:'Рет №',evDate:'Өткізілген күні',evTitle:'Шараның атауы мен тақырыбы',evGroup:'Оқырмандардың қандай тобымен өткізілді',evCount:'Қатысушылар саны',evWho:'Өткізуге жауапты адам',evNote:'Ескерту',
+  evEmpty:'Бұл айда әзірге шара жоқ.',evDel:'Өшіру',evConfirm:'«%s» шарасын өшіру керек пе?',evHint:'Дауыстап оқу, библиографиялық шолу, әдеби кештер, оқырман конференциялары, әңгімелер, кітап көрмелері, клубтар',
+  saved:'Сақталды',fail:'Сақталмады. Қайталап көріңіз.',failLoad:'Күнделік әлі қосылмаған: Supabase-те supabase/schema.sql файлын қайта іске қосу керек (10-бөлім қосылады).',
+  needTitle:'Шараның атауын жазыңыз.',weekend:'демалыс',
+  rules:[['1 бөлім. Оқырмандар мен келушілерді есепке алу',['«Барлық оқырмандар» — бір күн ішінде жазылғандардың саны; сайт сыныптарды, ұстаздарды және басқаларды қосады.','Оқырман бір күн ішінде бірнеше рет келсе, әр келуі жеке есептелінеді.','Кітапхананы пайдалануды тоқтатуды мәлімдеген оқырмандар шығарылған болып саналады.']],
+    ['2 бөлім. Құжаттарды беру есебі',['Есеп беру бірлігі: кітаптар мен брошюралар — жеке дана; журналдар — нөмірлер; газеттер — тек тігілген материалдар.','Оқырманның өтініші бойынша оқу мерзімі ұзартылған кітаптар жаңадан алынды деп есептелінеді.','«Барлығы» = кітаптар + электронды құралдар + мерзімді басылымдар; мазмұны мен тілі бойынша бөлу — сол санның бөліктері.','Оқу әдебиетін беру кітап беріліміне жатпайды (емтиханға дайындалу, қосымша оқу үшін жеке пайдалануға берілетіндерден басқа).']],
+    ['3 бөлім. Бұқаралық жұмысты есепке алу',['Бұқаралық іс-шаралар өткізілген соң бірден күнделікке жазылады.','Оқырмандардың жас ерекшелігін және қатысушылар санын көрсетіңіз.','Көрмелерде ұсынылған ақпарат көздерін атап өтіңіз; қызмет көрсетілгендер санын анықтау мүмкін болмаса, сызық қойылады.']]]},
+en:{tab:'Work diary',title:'Library work diary',cover:'Мектеп кітапханасының жұмыс күнделігі',
+  lead:'The same diary the library keeps on paper, now on the site. Type in each day’s numbers — the site adds up the month and the school year. The page can be printed.',
+  year:y=>`School year ${y}–${y+1}`,s1:'1. Readers and visits',s2:'2. Issues',s3:'3. Events',s4:'How to keep it',
+  day:'Day',total1:'All readers',total2:'Issued in total',note:'Note',ofThem:'of them',enq:'Enquiries',content:'By content',langs:'By language',given:'Issued',
+  start:'Before this month',month:'Month total',fromYear:'Since the school year began',
+  print:'Print',fill:'Fill from the loans journal',fillAsk:'Fill «Books», «Fiction» and the language columns from the loans journal for this month? Days with loans in the journal will be overwritten. Textbooks are not counted.',
+  filled:n=>`Days filled: ${n}`,fillNone:'No books were issued in the loans journal this month (textbooks are not counted).',
+  evAdd:'Add event',evNum:'No.',evDate:'Date',evTitle:'Event and topic',evGroup:'Which readers',evCount:'Participants',evWho:'Responsible',evNote:'Note',
+  evEmpty:'No events this month yet.',evDel:'Delete',evConfirm:'Delete the event «%s»?',evHint:'Reading aloud, reviews, literary evenings, reader conferences, talks, book exhibitions, clubs',
+  saved:'Saved',fail:'Could not save. Please try again.',failLoad:'The diary is not connected yet: run supabase/schema.sql again in Supabase (it adds section 10).',
+  needTitle:'Type in the event name.',weekend:'day off',
+  rules:[['Section 1. Readers and visits',['«All readers» is the number of readers recorded that day; the site adds up the grades, teachers and others.','Every visit counts separately, even if the same reader comes several times a day.','Readers who say they no longer use the library count as left.']],
+    ['Section 2. Issues',['Units: books and brochures — copies; magazines — issues; newspapers — bound sets only.','A book whose loan was extended at the reader’s request counts as issued again.','«Total» = books + electronic media + periodicals; content and language are breakdowns of the same number.','Issuing textbooks is not counted (except materials for personal use: exam preparation, extra reading).']],
+    ['Section 3. Events',['Record an event right after it takes place.','Say which readers (age group) it was for and how many took part.','For exhibitions, note what was shown; if the number of people served cannot be known, put a dash.']]]}};
+const dy=(k,...x)=>{const v=(DY[lang]||DY.ru)[k]??DY.ru[k];return typeof v==='function'?v(...x):v;};
+const dyCol=c=>c[lang]||c.ru;
+const Diary={rows:[],
+  async load(){const r=await Account.sb.from('lib_diary').select('*');if(r.error)throw r.error;this.rows=r.data||[];},
+  get(kind,day){return this.rows.find(x=>x.id===kind+':'+day)?.data||{};},
+  events(){return this.rows.filter(x=>x.kind==='event');}
+};
+let dyMonth='',dySec='1',dySaveT={};
+const dyPad=n=>String(n).padStart(2,'0');
+const dyNum=v=>{const n=Math.round(+v);return Number.isFinite(n)&&n>0?n:0;};
+function dyYearStart(ym){const [y,m]=ym.split('-').map(Number);return `${m>=9?y:y-1}-09-01`;}
+function dyDays(ym){const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();return Array.from({length:n},(_,i)=>`${ym}-${dyPad(i+1)}`);}
+const dyMonthName=ym=>{const [y,m]=ym.split('-').map(Number);const s=new Date(y,m-1,1).toLocaleDateString(lang==='kk'?'kk-KZ':lang==='en'?'en-GB':'ru-RU',{month:'long',year:'numeric'});return s.charAt(0).toUpperCase()+s.slice(1);};
+async function admDiary(body){
+  if(!dyMonth)dyMonth=lnToday().slice(0,7);
+  body.innerHTML=`<p class="adm-count">…</p>`;
+  try{await Diary.load();}catch(e){console.warn('diary',e);body.innerHTML=`<p class="ln-note">${esc(dy('failLoad'))}</p>`;return;}
+  dyDraw(body);
+}
+function dySum(kind,days,cols){const tot={};cols.forEach(c=>tot[c.k]=0);days.forEach(d=>{const r=Diary.get(kind,d);cols.forEach(c=>tot[c.k]+=dyNum(r[c.k]));});return tot;}
+function dyTotal(cols,r){return cols.filter(c=>c.sum).reduce((n,c)=>n+dyNum(r[c.k]),0);}
+function dyDraw(body){
+  const ym=dyMonth,y0=+dyYearStart(ym).slice(0,4);
+  body.innerHTML=`<div class="dy">
+    <header class="dy-cover"><img src="assets/emblem-69.jpg" alt=""><div><small>${esc(L(META.school?.name)||'')}</small><b>${esc(dy('cover'))}</b><span>${esc(dy('year',y0))}</span></div></header>
+    <p class="ln-lead dy-noprint">${esc(dy('lead'))}</p>
+    <div class="dy-bar dy-noprint">
+      <div class="dy-month"><button type="button" class="icon-btn" data-dy-month="-1" aria-label="‹">${icon('chev-left')}</button><b>${esc(dyMonthName(ym))}</b><button type="button" class="icon-btn" data-dy-month="1" aria-label="›">${icon('chev-right')}</button></div>
+      <button type="button" class="btn btn-quiet btn-sm" data-dy-print>${icon('stack')}<span>${esc(dy('print'))}</span></button>
+    </div>
+    <div class="ln-seg dy-noprint">${['1','2','3','4'].map(s=>`<button type="button" data-dy-sec="${s}" class="${dySec===s?'is-on':''}" aria-pressed="${dySec===s}"><span>${esc(dy('s'+s))}</span></button>`).join('')}</div>
+    <section class="dy-sheet"><h3 class="dy-print-only">${esc(dy('cover'))} · ${esc(dyMonthName(ym))}</h3>${dySec==='1'?dyReaders(ym):dySec==='2'?dyIssues(ym):dySec==='3'?dyEvents(ym):dyRules()}</section></div>`;
+  body.onclick=e=>dyClick(e,body);
+  body.oninput=e=>dyInput(e,body);
+  body.onsubmit=e=>dySubmit(e,body);
+  body.onchange=null;
+}
+function dyGrid(kind,ym,cols,head,totalLabel){
+  const days=dyDays(ym),ys=dyYearStart(ym);
+  const before=[];for(let d=new Date(ys+'T00:00:00');d<new Date(ym+'-01T00:00:00');d.setDate(d.getDate()+1)){const z=new Date(d-d.getTimezoneOffset()*6e4);before.push(z.toISOString().slice(0,10));}
+  const tB=dySum(kind,before,cols),tM=dySum(kind,days,cols),tY={};cols.forEach(c=>tY[c.k]=tB[c.k]+tM[c.k]);
+  const cell=(r,c,d)=>`<td><input type="number" min="0" max="9999" inputmode="numeric" data-dy="${kind}" data-day="${d}" data-k="${c.k}" value="${dyNum(r[c.k])||''}" aria-label="${esc(dyCol(c))} ${lnDate(d)}"></td>`;
+  const rows=days.map(d=>{const r=Diary.get(kind,d);const wd=new Date(d+'T00:00:00').getDay();const off=wd===0||wd===6;
+    return `<tr class="${off?'is-off':''}"><th scope="row">${+d.slice(8)}${off?`<small>${esc(dy('weekend'))}</small>`:''}</th><td class="dy-total" data-dy-total="${kind}:${d}">${dyTotal(cols,r)||''}</td>${cols.map(c=>cell(r,c,d)).join('')}<td><input type="text" maxlength="200" class="dy-note" data-dy="${kind}" data-day="${d}" data-k="note" value="${esc(r.note||'')}" aria-label="${esc(dy('note'))} ${lnDate(d)}"></td></tr>`;}).join('');
+  const sumRow=(label,t,cls)=>`<tr class="dy-sum ${cls}"><th scope="row">${esc(label)}</th><td class="dy-total">${dyTotal(cols,t)}</td>${cols.map(c=>`<td>${t[c.k]}</td>`).join('')}<td></td></tr>`;
+  return `<div class="dy-wrap"><table class="dy-table"><thead>${head}</thead><tbody>${sumRow(dy('start'),tB,'is-start')}${rows}</tbody><tfoot>${sumRow(dy('month'),tM,'is-month')}${sumRow(dy('fromYear'),tY,'is-year')}</tfoot></table></div>`;
+}
+function dyReaders(ym){
+  const c=DY_R,th=x=>`<th scope="col">${esc(dyCol(x))}</th>`,th2=x=>`<th rowspan="2" scope="col">${esc(dyCol(x))}</th>`;
+  const head=`<tr><th rowspan="2" scope="col">${esc(dy('day'))}</th><th rowspan="2" scope="col" class="dy-total">${esc(dy('total1'))}</th>${th2(c[0])}${th2(c[1])}<th colspan="5" scope="colgroup">${esc(dy('ofThem'))}</th>${th2(c[7])}<th colspan="2" scope="colgroup">${esc(dy('enq'))}</th><th rowspan="2" scope="col">${esc(dy('note'))}</th></tr>
+    <tr>${c.slice(2,7).map(th).join('')}${c.slice(8).map(x=>`<th scope="col">${esc(dyCol(x).replace(/^.*?: /,''))}</th>`).join('')}</tr>`;
+  return `<h3 class="dy-h">${esc(dy('s1'))}</h3>${dyGrid('readers',ym,c,head)}`;
+}
+function dyIssues(ym){
+  const c=DY_I,th=x=>`<th scope="col">${esc(dyCol(x))}</th>`;
+  const head=`<tr><th rowspan="2" scope="col">${esc(dy('day'))}</th><th rowspan="2" scope="col" class="dy-total">${esc(dy('total2'))}</th><th colspan="3" scope="colgroup">${esc(dy('given'))}</th><th colspan="6" scope="colgroup">${esc(dy('content'))}</th><th colspan="3" scope="colgroup">${esc(dy('langs'))}</th><th rowspan="2" scope="col">${esc(dy('note'))}</th></tr>
+    <tr>${c.map(th).join('')}</tr>`;
+  return `<div class="dy-h-row"><h3 class="dy-h">${esc(dy('s2'))}</h3><button type="button" class="btn btn-primary btn-sm dy-noprint" data-dy-fill>${icon('book')}<span>${esc(dy('fill'))}</span></button></div>${dyGrid('issues',ym,c,head)}`;
+}
+function dyEvents(ym){
+  const list=Diary.events().filter(x=>String(x.day).startsWith(ym)).sort((a,b)=>String(a.day).localeCompare(String(b.day)));
+  const today=lnToday();const defDay=today.startsWith(ym)?today:ym+'-01';
+  return `<h3 class="dy-h">${esc(dy('s3'))}</h3><p class="dy-hint dy-noprint">${esc(dy('evHint'))}</p>
+    <form class="ln-form is-inline dy-noprint" data-dy-form="event"><div class="ln-row">
+      <label>${esc(dy('evDate'))}<input type="date" name="day" value="${defDay}" min="${ym}-01" max="${dyDays(ym).at(-1)}" required></label>
+      <label class="is-grow">${esc(dy('evTitle'))}<input name="title" maxlength="200" required></label></div>
+      <div class="ln-row"><label class="is-grow">${esc(dy('evGroup'))}<input name="group" maxlength="120" list="dyGroups"></label>
+      <label>${esc(dy('evCount'))}<input type="number" name="count" min="0" max="9999"></label>
+      <label class="is-grow">${esc(dy('evWho'))}<input name="who" maxlength="120"></label>
+      <label class="is-grow">${esc(dy('evNote'))}<input name="note" maxlength="200"></label>
+      <button class="btn btn-primary" type="submit">${icon('plus')}<span>${esc(dy('evAdd'))}</span></button></div>
+      <datalist id="dyGroups"><option value="1–4 сыныптар"><option value="5–8 сыныптар"><option value="9–11 сыныптар"><option value="Ұстаздар"><option value="Ата-аналар"><option value="Барлық оқырмандар"></datalist></form>
+    ${list.length?`<div class="dy-wrap"><table class="dy-table dy-events"><thead><tr><th>${esc(dy('evNum'))}</th><th>${esc(dy('evDate'))}</th><th>${esc(dy('evTitle'))}</th><th>${esc(dy('evGroup'))}</th><th>${esc(dy('evCount'))}</th><th>${esc(dy('evWho'))}</th><th>${esc(dy('evNote'))}</th><th class="dy-noprint"></th></tr></thead>
+      <tbody>${list.map((x,i)=>{const d=x.data||{};return `<tr><td>${i+1}</td><td>${lnDate(x.day)}</td><td class="dy-left"><b>${esc(d.title||'')}</b></td><td class="dy-left">${esc(d.group||'')}</td><td>${d.count===''||d.count==null?'—':esc(String(d.count))}</td><td class="dy-left">${esc(d.who||'')}</td><td class="dy-left">${esc(d.note||'')}</td><td class="dy-noprint"><button type="button" class="icon-btn ln-del" data-dy-del="${esc(x.id)}" title="${esc(dy('evDel'))}" aria-label="${esc(dy('evDel'))}">${icon('close')}</button></td></tr>`;}).join('')}</tbody></table></div>`:`<p class="ln-empty">${esc(dy('evEmpty'))}</p>`}`;
+}
+function dyRules(){return `<h3 class="dy-h">${esc(dy('s4'))}</h3><div class="dy-rules">${dy('rules').map(([h,items])=>`<section><h4>${esc(h)}</h4><ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`;}
+async function dySave(kind,day){
+  const id=kind+':'+day;let row=Diary.rows.find(x=>x.id===id);
+  const data=row?row.data:{};
+  const res=await Account.sb.from('lib_diary').upsert({id,kind,day,data});
+  if(res.error){toast(dy('fail'));return false;}
+  if(!row)Diary.rows.push({id,kind,day,data});
+  return true;
+}
+function dyInput(e,body){
+  const i=e.target.closest('[data-dy]');if(!i)return;
+  const kind=i.dataset.dy,day=i.dataset.day,k=i.dataset.k,id=kind+':'+day;
+  let row=Diary.rows.find(x=>x.id===id);if(!row){row={id,kind,day,data:{},_new:true};Diary.rows.push(row);}
+  if(k==='note')row.data.note=i.value.slice(0,200);else row.data[k]=dyNum(i.value);
+  const cols=kind==='readers'?DY_R:DY_I;const tc=$(`[data-dy-total="${id}"]`,body);if(tc)tc.textContent=dyTotal(cols,row.data)||'';
+  clearTimeout(dySaveT[id]);dySaveT[id]=setTimeout(async()=>{const r=await Account.sb.from('lib_diary').upsert({id,kind,day,data:row.data});if(r.error){toast(dy('fail'));return;}delete row._new;dyRefreshSums(body);},600);
+}
+function dyRefreshSums(body){ // redraw the total rows without losing the cursor in the day cells
+  const sheet=$('.dy-sheet',body);if(!sheet||!['1','2'].includes(dySec))return;
+  const fresh=document.createElement('div');fresh.innerHTML=dySec==='1'?dyReaders(dyMonth):dyIssues(dyMonth);
+  ['.is-start','.is-month','.is-year'].forEach(s=>{const a=$(`.dy-sum${s}`,sheet),b=$(`.dy-sum${s}`,fresh);if(a&&b)a.innerHTML=b.innerHTML;});
+}
+async function dyClick(e,body){
+  const g=s=>e.target.closest(s);let x;
+  if((x=g('[data-dy-sec]'))){dySec=x.dataset.dySec;return dyDraw(body);}
+  if((x=g('[data-dy-month]'))){const [y,m]=dyMonth.split('-').map(Number);const d=new Date(y,m-1+(+x.dataset.dyMonth),1);dyMonth=`${d.getFullYear()}-${dyPad(d.getMonth()+1)}`;return dyDraw(body);}
+  if(g('[data-dy-print]')){document.body.classList.add('print-diary');const off=()=>{document.body.classList.remove('print-diary');removeEventListener('afterprint',off);};addEventListener('afterprint',off);print();setTimeout(off,1500);return;}
+  if(g('[data-dy-fill]')){
+    let stock=[],loans=[];try{await Loans.load();stock=Loans.stock;loans=Loans.loans;}catch(err){toast(ln('failLoad'));return;}
+    const by={};loans.forEach(l=>{const day=String(l.issued_at).slice(0,10);if(!day.startsWith(dyMonth))return;const k=stock.find(s=>s.id===l.stock_id);if(!k||k.kind==='textbook')return;
+      const b=k.book_id&&byId[k.book_id];const r=by[day]||(by[day]={books:0,fic:0,lkk:0,lru:0,lfl:0});r.books++;
+      if(b&&(b.section==='I'||b.section==='II'))r.fic++;const lg=(b&&b.langs&&b.langs[0])||'';if(lg==='kk')r.lkk++;else if(lg==='ru')r.lru++;else if(lg)r.lfl++;});
+    const days=Object.keys(by);if(!days.length){toast(dy('fillNone'));return;}
+    if(!confirm(dy('fillAsk')))return;
+    for(const d of days){const id='issues:'+d;let row=Diary.rows.find(x=>x.id===id);if(!row){row={id,kind:'issues',day:d,data:{}};Diary.rows.push(row);}Object.assign(row.data,by[d]);
+      const r=await Account.sb.from('lib_diary').upsert({id,kind:'issues',day:d,data:row.data});if(r.error){toast(dy('fail'));return;}}
+    toast(dy('filled',days.length));return dyDraw(body);}
+  if((x=g('[data-dy-del]'))){const row=Diary.rows.find(r=>r.id===x.dataset.dyDel);if(!row||!confirm(dy('evConfirm').replace('%s',row.data?.title||'')))return;
+    const r=await Account.sb.from('lib_diary').delete().eq('id',row.id);if(r.error){toast(dy('fail'));return;}Diary.rows=Diary.rows.filter(y=>y!==row);return dyDraw(body);}
+}
+async function dySubmit(e,body){
+  const f=e.target.closest('[data-dy-form="event"]');if(!f)return;e.preventDefault();
+  const fd=new FormData(f);const title=String(fd.get('title')||'').trim().slice(0,200);if(!title){toast(dy('needTitle'));return;}
+  const day=String(fd.get('day')||'').slice(0,10)||lnToday();const cnt=String(fd.get('count')||'').trim();
+  const row={id:'event:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:'event',day,
+    data:{title,group:String(fd.get('group')||'').trim().slice(0,120),count:cnt===''?'':dyNum(cnt),who:String(fd.get('who')||'').trim().slice(0,120),note:String(fd.get('note')||'').trim().slice(0,200)}};
+  const btn=f.querySelector('[type=submit]');btn.disabled=true;
+  const r=await Account.sb.from('lib_diary').upsert(row);btn.disabled=false;if(r.error){toast(dy('fail'));return;}
+  Diary.rows.push(row);toast(dy('saved'));dyDraw(body);
 }
 
 /* ---------- teacher panel ---------- */

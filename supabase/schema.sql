@@ -250,3 +250,22 @@ create policy "loans librarian" on public.lib_loans for all to authenticated
   using (public.is_librarian()) with check (public.is_librarian());
 revoke all on public.lib_students, public.lib_stock, public.lib_loans from anon;
 grant select, insert, update, delete on public.lib_students, public.lib_stock, public.lib_loans to authenticated;
+
+-- ====================================================================
+-- 10. «Жұмыс күнделігі» (#/admin/diary): the library's work diary, like the paper form.
+--     id = 'readers:2026-12-05' (section 1), 'issues:2026-12-05' (section 2) or 'event:<random>' (section 3);
+--     data = that day's numbers or the event. ONLY the librarian can read or change it.
+create table if not exists public.lib_diary (
+  id text primary key check (char_length(id) between 3 and 80),
+  kind text not null check (kind in ('readers','issues','event')),
+  day date not null,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+create index if not exists lib_diary_day on public.lib_diary(day);
+alter table public.lib_diary enable row level security;
+drop policy if exists "diary librarian" on public.lib_diary;
+create policy "diary librarian" on public.lib_diary for all to authenticated
+  using (public.is_librarian()) with check (public.is_librarian());
+revoke all on public.lib_diary from anon;
+grant select, insert, update, delete on public.lib_diary to authenticated;

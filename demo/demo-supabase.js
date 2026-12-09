@@ -31,7 +31,26 @@
     loan(g5[0].id,'Менің атым Қожа',12);loan(g5[0].id,'Алғашқы ұстаз',12);loan(g5[2].id,'Менің атым Қожа',5);loan(g5[3].id,'Гауһар тас',48);
     loan(g5[5].id,'Менің атым Қожа',20,4);loan(g5[6].id,'Дермене',9);loan(g5[8].id,'Алғашқы ұстаз',2);
   })();
-  const LOAN_TABLES=['lib_students','lib_stock','lib_loans'];
+  /* «Жұмыс күнделігі»: sample diary numbers from 1 September to today, and a few events (demo only) */
+  (function(){
+    let seed=7;const rnd=(a,b)=>{seed=(seed*9301+49297)%233280;return a+Math.floor(seed/233280*(b-a+1));};
+    const pad=n=>String(n).padStart(2,'0');const now=new Date();const y0=now.getMonth()>=8?now.getFullYear():now.getFullYear()-1;
+    DB.lib_diary=[];
+    for(let d=new Date(y0,8,1);d<=now;d.setDate(d.getDate()+1)){
+      const wd=d.getDay();if(wd===0||wd===6)continue;
+      const day=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+      const r={rereg:rnd(0,3),new:rnd(0,2),g14:rnd(3,12),g58:rnd(4,14),g911:rnd(1,8),teach:rnd(0,4),other:rnd(0,1)};r.visits=r.g14+r.g58+r.g911+r.teach+r.other+rnd(0,6);r.oral=rnd(1,6);r.written=rnd(0,2);
+      DB.lib_diary.push({id:'readers:'+day,kind:'readers',day,data:r});
+      const books=rnd(4,16),kk=Math.round(books*.7),ru=Math.max(0,books-kk-rnd(0,1));
+      DB.lib_diary.push({id:'issues:'+day,kind:'issues',day,data:{books,emedia:rnd(0,3),period:rnd(0,2),fic:Math.round(books*.6),ling:rnd(0,2),nat:rnd(0,2),soc:rnd(0,1),psy:rnd(0,1),uni:rnd(0,1),lkk:kk,lru:ru,lfl:books-kk-ru}});
+    }
+    const ym=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;
+    const ev=(day,title,group,count,who)=>DB.lib_diary.push({id:'event:'+Math.random().toString(36).slice(2,10),kind:'event',day,data:{title,group,count,who,note:''}});
+    ev(ym+'-02','Кітап көрмесі «Қысқы ертегілер» (мысал)','1–4 сыныптар','','Кітапханашы');
+    ev(ym+'-04','Дауыстап оқу сағаты (мысал)','2 сынып',24,'Кітапханашы');
+    ev(ym+'-05','Оқырман конференциясы (мысал)','9–11 сыныптар',31,'Кітапханашы, әдебиет мұғалімі');
+  })();
+  const LOAN_TABLES=['lib_students','lib_stock','lib_loans','lib_diary'];
   const DEF={class_lists:{owner:uid,published:true,book_ids:[],note:'',teacher_name:'',class_letter:''},lib_books:{in_library:true,hidden:false,about:{},author:'',section:'II',lang:'kk'},lib_news:{published:true,text:{}}};
   const user={id:uid,email:role+'@demo.local',user_metadata:{username:DB.profiles[0].username}};
   function q(table){
