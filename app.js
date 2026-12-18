@@ -14,7 +14,7 @@ ru:{
   skip:'Перейти к содержимому',brandSub:'Школьная библиотека',navHome:'Главная',navCatalog:'Каталог',navCollections:'Подборки',navMarathon:'Марафон',navNews:'Новости',navAbout:'О библиотеке',search:'Поиск',menu:'Меню',
   heroEyebrow:'Сәлем, оқырман! · Привет, читатель!',heroTitle:'Твоя следующая <em>история</em> начинается здесь',heroLead:'Ищи книги, читай онлайн и участвуй в марафоне чтения.',heroSearchPh:'Найти книгу',findBook:'Найти книгу',
   statFund:'книг в школьном фонде',statOnline:'онлайн-книг и ресурсов',statSections:'разделов каталога',
-  quickCatalog:'Каталог',quickCatalogHint:'Разделы I–V, поиск и фильтры',quickCollections:'Подборки',quickCollectionsHint:'По теме, возрасту и настроению',quickMarathon:'Марафон чтения',quickMarathonHint:'20 минут каждый день',quickPicker:'Что почитать?',quickPickerHint:'Подбор по жанру и настроению',
+  quickCatalog:'Каталог',quickCatalogHint:'Разделы I–V, поиск и фильтры',quickCollections:'Подборки',quickCollectionsHint:'По теме, возрасту и настроению',quickMarathon:'Марафон чтения',quickMarathonHint:'8 минут каждый день',quickPicker:'Что почитать?',quickPickerHint:'Подбор по жанру и настроению',
   bodLabel:'Книга дня',pickMore:'Ещё советует библиотекарь',moreAbout:'Карточка книги',
   trendingTitle:'Сейчас читают',trendingLead:'Книги, о которых говорят в школе.',newTitle:'Новые поступления',newLead:'Последние книги, добавленные в школьный фонд.',seeAll:'Смотреть все',
   collectionsTitle:'Подборки',collectionsLead:'Книги по теме, жанру, возрасту и настроению.',allCollections:'Все подборки',
@@ -26,7 +26,7 @@ ru:{
   moodAny:'Любое',moodWonder:'Удивиться',moodAdventure:'Отправиться в путь',moodLearn:'Узнать новое',moodCozy:'Почитать уютное',
   timeAny:'Любое',timeShort:'Короткая — на вечер',timeMedium:'Средняя — на неделю',timeLong:'Большая — на месяц',pagesN:n=>`${n} стр.`,
   newsTitle:'Новости и события',newsLead:'Объявления библиотеки, школьные новости, встречи и конкурсы.',newsAll:'Все',news_library:'Библиотека',news_school:'Школа',news_meeting:'Встречи',news_contest:'Конкурсы',newsEmpty:'В этой категории пока нет записей.',readMore:'Подробнее',sample:'Пример',
-  marathonTitle:'Марафон «20 минут чтения каждый день»',marathonLead:'Включи таймер и читай. День засчитывается, только когда выбранное время полностью истекло.',
+  marathonTitle:'Марафон «8 минут чтения каждый день»',marathonLead:'Включи таймер и читай. День засчитывается, только когда выбранное время полностью истекло.',
   timerMinutesLabel:'Сколько минут',timerBook:'Книга (необязательно)',timerNoBook:'Без выбора книги',timerStart:'Начать',timerPause:'Пауза',timerResume:'Продолжить',timerReset:'Сбросить',
   timerInvalid:'Укажи от 1 до 180 минут.',timerDone:'Готово! День засчитан — так держать.',timerDoneAgain:'Сессия завершена. Сегодняшний день уже был засчитан раньше.',timerRestored:t=>`Таймер остановлен после обновления страницы. Осталось ${t} — нажми «Продолжить».`,timerPausedInfo:'На паузе — время не засчитывается.',
   msTodayDone:'Цель на сегодня выполнена',msTodayTodo:'Сегодня цель ещё не выполнена',msDays:'дней выполнено',msStreak:'дней подряд',msMinutes:'минут сегодня',timerNote:'Прогресс хранится только на этом устройстве. Мы не собираем имена и другие личные данные.',weekdaysShort:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
@@ -52,7 +52,7 @@ ru:{
   favAdd:'В избранное',favOn:'В избранном',favAdded:'Добавлено в избранное',favRemoved:'Убрано из избранного',favTitle:'Избранное',favLead:'Книги, которые ты отметил. Список хранится только на этом устройстве.',favEmpty:'Здесь пока пусто. Открой любую книгу и нажми «В избранное».',favRemove:'Убрать',
   rateTitle:'Твоя оценка',rateNote:'Оценка сохраняется только на этом устройстве и никому не отправляется. Общие отзывы появятся, когда школа подключит сервер с модерацией.',rateClear:'Сбросить оценку',rateSaved:n=>`Оценка ${n} из 5 сохранена на этом устройстве`,
   searchPlaceholder:'Название или автор',searchAll:n=>`Все результаты в каталоге · ${n}`,searchEmpty:'Ничего не нашлось. Попробуй написать иначе.',searchTry:'Попробуй',searchHint:'↑↓ — выбрать · Enter — открыть · Esc — закрыть',
-  readerLoading:'Загружаем книгу…',readerNote:'Скачивание на сайте не предусмотрено, но браузер может позволить сохранить открытый документ.',readerMobile:'На некоторых телефонах PDF не показывается внутри страницы. Тогда открой книгу на компьютере или спроси бумажную версию в библиотеке.',readerFailTitle:'Не получилось открыть книгу',readerFail:'Файл не загрузился. Попробуй позже или вернись к карточке книги.',readerNoTextTitle:'Онлайн-версии пока нет',readerNoText:'Электронный текст этой книги ещё не добавлен на сайт. Её можно спросить в библиотеке.',modeTitle:'Оформление',modeChoose:'Выберите версию сайта',modeKids:'Детская версия',modeKidsSub:'Яркие обои и весёлое оформление',modeAdult:'Взрослая версия',modeAdultSub:'Строго и спокойно, без обоев',modeAdultNote:'Во взрослой версии обоев нет: спокойный фон и строгое оформление.',wallTitle:'Обои',wallSub:'Выберите фон для сайта — он сохранится на этом устройстве.',wallNone:'Без обоев',vidEyebrow:'Видео',vidTitle:'Библиотека в кадре',vidPlay:'Смотреть видео',vid1Title:'Детская библиотека — центр воспитания читателя',vid1Sub:'Презентация библиотеки',vid2Title:'Будни и события библиотеки',vid2Sub:'Видео из библиотеки',navClasses:'Списки для класса',navClassesShort:'Списки',quickClassesHint:'Книги от учителей',bmWatch:'Смотреть',bmOpenIg:'Открыть в Instagram',cleaningNote:'Последний день каждого месяца — санитарный день, библиотека закрыта.',cleaningToday:'Сегодня санитарный день',pkTitle:'Путь<br>к знаниям',pkLead:'Библиотека мектеп-гимназии №69 имени Кемеля Акишева: книги фонда, чтение онлайн, буккроссинг и литературные встречи.',pkPhotoAria:'Библиотека школы: стена с надписью, витрина с книгами и пуфы с казахским орнаментом',pkC1:'Книг<br>в школьном<br>фонде',pkT1:'ЕСТЬ В БИБЛИОТЕКЕ',pkC2:'Онлайн-<br>книги',pkT2:'ЧИТАЙ НА САЙТЕ',pkC3:'Цифровых<br>ресурсов',pkT3:'УЧИМСЯ И РАСТЁМ',pkC4:'Книги<br>в каталоге',pkT4:'НАЙДИ СВОЮ КНИГУ',pkC5:'Разделов<br>библиотеки',pkT5:'ОТ СКАЗОК ДО УЧЕБНИКОВ',toCard:'Вернуться к карточке книги',close:'Закрыть',notFound:'Книга не найдена',notFoundText:'Возможно, ссылка устарела. Найди книгу в каталоге.',
+  readerLoading:'Загружаем книгу…',readerNote:'Скачивание на сайте не предусмотрено, но браузер может позволить сохранить открытый документ.',readerMobile:'На некоторых телефонах PDF не показывается внутри страницы. Тогда открой книгу на компьютере или спроси бумажную версию в библиотеке.',readerFailTitle:'Не получилось открыть книгу',readerFail:'Файл не загрузился. Попробуй позже или вернись к карточке книги.',readerNoTextTitle:'Онлайн-версии пока нет',readerNoText:'Электронный текст этой книги ещё не добавлен на сайт. Её можно спросить в библиотеке.',modeTitle:'Оформление',modeChoose:'Выберите версию сайта',modeKids:'Детская версия',modeKidsSub:'Яркие обои и весёлое оформление',modeAdult:'Взрослая версия',modeAdultSub:'Строго и спокойно, без обоев',modeAdultNote:'Во взрослой версии обоев нет: спокойный фон и строгое оформление.',wallTitle:'Обои',wallSub:'Выберите фон для сайта — он сохранится на этом устройстве.',wallNone:'Без обоев',vidEyebrow:'Видео',vidTitle:'Библиотека в кадре',vidPlay:'Смотреть видео',vid1Title:'Детская библиотека — центр воспитания читателя',vid1Sub:'Презентация библиотеки',vid2Title:'Будни и события библиотеки',vid2Sub:'Видео из библиотеки',navClasses:'Списки для класса',navClassesShort:'Списки',quickClassesHint:'Книги от учителей',bmWatch:'Смотреть',bpMore:'Подробнее',bpEmpty:'Здесь скоро появятся новости.',bmOpenIg:'Открыть в Instagram',cleaningNote:'Последний день каждого месяца — санитарный день, библиотека закрыта.',cleaningToday:'Сегодня санитарный день',pkTitle:'Путь<br>к знаниям',pkLead:'Библиотека мектеп-гимназии №69 имени Кемеля Акишева: книги фонда, чтение онлайн, буккроссинг и литературные встречи.',pkPhotoAria:'Библиотека школы: стена с надписью, витрина с книгами и пуфы с казахским орнаментом',pkC1:'Книг<br>в школьном<br>фонде',pkT1:'ЕСТЬ В БИБЛИОТЕКЕ',pkC2:'Онлайн-<br>книги',pkT2:'ЧИТАЙ НА САЙТЕ',pkC3:'Цифровых<br>ресурсов',pkT3:'УЧИМСЯ И РАСТЁМ',pkC4:'Книги<br>в каталоге',pkT4:'НАЙДИ СВОЮ КНИГУ',pkC5:'Разделов<br>библиотеки',pkT5:'ОТ СКАЗОК ДО УЧЕБНИКОВ',toCard:'Вернуться к карточке книги',close:'Закрыть',notFound:'Книга не найдена',notFoundText:'Возможно, ссылка устарела. Найди книгу в каталоге.',
   units:n=>plural(n,['книга','книги','книг'])
 },
 kk:{
@@ -64,7 +64,7 @@ kk:{
   skip:'Мазмұнға өту',brandSub:'Мектеп кітапханасы',navHome:'Басты бет',navCatalog:'Каталог',navCollections:'Топтамалар',navMarathon:'Марафон',navNews:'Жаңалықтар',navAbout:'Кітапхана туралы',search:'Іздеу',menu:'Мәзір',
   heroEyebrow:'Сәлем, оқырман!',heroTitle:'Келесі <em>хикаяң</em> осы жерден басталады',heroLead:'Кітап ізде, онлайн оқы және оқу марафонына қатыс.',heroSearchPh:'Кітап табу',findBook:'Кітап табу',
   statFund:'кітап мектеп қорында',statOnline:'онлайн кітап пен ресурс',statSections:'каталог бөлімі',
-  quickCatalog:'Каталог',quickCatalogHint:'I–V бөлімдер, іздеу және сүзгі',quickCollections:'Топтамалар',quickCollectionsHint:'Тақырып, жас, көңіл күй бойынша',quickMarathon:'Оқу марафоны',quickMarathonHint:'Күн сайын 20 минут',quickPicker:'Не оқысам екен?',quickPickerHint:'Жанр мен көңіл күйге қарай таңдау',
+  quickCatalog:'Каталог',quickCatalogHint:'I–V бөлімдер, іздеу және сүзгі',quickCollections:'Топтамалар',quickCollectionsHint:'Тақырып, жас, көңіл күй бойынша',quickMarathon:'Оқу марафоны',quickMarathonHint:'Күн сайын 8 минут',quickPicker:'Не оқысам екен?',quickPickerHint:'Жанр мен көңіл күйге қарай таңдау',
   bodLabel:'Күн кітабы',pickMore:'Кітапханашы тағы ұсынады',moreAbout:'Кітап парақшасы',
   trendingTitle:'Қазір оқып жүр',trendingLead:'Мектепте жиі айтылатын кітаптар.',newTitle:'Жаңа түсімдер',newLead:'Мектеп қорына соңғы қосылған кітаптар.',seeAll:'Барлығын көру',
   collectionsTitle:'Топтамалар',collectionsLead:'Тақырып, жанр, жас және көңіл күй бойынша кітаптар.',allCollections:'Барлық топтама',
@@ -76,7 +76,7 @@ kk:{
   moodAny:'Кез келген',moodWonder:'Таңғалғым келеді',moodAdventure:'Саяхатқа шыққым келеді',moodLearn:'Жаңа нәрсе білгім келеді',moodCozy:'Жайлы кітап',
   timeAny:'Кез келген',timeShort:'Қысқа — бір кешке',timeMedium:'Орташа — бір аптаға',timeLong:'Үлкен — бір айға',pagesN:n=>`${n} бет`,
   newsTitle:'Жаңалықтар мен іс-шаралар',newsLead:'Кітапхана хабарландырулары, мектеп жаңалықтары, кездесулер мен байқаулар.',newsAll:'Барлығы',news_library:'Кітапхана',news_school:'Мектеп',news_meeting:'Кездесулер',news_contest:'Байқаулар',newsEmpty:'Бұл санатта әзірге жазба жоқ.',readMore:'Толығырақ',sample:'Үлгі',
-  marathonTitle:'«Күн сайын 20 минут оқу» марафоны',marathonLead:'Таймерді қосып, оқы. Таңдалған уақыт толық біткенде ғана күн есептеледі.',
+  marathonTitle:'«Күн сайын 8 минут оқу» марафоны',marathonLead:'Таймерді қосып, оқы. Таңдалған уақыт толық біткенде ғана күн есептеледі.',
   timerMinutesLabel:'Неше минут',timerBook:'Кітап (міндетті емес)',timerNoBook:'Кітап таңдамай',timerStart:'Бастау',timerPause:'Үзіліс',timerResume:'Жалғастыру',timerReset:'Қайта бастау',
   timerInvalid:'1 мен 180 минут аралығын таңда.',timerDone:'Дайын! Бүгінгі күн есептелді — жарайсың.',timerDoneAgain:'Сессия аяқталды. Бүгінгі күн бұрын есептелген.',timerRestored:t=>`Бет жаңартылғаннан кейін таймер тоқтады. ${t} қалды — «Жалғастыру» батырмасын бас.`,timerPausedInfo:'Үзілісте — уақыт есептелмейді.',
   msTodayDone:'Бүгінгі мақсат орындалды',msTodayTodo:'Бүгінгі мақсат әлі орындалған жоқ',msDays:'күн орындалды',msStreak:'күн қатарынан',msMinutes:'минут бүгін',timerNote:'Нәтиже тек осы құрылғыда сақталады. Есім мен басқа жеке деректер жиналмайды.',weekdaysShort:['Дс','Сс','Ср','Бс','Жм','Сн','Жк'],
@@ -102,7 +102,7 @@ kk:{
   favAdd:'Таңдаулыға',favOn:'Таңдаулыда',favAdded:'Таңдаулыға қосылды',favRemoved:'Таңдаулыдан алынды',favTitle:'Таңдаулы',favLead:'Сен белгілеген кітаптар. Тізім тек осы құрылғыда сақталады.',favEmpty:'Әзірге бос. Кез келген кітапты ашып, «Таңдаулыға» батырмасын бас.',favRemove:'Алып тастау',
   rateTitle:'Сенің бағаң',rateNote:'Баға тек осы құрылғыда сақталады және ешкімге жіберілмейді. Ортақ пікірлер мектеп модерациясы бар серверді қосқанда пайда болады.',rateClear:'Бағаны тазарту',rateSaved:n=>`${n}/5 баға осы құрылғыда сақталды`,
   searchPlaceholder:'Атауы немесе авторы',searchAll:n=>`Каталогтағы барлық нәтиже · ${n}`,searchEmpty:'Ештеңе табылмады. Басқаша жазып көр.',searchTry:'Байқап көр',searchHint:'↑↓ — таңдау · Enter — ашу · Esc — жабу',
-  readerLoading:'Кітап жүктелуде…',readerNote:'Сайтта жүктеп алу қарастырылмаған, бірақ браузер ашылған құжатты сақтауға рұқсат беруі мүмкін.',readerMobile:'Кейбір телефондарда PDF бет ішінде көрсетілмейді. Онда кітапты компьютерден аш немесе кітапханадан қағаз нұсқасын сұра.',readerFailTitle:'Кітап ашылмады',readerFail:'Файл жүктелмеді. Кейінірек көр немесе кітап парақшасына орал.',readerNoTextTitle:'Онлайн нұсқасы әзірге жоқ',readerNoText:'Бұл кітаптың электрондық мәтіні сайтқа әлі қосылмаған. Оны кітапханадан сұрауға болады.',modeTitle:'Безендіру',modeChoose:'Сайт нұсқасын таңдаңыз',modeKids:'Балаларға арналған',modeKidsSub:'Жарқын тұсқағаздар мен көңілді безендіру',modeAdult:'Ересектерге арналған',modeAdultSub:'Қатаң әрі сабырлы, тұсқағазсыз',modeAdultNote:'Ересектер нұсқасында тұсқағаз жоқ: сабырлы фон және қатаң безендіру.',wallTitle:'Тұсқағаз',wallSub:'Сайтқа фон таңдаңыз — ол осы құрылғыда сақталады.',wallNone:'Тұсқағазсыз',vidEyebrow:'Бейне',vidTitle:'Кітапхана кадрда',vidPlay:'Бейнені көру',vid1Title:'Балалар кітапханасы — оқырман тәрбиесінің орталығы',vid1Sub:'Кітапхана таныстырылымы',vid2Title:'Кітапхана күнделігі мен шаралары',vid2Sub:'Кітапханадан бейне',navClasses:'Сыныпқа тізімдер',navClassesShort:'Тізімдер',quickClassesHint:'Мұғалімдерден кітаптар',bmWatch:'Көру',bmOpenIg:'Instagram-да ашу',cleaningNote:'Әр айдың соңғы күні — тазалық күні, кітапхана жабық.',cleaningToday:'Бүгін тазалық күні',pkTitle:'Білімге<br>бастар жол',pkLead:'Кемел Ақышев атындағы №69 мектеп-гимназияның кітапханасы: қордағы кітаптар, онлайн оқу, буккроссинг және әдеби кездесулер.',pkPhotoAria:'Мектеп кітапханасы: жазуы бар қабырға, кітап сөресі және қазақ оюлы пуфтар',pkC1:'Мектеп<br>қорындағы<br>кітап',pkT1:'КІТАПХАНАДА БАР',pkC2:'Онлайн<br>кітаптар',pkT2:'САЙТТА ОҚЫ',pkC3:'Цифрлық<br>ресурстар',pkT3:'ОҚИМЫЗ, ӨСЕМІЗ',pkC4:'Каталогтағы<br>кітаптар',pkT4:'ӨЗ КІТАБЫҢДЫ ТАП',pkC5:'Кітапхана<br>бөлімі',pkT5:'ЕРТЕГІДЕН ОҚУЛЫҚҚА ДЕЙІН',toCard:'Кітап парақшасына оралу',close:'Жабу',notFound:'Кітап табылмады',notFoundText:'Сілтеме ескірген болуы мүмкін. Кітапты каталогтан ізде.',
+  readerLoading:'Кітап жүктелуде…',readerNote:'Сайтта жүктеп алу қарастырылмаған, бірақ браузер ашылған құжатты сақтауға рұқсат беруі мүмкін.',readerMobile:'Кейбір телефондарда PDF бет ішінде көрсетілмейді. Онда кітапты компьютерден аш немесе кітапханадан қағаз нұсқасын сұра.',readerFailTitle:'Кітап ашылмады',readerFail:'Файл жүктелмеді. Кейінірек көр немесе кітап парақшасына орал.',readerNoTextTitle:'Онлайн нұсқасы әзірге жоқ',readerNoText:'Бұл кітаптың электрондық мәтіні сайтқа әлі қосылмаған. Оны кітапханадан сұрауға болады.',modeTitle:'Безендіру',modeChoose:'Сайт нұсқасын таңдаңыз',modeKids:'Балаларға арналған',modeKidsSub:'Жарқын тұсқағаздар мен көңілді безендіру',modeAdult:'Ересектерге арналған',modeAdultSub:'Қатаң әрі сабырлы, тұсқағазсыз',modeAdultNote:'Ересектер нұсқасында тұсқағаз жоқ: сабырлы фон және қатаң безендіру.',wallTitle:'Тұсқағаз',wallSub:'Сайтқа фон таңдаңыз — ол осы құрылғыда сақталады.',wallNone:'Тұсқағазсыз',vidEyebrow:'Бейне',vidTitle:'Кітапхана кадрда',vidPlay:'Бейнені көру',vid1Title:'Балалар кітапханасы — оқырман тәрбиесінің орталығы',vid1Sub:'Кітапхана таныстырылымы',vid2Title:'Кітапхана күнделігі мен шаралары',vid2Sub:'Кітапханадан бейне',navClasses:'Сыныпқа тізімдер',navClassesShort:'Тізімдер',quickClassesHint:'Мұғалімдерден кітаптар',bmWatch:'Көру',bpMore:'Толығырақ',bpEmpty:'Мұнда жақында жаңалықтар шығады.',bmOpenIg:'Instagram-да ашу',cleaningNote:'Әр айдың соңғы күні — тазалық күні, кітапхана жабық.',cleaningToday:'Бүгін тазалық күні',pkTitle:'Білімге<br>бастар жол',pkLead:'Кемел Ақышев атындағы №69 мектеп-гимназияның кітапханасы: қордағы кітаптар, онлайн оқу, буккроссинг және әдеби кездесулер.',pkPhotoAria:'Мектеп кітапханасы: жазуы бар қабырға, кітап сөресі және қазақ оюлы пуфтар',pkC1:'Мектеп<br>қорындағы<br>кітап',pkT1:'КІТАПХАНАДА БАР',pkC2:'Онлайн<br>кітаптар',pkT2:'САЙТТА ОҚЫ',pkC3:'Цифрлық<br>ресурстар',pkT3:'ОҚИМЫЗ, ӨСЕМІЗ',pkC4:'Каталогтағы<br>кітаптар',pkT4:'ӨЗ КІТАБЫҢДЫ ТАП',pkC5:'Кітапхана<br>бөлімі',pkT5:'ЕРТЕГІДЕН ОҚУЛЫҚҚА ДЕЙІН',toCard:'Кітап парақшасына оралу',close:'Жабу',notFound:'Кітап табылмады',notFoundText:'Сілтеме ескірген болуы мүмкін. Кітапты каталогтан ізде.',
   units:()=> 'кітап'
 },
 en:{
@@ -114,7 +114,7 @@ en:{
   skip:'Skip to content',brandSub:'School library',navHome:'Home',navCatalog:'Catalog',navCollections:'Collections',navMarathon:'Marathon',navNews:'News',navAbout:'About',search:'Search',menu:'Menu',
   heroEyebrow:'Hello, reader!',heroTitle:'Your next <em>story</em> starts here',heroLead:'Find books, read online and join the reading marathon.',heroSearchPh:'Find a book',findBook:'Find a book',
   statFund:'books in the school collection',statOnline:'online books & resources',statSections:'catalog sections',
-  quickCatalog:'Catalog',quickCatalogHint:'Sections I–V, search and filters',quickCollections:'Collections',quickCollectionsHint:'By theme, age and mood',quickMarathon:'Reading marathon',quickMarathonHint:'20 minutes every day',quickPicker:'What to read?',quickPickerHint:'Pick by genre and mood',
+  quickCatalog:'Catalog',quickCatalogHint:'Sections I–V, search and filters',quickCollections:'Collections',quickCollectionsHint:'By theme, age and mood',quickMarathon:'Reading marathon',quickMarathonHint:'8 minutes every day',quickPicker:'What to read?',quickPickerHint:'Pick by genre and mood',
   bodLabel:'Book of the day',pickMore:'More from the librarian',moreAbout:'Book page',
   trendingTitle:'Reading now',trendingLead:'Books everyone at school is talking about.',newTitle:'New arrivals',newLead:'The latest additions to the school collection.',seeAll:'See all',
   collectionsTitle:'Collections',collectionsLead:'Books by theme, genre, age and mood.',allCollections:'All collections',
@@ -126,7 +126,7 @@ en:{
   moodAny:'Any',moodWonder:'Surprise me',moodAdventure:'Adventure',moodLearn:'Learn something',moodCozy:'Something cozy',
   timeAny:'Any',timeShort:'Short — one evening',timeMedium:'Medium — one week',timeLong:'Long — one month',pagesN:n=>`${n} pages`,
   newsTitle:'News & events',newsLead:'Library announcements, school news, meetups and contests.',newsAll:'All',news_library:'Library',news_school:'School',news_meeting:'Meetups',news_contest:'Contests',newsEmpty:'No posts in this category yet.',readMore:'Read more',sample:'Sample',
-  marathonTitle:'“20 minutes of reading every day” marathon',marathonLead:'Start the timer and read. A day counts only when the chosen time fully runs out.',
+  marathonTitle:'“8 minutes of reading every day” marathon',marathonLead:'Start the timer and read. A day counts only when the chosen time fully runs out.',
   timerMinutesLabel:'Minutes',timerBook:'Book (optional)',timerNoBook:'No book selected',timerStart:'Start',timerPause:'Pause',timerResume:'Resume',timerReset:'Reset',
   timerInvalid:'Choose between 1 and 180 minutes.',timerDone:'Done! Today is counted — keep it up.',timerDoneAgain:'Session finished. Today was already counted.',timerRestored:t=>`The timer stopped when the page reloaded. ${t} left — press “Resume”.`,timerPausedInfo:'Paused — time is not counted.',
   msTodayDone:'Today’s goal is done',msTodayTodo:'Today’s goal is not done yet',msDays:'days completed',msStreak:'day streak',msMinutes:'minutes today',timerNote:'Progress is stored only on this device. We don’t collect names or other personal data.',weekdaysShort:['Mo','Tu','We','Th','Fr','Sa','Su'],
@@ -152,7 +152,7 @@ en:{
   favAdd:'Add to favourites',favOn:'In favourites',favAdded:'Added to favourites',favRemoved:'Removed from favourites',favTitle:'Favourites',favLead:'Books you saved. The list is stored only on this device.',favEmpty:'Nothing here yet. Open any book and press “Add to favourites”.',favRemove:'Remove',
   rateTitle:'Your rating',rateNote:'Your rating is saved only on this device and is not sent anywhere. Shared reviews will appear once the school connects a moderated server.',rateClear:'Clear rating',rateSaved:n=>`Rating ${n}/5 saved on this device`,
   searchPlaceholder:'Title or author',searchAll:n=>`All results in the catalog · ${n}`,searchEmpty:'Nothing found. Try spelling it differently.',searchTry:'Try',searchHint:'↑↓ to select · Enter to open · Esc to close',
-  readerLoading:'Loading the book…',readerNote:'The site has no download button, but your browser may still let you save the open document.',readerMobile:'Some phones can’t show PDFs inside a page. If so, open the book on a computer or ask for the paper copy in the library.',readerFailTitle:'The book couldn’t be opened',readerFail:'The file didn’t load. Try again later or go back to the book page.',readerNoTextTitle:'No online version yet',readerNoText:'The digital text of this book hasn’t been added to the site yet. You can ask for it in the library.',modeTitle:'Appearance',modeChoose:'Choose the site version',modeKids:'Kids version',modeKidsSub:'Bright wallpapers and a playful look',modeAdult:'Adult version',modeAdultSub:'Calm and strict, no wallpapers',modeAdultNote:'The adult version has no wallpapers: a calm background and a strict look.',wallTitle:'Wallpaper',wallSub:'Pick a background for the site — it is saved on this device.',wallNone:'No wallpaper',vidEyebrow:'Video',vidTitle:'The library on camera',vidPlay:'Play video',vid1Title:'The children’s library — where readers grow',vid1Sub:'Library presentation',vid2Title:'Everyday life and events in the library',vid2Sub:'Video from the library',navClasses:'Class lists',navClassesShort:'Lists',quickClassesHint:'Books from teachers',bmWatch:'Watch',bmOpenIg:'Open in Instagram',cleaningNote:'The last day of each month is a cleaning day: the library is closed.',cleaningToday:'Today is a cleaning day',pkTitle:'The path<br>to knowledge',pkLead:'The library of Kemel Akishev School-Gymnasium No. 69: the book collection, online reading, book-crossing and literary meetings.',pkPhotoAria:'The school library: a wall with a motto, a bookcase and poufs with Kazakh ornaments',pkC1:'Books<br>in the school<br>collection',pkT1:'IN THE LIBRARY',pkC2:'Online<br>books',pkT2:'READ ON THE SITE',pkC3:'Digital<br>resources',pkT3:'LEARN AND GROW',pkC4:'Books<br>in the catalog',pkT4:'FIND YOUR BOOK',pkC5:'Library<br>sections',pkT5:'FROM FAIRY TALES TO TEXTBOOKS',toCard:'Back to the book page',close:'Close',notFound:'Book not found',notFoundText:'The link may be outdated. Find the book in the catalog.',
+  readerLoading:'Loading the book…',readerNote:'The site has no download button, but your browser may still let you save the open document.',readerMobile:'Some phones can’t show PDFs inside a page. If so, open the book on a computer or ask for the paper copy in the library.',readerFailTitle:'The book couldn’t be opened',readerFail:'The file didn’t load. Try again later or go back to the book page.',readerNoTextTitle:'No online version yet',readerNoText:'The digital text of this book hasn’t been added to the site yet. You can ask for it in the library.',modeTitle:'Appearance',modeChoose:'Choose the site version',modeKids:'Kids version',modeKidsSub:'Bright wallpapers and a playful look',modeAdult:'Adult version',modeAdultSub:'Calm and strict, no wallpapers',modeAdultNote:'The adult version has no wallpapers: a calm background and a strict look.',wallTitle:'Wallpaper',wallSub:'Pick a background for the site — it is saved on this device.',wallNone:'No wallpaper',vidEyebrow:'Video',vidTitle:'The library on camera',vidPlay:'Play video',vid1Title:'The children’s library — where readers grow',vid1Sub:'Library presentation',vid2Title:'Everyday life and events in the library',vid2Sub:'Video from the library',navClasses:'Class lists',navClassesShort:'Lists',quickClassesHint:'Books from teachers',bmWatch:'Watch',bpMore:'Read more',bpEmpty:'News will appear here soon.',bmOpenIg:'Open in Instagram',cleaningNote:'The last day of each month is a cleaning day: the library is closed.',cleaningToday:'Today is a cleaning day',pkTitle:'The path<br>to knowledge',pkLead:'The library of Kemel Akishev School-Gymnasium No. 69: the book collection, online reading, book-crossing and literary meetings.',pkPhotoAria:'The school library: a wall with a motto, a bookcase and poufs with Kazakh ornaments',pkC1:'Books<br>in the school<br>collection',pkT1:'IN THE LIBRARY',pkC2:'Online<br>books',pkT2:'READ ON THE SITE',pkC3:'Digital<br>resources',pkT3:'LEARN AND GROW',pkC4:'Books<br>in the catalog',pkT4:'FIND YOUR BOOK',pkC5:'Library<br>sections',pkT5:'FROM FAIRY TALES TO TEXTBOOKS',toCard:'Back to the book page',close:'Close',notFound:'Book not found',notFoundText:'The link may be outdated. Find the book in the catalog.',
   units:n=>n===1?'book':'books'
 }};
 function plural(n,f){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b>1&&b<5)return f[1];if(b===1)return f[0];return f[2];}
@@ -566,7 +566,7 @@ function timerLabels(){
   $('#timerReset').disabled=timer.state==='idle';
 }
 function notice(msg){const n=$('#timerNotice');n.textContent=msg||'';n.hidden=!msg;}
-function resetTimer(){clearInterval(timer.iv);timer.iv=null;timer.state='idle';timer.session=Math.max(1,Math.min(180,Math.round(Number(tInput.value))||20));tInput.value=timer.session;timer.remaining=timer.session*60;notice('');saveTimer();paintTimer();timerLabels();}
+function resetTimer(){clearInterval(timer.iv);timer.iv=null;timer.state='idle';timer.session=Math.max(1,Math.min(180,Math.round(Number(tInput.value))||8));tInput.value=timer.session;timer.remaining=timer.session*60;notice('');saveTimer();paintTimer();timerLabels();}
 function completeTimer(){
   clearInterval(timer.iv);timer.iv=null;timer.state='complete';timer.remaining=0;saveTimer();
   const m=loadMarathon();const today=todayKey();const first=!m.days.includes(today);
@@ -590,7 +590,7 @@ function restoreTimer(){
   paintTimer();timerLabels();
 }
 function buildTimerControls(){
-  $('#timerPresets').innerHTML=[10,15,20,30,45].map(m=>`<button type="button" class="chip" data-min="${m}">${m}</button>`).join('');
+  $('#timerPresets').innerHTML=[5,8,10,15,20,30].map(m=>`<button type="button" class="chip" data-min="${m}">${m}</button>`).join('');
   const sel=$('#timerBook');const cur=store.get(TIMER_BOOK_KEY,'');
   const openable=schoolItems.filter(b=>b.openable).slice().sort((a,b)=>a.title.localeCompare(b.title,'kk'));
   sel.innerHTML=`<option value="">${esc(t('timerNoBook'))}</option>`+openable.map(b=>`<option value="${b.id}">${esc(b.title)}${b.author?' — '+esc(b.author):''}</option>`).join('');
@@ -600,7 +600,7 @@ $('#timerStart').addEventListener('click',startTimer);
 $('#timerReset').addEventListener('click',resetTimer);
 $('#timerPresets').addEventListener('click',e=>{const b=e.target.closest('[data-min]');if(!b||b.disabled)return;tInput.value=b.dataset.min;resetTimer();});
 tInput.addEventListener('change',()=>{if(timer.state==='idle'||timer.state==='complete')resetTimer();});
-$$('[data-step]').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;tInput.value=Math.max(1,Math.min(180,(Number(tInput.value)||20)+Number(b.dataset.step)));resetTimer();}));
+$$('[data-step]').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;tInput.value=Math.max(1,Math.min(180,(Number(tInput.value)||8)+Number(b.dataset.step)));resetTimer();}));
 $('#timerBook').addEventListener('change',e=>{store.set(TIMER_BOOK_KEY,e.target.value);$('#timerRead').hidden=!e.target.value;});
 $('#timerRead').addEventListener('click',()=>openReader(byId[$('#timerBook').value]));
 
@@ -1462,7 +1462,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&authEl)closeAuth();
    Real protection is on the server (Supabase Row Level Security, supabase/schema.sql §5):
    only accounts with profiles.role = 'librarian' can write. This code only hides the buttons. */
 const ADM={
-ru:{title:'Панель библиотекаря',staff:'Для сотрудников:',tabIdeas:'Предложения',ideasLead:'Что читатели предлагают через форму «Предложи книгу или идею» на главной странице.',ideasEmpty:'Предложений пока нет.',ideaDone:'Сделано',ideaUndo:'Вернуть',ideaDelAsk:'Удалить это предложение?',ideasFail:'Предложения ещё не подключены: в Supabase нужно запустить supabase/schema.sql (раздел 11).',ideaIsDone:'Сделано',staffBtn:'Панель библиотекаря',staffLead:'Введите код библиотекаря, чтобы открыть панель: журнал выдачи, дневник работы, книги, новости и списки для класса.',staffCode:'Код библиотекаря',staffEnter:'Войти в панель',staffWrong:'Неверный код. Попробуйте ещё раз.',staffBack:'Назад ко входу',staffExit:'Выйти из панели',lead:'Изменения сразу видны всем читателям сайта.',tabBooks:'Книги',tabNews:'Новости',tabLib:'О библиотеке',
+ru:{title:'Панель библиотекаря',staff:'Для сотрудников:',tabPosts:'Разделы',postsLead:'Записи в разделах «О библиотеке». Выберите раздел и напишите новость — она сразу появится на сайте в этом разделе.',postAdd:'Новая запись',postEdit:'Изменить запись',postTitle:'Заголовок',postText:'Текст',postImage:'Фото (необязательно)',postLink:'Ссылка (необязательно)',postDate:'Дата',postShow:'Показать на сайте',postsEmpty:'В этом разделе пока нет записей.',postDelAsk:'Удалить запись «%s»?',postsFail:'Разделы ещё не подключены: в Supabase нужно запустить supabase/schema.sql (раздел 12).',postSaved:'Запись сохранена',postHidden:'Скрыта',tabIdeas:'Предложения',ideasLead:'Что читатели предлагают через форму «Предложи книгу или идею» на главной странице.',ideasEmpty:'Предложений пока нет.',ideaDone:'Сделано',ideaUndo:'Вернуть',ideaDelAsk:'Удалить это предложение?',ideasFail:'Предложения ещё не подключены: в Supabase нужно запустить supabase/schema.sql (раздел 11).',ideaIsDone:'Сделано',staffBtn:'Панель библиотекаря',staffLead:'Введите код библиотекаря, чтобы открыть панель: журнал выдачи, дневник работы, книги, новости и списки для класса.',staffCode:'Код библиотекаря',staffEnter:'Войти в панель',staffWrong:'Неверный код. Попробуйте ещё раз.',staffBack:'Назад ко входу',staffExit:'Выйти из панели',lead:'Изменения сразу видны всем читателям сайта.',tabBooks:'Книги',tabNews:'Новости',tabLib:'О библиотеке',
   addBook:'Добавить книгу',search:'Найти по названию или автору',fAll:'Все книги',fNew:'Добавленные',fEdited:'Изменённые',fHidden:'Скрытые',
   bNew:'Добавлена',bEdited:'Изменена',bHidden:'Скрыта',edit:'Изменить',hide:'Скрыть',show:'Показать',del:'Удалить',revert:'Вернуть как было',
   newBook:'Новая книга',editBook:'Изменить книгу',fTitle:'Название',fAuthor:'Автор',fSection:'Раздел',fGenre:'Жанр',fLang:'Язык книги',fLevel:'Для кого',
@@ -1481,7 +1481,7 @@ ru:{title:'Панель библиотекаря',staff:'Для сотрудни
   noConfig:'Панель заработает, когда школа подключит Supabase (инструкция — в файле SETUP_LOGIN.md). Сейчас книги и новости меняются в файлах сайта.',
   noUser:'Войдите в аккаунт библиотекаря.',noRole:'У этого аккаунта нет прав библиотекаря. Права выдаёт администратор школы в Supabase: таблица profiles → role = librarian.',
   loadFail:'Не удалось сохранить. Проверьте интернет и права библиотекаря.',panel:'Панель',editOnSite:'Изменить в панели',inRu:'на русском',inKk:'на казахском',inEn:'на английском',optional:'необязательно',count:n=>`${n} ${plural(n,['книга','книги','книг'])}`},
-kk:{title:'Кітапханашы панелі',staff:'Қызметкерлерге:',tabIdeas:'Ұсыныстар',ideasLead:'Оқырмандар басты беттегі «Кітап немесе идея ұсын» пішіні арқылы не ұсынады.',ideasEmpty:'Әзірге ұсыныс жоқ.',ideaDone:'Орындалды',ideaUndo:'Қайтару',ideaDelAsk:'Бұл ұсынысты өшіру керек пе?',ideasFail:'Ұсыныстар әлі қосылмаған: Supabase-те supabase/schema.sql іске қосу керек (11-бөлім).',ideaIsDone:'Орындалды',staffBtn:'Кітапханашы панелі',staffLead:'Панельді ашу үшін кітапханашы кодын енгізіңіз: кітап беру журналы, жұмыс күнделігі, кітаптар, жаңалықтар және сынып тізімдері.',staffCode:'Кітапханашы коды',staffEnter:'Панельге кіру',staffWrong:'Код қате. Қайталап көріңіз.',staffBack:'Кіруге оралу',staffExit:'Панельден шығу',lead:'Өзгерістер сайттың барлық оқырманына бірден көрінеді.',tabBooks:'Кітаптар',tabNews:'Жаңалықтар',tabLib:'Кітапхана туралы',
+kk:{title:'Кітапханашы панелі',staff:'Қызметкерлерге:',tabPosts:'Бөлімдер',postsLead:'«Кітапхана туралы» бөлімдеріндегі жазбалар. Бөлімді таңдап, жаңалық жазыңыз — ол сайтта сол бөлімде бірден шығады.',postAdd:'Жаңа жазба',postEdit:'Жазбаны өзгерту',postTitle:'Тақырып',postText:'Мәтін',postImage:'Сурет (міндетті емес)',postLink:'Сілтеме (міндетті емес)',postDate:'Күні',postShow:'Сайтта көрсету',postsEmpty:'Бұл бөлімде әзірге жазба жоқ.',postDelAsk:'«%s» жазбасын өшіру керек пе?',postsFail:'Бөлімдер әлі қосылмаған: Supabase-те supabase/schema.sql іске қосу керек (12-бөлім).',postSaved:'Жазба сақталды',postHidden:'Жасырын',tabIdeas:'Ұсыныстар',ideasLead:'Оқырмандар басты беттегі «Кітап немесе идея ұсын» пішіні арқылы не ұсынады.',ideasEmpty:'Әзірге ұсыныс жоқ.',ideaDone:'Орындалды',ideaUndo:'Қайтару',ideaDelAsk:'Бұл ұсынысты өшіру керек пе?',ideasFail:'Ұсыныстар әлі қосылмаған: Supabase-те supabase/schema.sql іске қосу керек (11-бөлім).',ideaIsDone:'Орындалды',staffBtn:'Кітапханашы панелі',staffLead:'Панельді ашу үшін кітапханашы кодын енгізіңіз: кітап беру журналы, жұмыс күнделігі, кітаптар, жаңалықтар және сынып тізімдері.',staffCode:'Кітапханашы коды',staffEnter:'Панельге кіру',staffWrong:'Код қате. Қайталап көріңіз.',staffBack:'Кіруге оралу',staffExit:'Панельден шығу',lead:'Өзгерістер сайттың барлық оқырманына бірден көрінеді.',tabBooks:'Кітаптар',tabNews:'Жаңалықтар',tabLib:'Кітапхана туралы',
   addBook:'Кітап қосу',search:'Атауы не авторы бойынша іздеу',fAll:'Барлық кітап',fNew:'Қосылғандар',fEdited:'Өзгертілгендер',fHidden:'Жасырылғандар',
   bNew:'Қосылған',bEdited:'Өзгертілген',bHidden:'Жасырылған',edit:'Өзгерту',hide:'Жасыру',show:'Көрсету',del:'Жою',revert:'Бастапқы күйге қайтару',
   newBook:'Жаңа кітап',editBook:'Кітапты өзгерту',fTitle:'Атауы',fAuthor:'Авторы',fSection:'Бөлім',fGenre:'Жанр',fLang:'Кітап тілі',fLevel:'Кімге арналған',
@@ -1500,7 +1500,7 @@ kk:{title:'Кітапханашы панелі',staff:'Қызметкерлер�
   noConfig:'Панель мектеп Supabase-ті қосқанда жұмыс істейді (нұсқаулық — SETUP_LOGIN.md файлында). Әзірге кітаптар мен жаңалықтар сайт файлдарында өзгертіледі.',
   noUser:'Кітапханашы аккаунтына кіріңіз.',noRole:'Бұл аккаунтта кітапханашы құқығы жоқ. Құқықты мектеп әкімшісі Supabase-те береді: profiles кестесі → role = librarian.',
   loadFail:'Сақтау мүмкін болмады. Интернетті және кітапханашы құқығын тексеріңіз.',panel:'Панель',editOnSite:'Панельде өзгерту',inRu:'орысша',inKk:'қазақша',inEn:'ағылшынша',optional:'міндетті емес',count:n=>`${n} кітап`},
-en:{title:'Librarian panel',staff:'For staff:',tabIdeas:'Suggestions',ideasLead:'What readers suggest through the «Suggest a book or idea» form on the home page.',ideasEmpty:'No suggestions yet.',ideaDone:'Done',ideaUndo:'Undo',ideaDelAsk:'Delete this suggestion?',ideasFail:'Suggestions are not connected yet: run supabase/schema.sql in Supabase (section 11).',ideaIsDone:'Done',staffBtn:'Librarian panel',staffLead:'Enter the librarian code to open the panel: loans journal, work diary, books, news and class lists.',staffCode:'Librarian code',staffEnter:'Open the panel',staffWrong:'Wrong code. Please try again.',staffBack:'Back to sign in',staffExit:'Leave the panel',lead:'Changes are visible to every reader of the site right away.',tabBooks:'Books',tabNews:'News',tabLib:'About the library',
+en:{title:'Librarian panel',staff:'For staff:',tabPosts:'Sections',postsLead:'Posts in the «About the library» sections. Pick a section and write news — it appears on the site in that section right away.',postAdd:'New post',postEdit:'Edit post',postTitle:'Title',postText:'Text',postImage:'Photo (optional)',postLink:'Link (optional)',postDate:'Date',postShow:'Show on the site',postsEmpty:'No posts in this section yet.',postDelAsk:'Delete the post «%s»?',postsFail:'Sections are not connected yet: run supabase/schema.sql in Supabase (section 12).',postSaved:'Post saved',postHidden:'Hidden',tabIdeas:'Suggestions',ideasLead:'What readers suggest through the «Suggest a book or idea» form on the home page.',ideasEmpty:'No suggestions yet.',ideaDone:'Done',ideaUndo:'Undo',ideaDelAsk:'Delete this suggestion?',ideasFail:'Suggestions are not connected yet: run supabase/schema.sql in Supabase (section 11).',ideaIsDone:'Done',staffBtn:'Librarian panel',staffLead:'Enter the librarian code to open the panel: loans journal, work diary, books, news and class lists.',staffCode:'Librarian code',staffEnter:'Open the panel',staffWrong:'Wrong code. Please try again.',staffBack:'Back to sign in',staffExit:'Leave the panel',lead:'Changes are visible to every reader of the site right away.',tabBooks:'Books',tabNews:'News',tabLib:'About the library',
   addBook:'Add a book',search:'Find by title or author',fAll:'All books',fNew:'Added',fEdited:'Edited',fHidden:'Hidden',
   bNew:'Added',bEdited:'Edited',bHidden:'Hidden',edit:'Edit',hide:'Hide',show:'Show',del:'Delete',revert:'Restore original',
   newBook:'New book',editBook:'Edit book',fTitle:'Title',fAuthor:'Author',fSection:'Section',fGenre:'Genre',fLang:'Book language',fLevel:'Who it is for',
@@ -1527,11 +1527,12 @@ const BASE={all:ALL.slice(),school:schoolItems.slice(),online:onlineItems.slice(
 const ORIG_KEYS=['title','author','group','section','genre','langs','level','about','cover','file','files','openable','readable','localFile','format','hay'];
 BASE.all.forEach(b=>{b._orig={};ORIG_KEYS.forEach(k=>{b._orig[k]=Array.isArray(b[k])?b[k].slice():b[k];});});
 const hasText=o=>o&&Object.values(o).some(v=>String(v||'').trim());
-const Lib={books:[],news:[],settings:null,
+const Lib={books:[],news:[],settings:null,posts:[],
   async load(){
     const sb=Account.sb;if(!sb)return;
     try{
       const [b,n,s,cl]=await Promise.all([sb.from('lib_books').select('*').order('updated_at',{ascending:false}),sb.from('lib_news').select('*').order('date',{ascending:false}),sb.from('lib_settings').select('*').eq('key','library').maybeSingle(),sb.from('class_lists').select('*')]);if(!cl.error)this.lists=cl.data||[];
+      const ps=await sb.from('lib_posts').select('*').order('date',{ascending:false});if(!ps.error)this.posts=ps.data||[];
       if(!b.error)this.books=b.data||[];if(!n.error)this.news=n.data||[];if(!s.error)this.settings=s.data?.value||null;
     }catch(e){console.warn('library data',e);return;}
     this.apply();refreshAll();
@@ -1578,7 +1579,7 @@ function refreshAll(){
   $$('[data-reveal]').forEach(el=>el.classList.add('is-in'));
 }
 const isLibrarian=()=>!!(Account.user&&Account.profile?.role==='librarian');
-const admTabsHTML=cur=>`<nav class="adm-tabs">${[['loans',ln('tab'),'#/admin/loans'],['diary',dy('tab'),'#/admin/diary'],['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['ideas',a('tabIdeas'),'#/admin/ideas'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']].map(([k,l,h])=>`<a href="${h}" class="${k===cur?'is-on':''}" ${k===cur?'aria-current="page"':''}>${k==='loans'?icon('book'):k==='diary'?icon('clock'):''}${esc(l)}</a>`).join('')}</nav>`;
+const admTabsHTML=cur=>`<nav class="adm-tabs">${[['loans',ln('tab'),'#/admin/loans'],['diary',dy('tab'),'#/admin/diary'],['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['posts',a('tabPosts'),'#/admin/posts'],['ideas',a('tabIdeas'),'#/admin/ideas'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']].map(([k,l,h])=>`<a href="${h}" class="${k===cur?'is-on':''}" ${k===cur?'aria-current="page"':''}>${k==='loans'?icon('book'):k==='diary'?icon('clock'):''}${esc(l)}</a>`).join('')}</nav>`;
 
 /* ---------- uploads ---------- */
 async function libUpload(file,folder,maxMB){
@@ -1598,7 +1599,7 @@ function renderAdmin(arg,params){
   if(!Account.configured()){view.innerHTML=gate(a('noConfig'));return;}
   if(!Account.user){view.innerHTML=gate(a('noUser'));return;}
   if(!isLibrarian()){view.innerHTML=gate(a('noRole'));return;}
-  const tab=['news','library','loans','diary','ideas'].includes(arg)?arg:'books';
+  const tab=['news','library','loans','diary','ideas','posts'].includes(arg)?arg:'books';
   if(arg==='book')return renderBookForm(params?.get('id')||'');
   if(arg==='newsitem')return renderNewsForm(params?.get('id')||'');
   view.innerHTML=`<div class="wrap page adm">
@@ -1606,7 +1607,7 @@ function renderAdmin(arg,params){
     ${admTabsHTML(tab)}
     <div class="adm-body"></div></div>`;
   const body=$('.adm-body',view);
-  if(tab==='books')admBooks(body);else if(tab==='news')admNews(body);else if(tab==='loans')admLoans(body);else if(tab==='diary')admDiary(body);else if(tab==='ideas')admIdeas(body);else admLibrary(body);
+  if(tab==='books')admBooks(body);else if(tab==='news')admNews(body);else if(tab==='loans')admLoans(body);else if(tab==='diary')admDiary(body);else if(tab==='ideas')admIdeas(body);else if(tab==='posts')admPosts(body);else admLibrary(body);
 }
 function admItems(){
   const all=[...(Lib.added||[]),...BASE.all];
@@ -2299,6 +2300,57 @@ async function dySubmit(e,body){
   Diary.rows.push(row);toast(dy('saved'));dyDraw(body);
 }
 
+/* ---------- «Разделы»: news the librarian writes into the «О библиотеке» sections (lib_posts) ---------- */
+let postBranch='school',postEditId='';
+async function admPosts(body){
+  body.innerHTML=`<p class="adm-count">…</p>`;
+  const r=await Account.sb.from('lib_posts').select('*').order('date',{ascending:false});
+  if(r.error){console.warn('posts',r.error);body.innerHTML=`<p class="ln-note">${esc(a('postsFail'))}</p>`;return;}
+  let rows=r.data||[];
+  if(!AB.some(b=>b.id===postBranch))postBranch=AB[0]?.id||'school';
+  const sync=()=>{Lib.posts=rows.slice();renderAboutTree();};
+  const draw=()=>{
+    const list=rows.filter(p=>p.branch===postBranch).sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+    const ed=rows.find(p=>p.id===postEditId)||null;const br=AB.find(b=>b.id===postBranch);
+    body.innerHTML=`<p class="ln-lead">${esc(a('postsLead'))}</p>
+      <div class="pp-branches">${AB.map(b=>{const n=rows.filter(p=>p.branch===b.id).length;return `<button type="button" class="ln-class${b.id===postBranch?' is-on':''}" data-pp-branch="${b.id}"><b>${esc(b.name)}</b>${n?`<i>${n}</i>`:''}</button>`;}).join('')}</div>
+      <form class="ln-form is-inline pp-form" data-pp-form>
+        <h3>${esc(ed?a('postEdit'):a('postAdd'))} · ${esc(br?.name||'')}</h3>
+        <div class="ln-row"><label class="is-grow">${esc(a('postTitle'))}<input name="title" maxlength="200" required value="${esc(ed?.title||'')}"></label>
+          <label>${esc(a('postDate'))}<input type="date" name="date" required value="${esc(ed?.date||lnToday())}"></label></div>
+        <label>${esc(a('postText'))}<textarea name="text" rows="5" maxlength="4000">${esc(ed?.text||'')}</textarea></label>
+        <div class="ln-row"><label class="is-grow">${esc(a('postImage'))}<input type="file" name="image" accept="image/jpeg,image/png,image/webp">${ed?.image_url?`<small class="pp-keep"><img src="${esc(ed.image_url)}" alt=""><label class="ln-check"><input type="checkbox" name="dropimg"> ${esc(a('fRemove'))}</label></small>`:''}</label>
+          <label class="is-grow">${esc(a('postLink'))}<input type="url" name="link" maxlength="500" placeholder="https://" value="${esc(ed?.link||'')}"></label></div>
+        <label class="ln-check"><input type="checkbox" name="published" ${ed?.published===false?'':'checked'}> ${esc(a('postShow'))}</label>
+        <div class="ln-actions"><button class="btn btn-primary" type="submit">${icon('check')}<span>${esc(a('save'))}</span></button>${ed?`<button type="button" class="btn btn-quiet" data-pp-cancel>${esc(a('cancel'))}</button>`:''}</div>
+      </form>
+      ${list.length?`<ul class="adm-list">${list.map(p=>`<li class="adm-row${p.published===false?' is-hidden':''}">${p.image_url?`<span class="adm-cover"><img src="${esc(p.image_url)}" alt="" class="pp-thumb"></span>`:''}<span class="adm-main"><b>${esc(p.title)}</b><small>${esc(lnDate(p.date))}${p.text?' · '+esc(p.text.slice(0,90))+(p.text.length>90?'…':''):''}</small>${p.published===false?`<span class="adm-badges"><i class="is-hid">${esc(a('postHidden'))}</i></span>`:''}</span><span class="adm-actions"><button type="button" class="btn btn-quiet btn-sm" data-pp-edit="${p.id}">${esc(a('edit'))}</button><button type="button" class="btn btn-quiet btn-sm is-danger" data-pp-del="${p.id}">${esc(a('del'))}</button></span></li>`).join('')}</ul>`:`<p class="ln-empty">${esc(a('postsEmpty'))}</p>`}`;
+  };
+  draw();
+  body.onclick=async e=>{
+    let x;
+    if((x=e.target.closest('[data-pp-branch]'))){postBranch=x.dataset.ppBranch;postEditId='';return draw();}
+    if(e.target.closest('[data-pp-cancel]')){postEditId='';return draw();}
+    if((x=e.target.closest('[data-pp-edit]'))){postEditId=x.dataset.ppEdit;draw();$('.pp-form',body)?.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if((x=e.target.closest('[data-pp-del]'))){const p=rows.find(r=>r.id===x.dataset.ppDel);if(!p||!confirm(a('postDelAsk').replace('%s',p.title)))return;
+      const res=await Account.sb.from('lib_posts').delete().eq('id',p.id);if(res.error){toast(ln('fail'));return;}rows=rows.filter(r=>r.id!==p.id);if(postEditId===p.id)postEditId='';sync();draw();toast(a('deleted'));}
+  };
+  body.onsubmit=async e=>{
+    const f=e.target.closest('[data-pp-form]');if(!f)return;e.preventDefault();
+    const fd=new FormData(f),btn=f.querySelector('[type=submit]');
+    const title=String(fd.get('title')||'').trim().slice(0,200);if(!title){toast(a('needTitle'));return;}
+    const link=String(fd.get('link')||'').trim();if(link&&!/^https:\/\//i.test(link)){toast(a('badLink'));return;}
+    btn.disabled=true;
+    try{
+      const ed=rows.find(p=>p.id===postEditId);let image_url=ed?.image_url||null;
+      const file=fd.get('image');if(file&&file.size){toast(a('uploading'));image_url=await libUpload(file,'posts',5);}else if(fd.get('dropimg'))image_url=null;
+      const row={branch:postBranch,title,date:String(fd.get('date')||lnToday()).slice(0,10),text:String(fd.get('text')||'').trim().slice(0,4000),image_url,link:link||null,published:!!fd.get('published'),updated_at:new Date().toISOString()};
+      if(ed){const res=await Account.sb.from('lib_posts').update(row).eq('id',ed.id);if(res.error)throw res.error;Object.assign(ed,row);}
+      else{const res=await Account.sb.from('lib_posts').insert(row).select();if(res.error)throw res.error;rows.push(...(res.data||[]));}
+      postEditId='';sync();draw();toast(a('postSaved'));
+    }catch(err){console.warn('post',err);toast(String(err?.message||'').includes('МБ')?err.message:ln('fail'));btn.disabled=false;}
+  };
+}
 /* ---------- «Предложения»: what readers sent through the idea form (lib_ideas, librarian only) ---------- */
 async function admIdeas(body){
   body.innerHTML=`<p class="adm-count">…</p>`;
@@ -2520,11 +2572,12 @@ function mediaCard(m,i){
   return `<figure class="bm-card bm-reel" style="--i:${i}"><div class="bm-reel-frame" data-reel="${esc(m.id)}"><button type="button" class="bm-reel-play"><span class="bm-ig">${icon('insta')}</span><span class="bm-reel-cta">${icon('play')}<b>${t('bmWatch')}</b></span><small>@${esc(m.by||'')}</small></button></div>
     <figcaption><b>${esc(L(m.title))}</b><a href="${igReelUrl(m.id)}" target="_blank" rel="noopener noreferrer">${t('bmOpenIg')}${icon('external')}</a></figcaption></figure>`;
 }
-/* «Балалар кітапханасы»: only books that «Путь чтения» already marks as written for children (catalog-meta.js → levels) */
-const KIDS_LEVELS=['junior','middle'];
+/* posts the librarian writes into each section (Supabase lib_posts, panel tab «Разделы») */
+const branchPosts=id=>(Lib.posts||[]).filter(p=>p.branch===id&&p.published!==false).sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+function postCard(p){return `<article class="bp-post">${p.image_url?`<button type="button" class="bp-photo" data-photo="${esc(p.image_url)}"><img src="${esc(p.image_url)}" alt="" loading="lazy"></button>`:''}<div class="bp-body"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date,{day:'numeric',month:'long',year:'numeric'}))}</time><h4>${esc(p.title)}</h4>${p.text?`<p>${esc(p.text)}</p>`:''}${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${esc(t('bpMore'))}${icon('external')}</a>`:''}</div></article>`;}
 function renderAboutTree(){
   const tree=$('#libTree');if(!tree||!AB.length)return;
-  const count=id=>AM.filter(m=>(m.branches||[]).includes(id)).length+(id==='kids'?KIDS_LEVELS.reduce((n,l)=>n+levelItems(l).length,0):0);
+  const count=id=>AM.filter(m=>(m.branches||[]).includes(id)).length+branchPosts(id).length;
   const sub=b=>lang!=='kk'&&b.sub&&b.sub[lang]?b.sub[lang]:'';
   tree.innerHTML=`<div class="lt-root"><img src="assets/emblem-69.jpg" alt=""><div><b>Кітапхана 69</b><small>${esc(L(META.school?.libraryOf)||'')}</small></div></div>
     <div class="lt-branches">${AB.map((b,i)=>`<button type="button" class="lt-node${b.id===aboutBranch?' is-on':''}" data-branch="${b.id}" aria-pressed="${b.id===aboutBranch}" style="--i:${i}"><span class="lt-ico">${icon(b.icon)}</span><span class="lt-txt"><b>${esc(b.name)}</b>${sub(b)?`<small>${esc(sub(b))}</small>`:''}</span>${count(b.id)?`<i class="lt-count">${count(b.id)}</i>`:''}</button>`).join('')}</div>`;
@@ -2532,10 +2585,8 @@ function renderAboutTree(){
     const head=$(`[data-branch-head="${b.id}"]`);
     if(head)head.innerHTML=`<div><h3>${esc(b.name)}${sub(b)?` <span>· ${esc(sub(b))}</span>`:''}</h3><p>${esc(L(b.text))}</p></div>${b.link?`<a class="btn btn-quiet btn-sm" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer">${icon('insta')}<span>Instagram</span></a>`:''}`;
     const box=$(`[data-branch-media="${b.id}"]`);
-    if(box){const items=AM.filter(m=>(m.branches||[]).includes(b.id));box.innerHTML=items.length?`<div class="bm-grid">${items.map(mediaCard).join('')}</div>`:'';}
+    if(box){const items=AM.filter(m=>(m.branches||[]).includes(b.id));const posts=branchPosts(b.id);box.innerHTML=(posts.length?`<div class="bp-list">${posts.map(postCard).join('')}</div>`:'')+(items.length?`<div class="bm-grid">${items.map(mediaCard).join('')}</div>`:'')+(!posts.length&&!items.length?`<p class="bp-empty">${esc(t('bpEmpty'))}</p>`:'');}
   });
-  const kb=$('#kidsBooks');
-  if(kb)kb.innerHTML=KIDS_LEVELS.map(l=>{const items=levelItems(l);return items.length?`<section class="kids-shelf lvl-${l}"><h4>${esc(t('lvl_'+l))} <small>${items.length} ${esc(tf('units',items.length))}</small></h4><p>${esc(t('lvlLead_'+l))}</p><div class="lvl-grid">${items.map((b,i)=>`<a class="lvl-book" href="#/book/${b.id}" data-book="${b.id}" style="--i:${Math.min(i,16)}">${coverHTML(b)}<span class="lvl-meta"><b>${esc(b.title)}</b><small>${esc(b.author||subName(b.group))}</small>${statusHTML(b)}</span></a>`).join('')}</div></section>`:'';}).join('');
   $$('#branchPanes .branch-pane').forEach(p=>{p.hidden=p.dataset.pane!==aboutBranch;});
 }
 function viewPhoto(src){

@@ -291,3 +291,25 @@ create policy "ideas librarian" on public.lib_ideas for all to authenticated
   using (public.is_librarian()) with check (public.is_librarian());
 grant insert on public.lib_ideas to anon, authenticated;
 grant select, update, delete on public.lib_ideas to authenticated;
+
+-- ====================================================================
+-- 12. Posts in the «О библиотеке» sections (Мектеп, Кемел ұстаз, Оқушы, Кітапхана, Балалар кітапханасы,
+--     Кітап оқитын ұлт, Ата-аналар). The librarian writes them in the panel tab «Разделы»; everyone reads published ones.
+create table if not exists public.lib_posts (
+  id uuid primary key default gen_random_uuid(),
+  branch text not null check (branch in ('school','teacher','student','library','kids','nation','parents')),
+  date date not null default current_date,
+  title text not null check (char_length(title) between 1 and 200),
+  text text not null default '' check (char_length(text) <= 4000),
+  image_url text, link text,
+  published boolean not null default true,
+  updated_at timestamptz not null default now()
+);
+alter table public.lib_posts enable row level security;
+drop policy if exists "posts read" on public.lib_posts;
+create policy "posts read" on public.lib_posts for select using (published or public.is_librarian());
+drop policy if exists "posts write" on public.lib_posts;
+create policy "posts write" on public.lib_posts for all to authenticated
+  using (public.is_librarian()) with check (public.is_librarian());
+grant select on public.lib_posts to anon, authenticated;
+grant insert, update, delete on public.lib_posts to authenticated;

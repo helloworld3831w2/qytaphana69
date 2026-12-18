@@ -22,8 +22,8 @@
   <title>qytaphana69 — школьная библиотека</title>
   <!-- fonts are stored in the site (vendor/fonts) so it looks right without internet -->
   <link href="vendor/fonts/fonts.css" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261209d" />
-  <link rel="stylesheet" href="put-k-znaniyam.css?v=20261209d" />
+  <link rel="stylesheet" href="styles.css?v=20261218a" />
+  <link rel="stylesheet" href="put-k-znaniyam.css?v=20261218a" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -170,7 +170,7 @@
       <nav class="quick wrap" aria-label="Quick links">
         <a href="#/path" class="quick-item" data-reveal style="--i:0"><svg class="i"><use href="#i-stack"/></svg><span><b data-i18n="pathTitleShort">Путь чтения</b><small data-i18n="pathQuickHint">Книги для твоего возраста</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
         <a href="#/collections" class="quick-item" data-reveal style="--i:1"><svg class="i"><use href="#i-book"/></svg><span><b data-i18n="quickCollections">Подборки</b><small data-i18n="quickCollectionsHint">По теме, возрасту и настроению</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
-        <a href="#/marathon" class="quick-item" data-reveal style="--i:2"><svg class="i"><use href="#i-clock"/></svg><span><b data-i18n="quickMarathon">Марафон чтения</b><small data-i18n="quickMarathonHint">20 минут каждый день</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
+        <a href="#/marathon" class="quick-item" data-reveal style="--i:2"><svg class="i"><use href="#i-clock"/></svg><span><b data-i18n="quickMarathon">Марафон чтения</b><small data-i18n="quickMarathonHint">8 минут каждый день</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
         <a href="#/picker" class="quick-item" data-reveal style="--i:3"><svg class="i"><use href="#i-compass"/></svg><span><b data-i18n="quickPicker">Что почитать?</b><small data-i18n="quickPickerHint">Подбор по жанру и настроению</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
         <a href="#/classes" class="quick-item quick-classes" data-reveal style="--i:4"><svg class="i"><use href="#i-cap"/></svg><span><b data-i18n="navClasses">Списки для класса</b><small data-i18n="quickClassesHint">Книги от учителей</small></span><svg class="i q-arrow"><use href="#i-arrow"/></svg></a>
       </nav>
@@ -255,7 +255,7 @@
 
       <section class="block wrap" id="marathon">
         <header class="block-head" data-reveal>
-          <div><h2 data-i18n="marathonTitle">Марафон «20 минут чтения каждый день»</h2><p data-i18n="marathonLead">Включи таймер и читай. День засчитывается, только когда выбранное время полностью истекло.</p></div>
+          <div><h2 data-i18n="marathonTitle">Марафон «8 минут чтения каждый день»</h2><p data-i18n="marathonLead">Включи таймер и читай. День засчитывается, только когда выбранное время полностью истекло.</p></div>
         </header>
         <div class="marathon">
           <div class="timer" data-reveal>
@@ -269,7 +269,7 @@
               <div class="chips" id="timerPresets"></div>
               <div class="stepper">
                 <button type="button" class="icon-btn" data-step="-1" aria-label="−1"><svg class="i"><use href="#i-minus"/></svg></button>
-                <input id="readingMinutes" type="number" min="1" max="180" value="20" inputmode="numeric" aria-label="Минут" data-i18n-aria="timerMinutesLabel" />
+                <input id="readingMinutes" type="number" min="1" max="180" value="8" inputmode="numeric" aria-label="Минут" data-i18n-aria="timerMinutesLabel" />
                 <button type="button" class="icon-btn" data-step="1" aria-label="+1"><svg class="i"><use href="#i-plus"/></svg></button>
               </div>
               <label class="label" for="timerBook" data-i18n="timerBook">Книга (необязательно)</label>
@@ -329,7 +329,7 @@
             </div>
             <div class="branch-media" data-branch-media="library"></div>
           </div>
-          <div class="branch-pane" data-pane="kids" hidden><div class="branch-head" data-branch-head="kids"></div><div class="kids-books" id="kidsBooks"></div><div class="branch-media" data-branch-media="kids"></div></div>
+          <div class="branch-pane" data-pane="kids" hidden><div class="branch-head" data-branch-head="kids"></div><div class="branch-media" data-branch-media="kids"></div></div>
           <div class="branch-pane" data-pane="nation" hidden><div class="branch-head" data-branch-head="nation"></div><div class="branch-media" data-branch-media="nation"></div></div>
           <div class="branch-pane" data-pane="parents" hidden><div class="branch-head" data-branch-head="parents"></div><div class="branch-media" data-branch-media="parents"></div></div>
         </div>
@@ -456,8 +456,8 @@
 
   <script src="catalog-data.js"></script>
   <script src="online-catalog.js"></script>
-  <script src="catalog-meta.js?v=20261209d"></script>
+  <script src="catalog-meta.js?v=20261218a"></script>
   <script src="supabase-config.js"></script>
-  <script src="app.js?v=20261209d"></script>
+  <script src="app.js?v=20261218a"></script>
 </body>
 </html>

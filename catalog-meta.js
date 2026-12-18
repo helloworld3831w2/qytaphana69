@@ -256,7 +256,7 @@ window.CATALOG_META = {
     {id:'library', icon:'book',     name:'Кітапхана',         sub:{ru:'Библиотека',en:'Library'},
       text:{ru:'Книги фонда, чтение онлайн, буккроссинг и литературные встречи.',kk:'Қордағы кітаптар, онлайн оқу, буккроссинг және әдеби кездесулер.',en:'The collection, online reading, book-crossing and literary meetings.'}},
     {id:'kids',    icon:'balloon',  name:'Балалар кітапханасы', sub:{ru:'Детская библиотека',en:'Children’s library'},
-      text:{ru:'Раздел для детей: только детские книги — сказки, добрые истории, приключения и первые книги для самостоятельного чтения.',kk:'Балаларға арналған бөлім: тек балалар кітаптары — ертегілер, мейірімді әңгімелер, шытырман оқиғалар және өз бетімен оқитын алғашқы кітаптар.',en:'A section for children: children’s books only — fairy tales, kind stories, adventures and first books to read on your own.'}},
+      text:{ru:'Новости и объявления детской библиотеки.',kk:'Балалар кітапханасының жаңалықтары мен хабарландырулары.',en:'News and announcements of the children’s library.'}},
     {id:'nation',  icon:'stack',    name:'Кітап оқитын ұлт',  sub:{ru:'Читающая нация',en:'Reading Nation'},
       text:{ru:'Школа участвует в проекте «Кітап оқитын ұлт»: квизы, семейные книжные вечера, буккроссинг.',kk:'Мектеп «Кітап оқитын ұлт» жобасына қатысады: квиздер, отбасылық кітап кештері, буккроссинг.',en:'The school takes part in the «Кітап оқитын ұлт» project: quizzes, family book evenings, book-crossing.'}},
     {id:'parents', icon:'user',     name:'Ата-аналар',        sub:{ru:'Родители',en:'Parents'},
