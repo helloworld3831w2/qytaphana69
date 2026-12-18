@@ -186,7 +186,7 @@ const t = k => (T[lang][k] ?? T.ru[k] ?? k);
 const tf = (k,...a) => { const f=T[lang][k]??T.ru[k]; return typeof f==='function'?f(...a):f; };
 const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon = (id,cls='i') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const L = obj => obj ? (obj[lang] ?? obj.ru ?? '') : '';
+const L = obj => obj ? ((obj[lang]&&String(obj[lang]).trim())||(obj.ru&&String(obj.ru).trim())||(obj.kk&&String(obj.kk).trim())||(obj.en&&String(obj.en).trim())||'') : '';
 const sectionName = r => GROUPS[r]?.[lang] || '';
 function subName(key){for(const g of Object.values(GROUPS)){const s=g.subs.find(x=>x[0]===key);if(s)return s[lang==='ru'?1:lang==='kk'?2:3];}return '';}
 const FOLD={'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у','һ':'х','і':'и','ё':'е','э':'е','й':'и'};
@@ -485,6 +485,7 @@ $('#picker').addEventListener('click',e=>{const c=e.target.closest('[data-pk]');
 /* news */
 let newsFilter='all';
 const NEWS_TYPES=['library','school','meeting','contest'];
+const newsFile=n=>n.file?`<a class="bp-doc btn btn-quiet btn-sm" href="${esc(n.file)}" target="_blank" rel="noopener">${icon('book')}<span>${esc(t('bpDoc').replace(' (PDF)',''))}</span></a>`:'';
 function renderNews(){
   const all=(META.news||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   $('#newsFilters').innerHTML=['all',...NEWS_TYPES.filter(ty=>all.some(n=>n.type===ty))].map(ty=>`<button type="button" class="chip ${ty===newsFilter?'is-active':''}" aria-pressed="${ty===newsFilter}" data-news="${ty}">${t(ty==='all'?'newsAll':'news_'+ty)}</button>`).join('');
@@ -492,8 +493,8 @@ function renderNews(){
   const lead=items.find(n=>n.image);const rest=items.filter(n=>n!==lead);
   const meta=n=>`<p class="news-meta"><span>${t('news_'+n.type)}</span><time datetime="${esc(n.date)}">${esc(fmtDate(n.date,{day:'numeric',month:'long',year:'numeric'}))}</time>${n.demo?`<span class="tag-sample">${t('sample')}</span>`:''}</p>`;
   const title=n=>n.link?`<a href="${esc(n.link)}">${esc(L(n.title))}</a>`:esc(L(n.title));
-  $('#newsList').innerHTML=(lead?`<article class="news-item has-photo" data-reveal>${lead.link?`<a class="news-photo" href="${esc(lead.link)}">`:'<div class="news-photo">'}<img src="${esc(lead.image)}" alt="" loading="lazy" decoding="async">${lead.link?'</a>':'</div>'}<div class="news-text">${meta(lead)}<h3>${title(lead)}</h3><p>${esc(L(lead.text))}</p></div></article>`:'')+
-    rest.map((n,i)=>`<article class="news-item" data-reveal style="--i:${i}">${meta(n)}<h3>${title(n)}</h3><p>${esc(L(n.text))}</p></article>`).join('');
+  $('#newsList').innerHTML=(lead?`<article class="news-item has-photo" data-reveal>${lead.link?`<a class="news-photo" href="${esc(lead.link)}">`:'<div class="news-photo">'}<img src="${esc(lead.image)}" alt="" loading="lazy" decoding="async">${lead.link?'</a>':'</div>'}<div class="news-text">${meta(lead)}<h3>${title(lead)}</h3><p>${esc(L(lead.text))}</p>${newsFile(lead)}</div></article>`:'')+
+    rest.map((n,i)=>`<article class="news-item${n.image?' has-thumb':''}" data-reveal style="--i:${i}">${n.image?`<button type="button" class="news-thumb" data-photo="${esc(n.image)}"><img src="${esc(n.image)}" alt="" loading="lazy" decoding="async"></button>`:''}<div>${meta(n)}<h3>${title(n)}</h3><p>${esc(L(n.text))}</p>${newsFile(n)}</div></article>`).join('');
   $('#newsEmpty').hidden=items.length>0;
 }
 $('#newsFilters').addEventListener('click',e=>{const b=e.target.closest('[data-news]');if(!b)return;newsFilter=b.dataset.news;renderNews();$$('#newsList [data-reveal]').forEach(el=>el.classList.add('is-in'));if(!reduced.matches)$('#newsList').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});});
@@ -1569,7 +1570,8 @@ const Lib={books:[],news:[],settings:null,posts:[],branchCfg:{},
     fill(ALL,[...schoolItems,...onlineItems]);
     hidden.forEach(id=>{delete byId[id];});
     this.hiddenIds=hidden;this.added=added;
-    const news=this.news.map(n=>({id:n.id,type:n.type,date:n.date,title:n.title,text:n.text||{},image:n.image_url||undefined,link:n.link||undefined,published:n.published}));
+    const isPic=u=>/\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(u||'');
+    const news=this.news.map(n=>({id:n.id,type:n.type,date:n.date,title:n.title,text:n.text||{},image:isPic(n.image_url)?n.image_url:undefined,file:n.image_url&&!isPic(n.image_url)?n.image_url:undefined,link:n.link||undefined,published:n.published}));
     META.news=news.filter(n=>n.published).length?news.filter(n=>n.published):BASE.news;
     META.library={...BASE.library,...(this.settings||{})};
   }
