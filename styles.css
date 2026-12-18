@@ -2095,3 +2095,5 @@ body.mode-kids #about .block-head h2{text-decoration:none}
 .pp-keep{display:flex;align-items:center;gap:10px;margin-top:6px}
 .pp-keep img{width:64px;height:48px;object-fit:cover;border-radius:8px}
 .pp-thumb{width:64px;height:48px;object-fit:cover;border-radius:10px;display:block}
+/* no yellow wavy underlines anywhere (section headings, page titles, «Путь чтения») */
+body.mode-kids .block-head h2,body.mode-kids .page-title,.lvl-junior h2{text-decoration:none}
