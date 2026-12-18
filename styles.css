@@ -2127,3 +2127,8 @@ body.mode-kids .block-head h2,body.mode-kids .page-title,.lvl-junior h2{text-dec
 .news-thumb{width:150px;aspect-ratio:4/3;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#eee}
 .news-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:600px){.news-item.has-thumb{grid-template-columns:96px minmax(0,1fr);gap:12px}.news-thumb{width:96px}}
+/* news pictures are shown whole (posters are tall), a click opens them large */
+.news-photo{cursor:zoom-in;border-radius:14px}
+.news-photo img{aspect-ratio:auto;height:auto;max-height:80vh;object-fit:contain;background:var(--paper)}
+.news-item:hover .news-photo img{transform:none}
+.news-thumb img{object-fit:contain;background:#f3f1ec}
