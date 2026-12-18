@@ -1532,7 +1532,7 @@ const Lib={books:[],news:[],settings:null,posts:[],branchCfg:{},
     const sb=Account.sb;if(!sb)return;
     try{
       const [b,n,s,cl]=await Promise.all([sb.from('lib_books').select('*').order('updated_at',{ascending:false}),sb.from('lib_news').select('*').order('date',{ascending:false}),sb.from('lib_settings').select('*').eq('key','library').maybeSingle(),sb.from('class_lists').select('*')]);if(!cl.error)this.lists=cl.data||[];
-      const ps=await sb.from('lib_posts').select('*').order('date',{ascending:false});if(!ps.error)this.posts=ps.data||[];
+      const ps=await sb.from('lib_settings').select('*').eq('key','posts').maybeSingle();if(!ps.error)this.posts=ps.data?.value?.items||[];
       const bc=await sb.from('lib_settings').select('*').eq('key','branches').maybeSingle();if(!bc.error)this.branchCfg=bc.data?.value||{};
       if(!b.error)this.books=b.data||[];if(!n.error)this.news=n.data||[];if(!s.error)this.settings=s.data?.value||null;
     }catch(e){console.warn('library data',e);return;}
@@ -2301,14 +2301,16 @@ async function dySubmit(e,body){
   Diary.rows.push(row);toast(dy('saved'));dyDraw(body);
 }
 
-/* ---------- «Разделы»: news the librarian writes into the «О библиотеке» sections (lib_posts) ---------- */
+/* ---------- «Разделы»: news the librarian writes into the «О библиотеке» sections.
+   Stored in lib_settings, key 'posts' ({items:[...]}): readable by everyone, writable only by the librarian. ---------- */
+async function savePosts(rows){const res=await Account.sb.from('lib_settings').upsert({key:'posts',value:{items:rows},updated_at:new Date().toISOString()});if(res.error)throw res.error;}
 let postBranch='school',postEditId='';
 async function admPosts(body,params){
   if(params?.get('branch'))postBranch=params.get('branch');postEditId=params?.get('edit')||'';const focusSec=params?.get('focus')==='section';
   body.innerHTML=`<p class="adm-count">…</p>`;
-  const r=await Account.sb.from('lib_posts').select('*').order('date',{ascending:false});
-  if(r.error){console.warn('posts',r.error);body.innerHTML=`<p class="ln-note">${esc(a('postsFail'))}</p>`;return;}
-  let rows=r.data||[];
+  const r=await Account.sb.from('lib_settings').select('*').eq('key','posts').maybeSingle();
+  if(r.error){console.warn('posts',r.error);body.innerHTML=`<p class="ln-note">${esc(ln('fail'))}</p>`;return;}
+  let rows=(r.data?.value?.items||[]).slice();
   if(!AB.some(b=>b.id===postBranch))postBranch=AB[0]?.id||'school';
   const sync=()=>{Lib.posts=rows.slice();renderAboutTree();};
   const draw=()=>{
@@ -2339,7 +2341,7 @@ async function admPosts(body,params){
     if(e.target.closest('[data-pp-cancel]')){postEditId='';return draw();}
     if((x=e.target.closest('[data-pp-edit]'))){postEditId=x.dataset.ppEdit;draw();$('.pp-form',body)?.scrollIntoView({behavior:'smooth',block:'center'});return;}
     if((x=e.target.closest('[data-pp-del]'))){const p=rows.find(r=>r.id===x.dataset.ppDel);if(!p||!confirm(a('postDelAsk').replace('%s',p.title)))return;
-      const res=await Account.sb.from('lib_posts').delete().eq('id',p.id);if(res.error){toast(ln('fail'));return;}rows=rows.filter(r=>r.id!==p.id);if(postEditId===p.id)postEditId='';sync();draw();toast(a('deleted'));}
+      const next=rows.filter(r=>r.id!==p.id);try{await savePosts(next);}catch(err){console.warn('post',err);toast(ln('fail'));return;}rows=next;if(postEditId===p.id)postEditId='';sync();draw();toast(a('deleted'));}
   };
   body.onsubmit=async e=>{
     const sf=e.target.closest('[data-pp-sec]');
@@ -2357,8 +2359,8 @@ async function admPosts(body,params){
       const ed=rows.find(p=>p.id===postEditId);let image_url=ed?.image_url||null;
       const file=fd.get('image');if(file&&file.size){toast(a('uploading'));image_url=await libUpload(file,'posts',5);}else if(fd.get('dropimg'))image_url=null;
       const row={branch:postBranch,title,date:String(fd.get('date')||lnToday()).slice(0,10),text:String(fd.get('text')||'').trim().slice(0,4000),image_url,link:link||null,published:!!fd.get('published'),updated_at:new Date().toISOString()};
-      if(ed){const res=await Account.sb.from('lib_posts').update(row).eq('id',ed.id);if(res.error)throw res.error;Object.assign(ed,row);}
-      else{const res=await Account.sb.from('lib_posts').insert(row).select();if(res.error)throw res.error;rows.push(...(res.data||[]));}
+      const next=ed?rows.map(p=>p.id===ed.id?{...p,...row}:p):[...rows,{id:(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)),...row}];
+      await savePosts(next);rows=next;
       postEditId='';sync();draw();toast(a('postSaved'));
     }catch(err){console.warn('post',err);toast(String(err?.message||'').includes('МБ')?err.message:ln('fail'));btn.disabled=false;}
   };
@@ -2584,7 +2586,7 @@ function mediaCard(m,i){
   return `<figure class="bm-card bm-reel" style="--i:${i}"><div class="bm-reel-frame" data-reel="${esc(m.id)}"><button type="button" class="bm-reel-play"><span class="bm-ig">${icon('insta')}</span><span class="bm-reel-cta">${icon('play')}<b>${t('bmWatch')}</b></span><small>@${esc(m.by||'')}</small></button></div>
     <figcaption><b>${esc(L(m.title))}</b><a href="${igReelUrl(m.id)}" target="_blank" rel="noopener noreferrer">${t('bmOpenIg')}${icon('external')}</a></figcaption></figure>`;
 }
-/* posts the librarian writes into each section (Supabase lib_posts, panel tab «Разделы») */
+/* posts the librarian writes into each section (lib_settings key 'posts', panel tab «Разделы») */
 const branchPosts=id=>(Lib.posts||[]).filter(p=>p.branch===id&&p.published!==false).sort((x,y)=>String(y.date).localeCompare(String(x.date)));
 const mediaKey=m=>m.id||m.src;
 const branchCfg=id=>(Lib.branchCfg||{})[id]||{};
