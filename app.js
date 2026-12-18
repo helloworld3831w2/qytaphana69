@@ -193,7 +193,11 @@ const FOLD={'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у
 const norm = s => String(s||'').normalize('NFC').toLocaleLowerCase('ru').replace(/[әғқңөұүһіёэй]/g,c=>FOLD[c]).replace(/[«»"“”‘’'.,:;!?()·–—-]/g,' ').replace(/\s+/g,' ').trim();
 const todayKey = (d=new Date()) => d.toLocaleDateString('en-CA');
 const localeTag = () => lang==='kk'?'kk-KZ':lang==='en'?'en-GB':'ru-RU';
-function fmtDate(iso,opts={day:'numeric',month:'long'}){try{return new Intl.DateTimeFormat(localeTag(),opts).format(new Date(iso+'T12:00:00'));}catch{return iso;}}
+/* Kazakh month names written out: some browsers print «2026 M12 18» for kk */
+const KK_MONTHS=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+function fmtDate(iso,opts={day:'numeric',month:'long'}){try{const d=new Date(String(iso).slice(0,10)+'T12:00:00');
+  if(lang==='kk'&&opts.month==='long'){const m=KK_MONTHS[d.getMonth()];return (opts.year?d.getFullYear()+' жылғы ':'')+(opts.day?d.getDate()+' ':'')+m;}
+  return new Intl.DateTimeFormat(localeTag(),opts).format(d);}catch{return iso;}}
 
 /* ================================================================== catalog model */
 const gradeOf = {};
