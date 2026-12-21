@@ -215,11 +215,11 @@ function genreFor(group,num){
   if(group==='III-dictionary')return 'dictionary';if(group==='III-encyclopedia')return 'encyclopedia';return 'nonfiction';
 }
 const schoolItems = (window.SCHOOL_CATALOG||[]).map(b=>{
-  const num=b.file.slice(0,3);
+  const num=b.num||b.file.slice(0,3);
   return {id:'s'+num,num,kind:'school',title:b.title,author:b.author||'',authorCheck:!!b.authorNeedsCheck,group:b.group,section:b.group.split('-')[0],
     format:(b.format||'').replace('.','').toUpperCase(),openable:!!b.openable,file:b.readerFile||b.file,files:b.files||[b.file],
     cover:(META.coverOverride||{})[num]||((META.plainCovers||[]).includes(num)?null:hdCover(b.cover)),
-    langs:LANG_OVERRIDE[num]||['kk'],grades:gradeOf[num]||[],about:(META.about||{})[num],pages:(META.pages||{})[num]||null,genre:genreFor(b.group,num)};
+    drive:b.drive||null,langs:LANG_OVERRIDE[num]||(b.lang?[b.lang]:['kk']),grades:gradeOf[num]||[],about:(META.about||{})[num],pages:(META.pages||{})[num]||null,genre:genreFor(b.group,num)};
 });
 const onlineItems = (window.ONLINE_CATALOG||[]).map((b,i)=>({
   id:'o'+String(i+1).padStart(3,'0'),kind:b.resource?'resource':'online',title:b.title,author:b.author||'',group:b.group,section:b.group.split('-')[0],
@@ -293,6 +293,7 @@ function applyText(){
   $$('[data-i18n-aria]').forEach(el=>{const v=T[lang][el.dataset.i18nAria];if(typeof v==='string')el.setAttribute('aria-label',v);});
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   $$('[data-count="school"]').forEach(n=>n.textContent=schoolItems.length);
+  {const ob=onlineItems.filter(b=>b.kind==='online').length;const pk={school:schoolItems.length,online:ob,res:onlineItems.length-ob,all:schoolItems.length+onlineItems.length};$$('[data-pk-count]').forEach(n=>{const v=pk[n.dataset.pkCount];if(v!=null)n.textContent=v;});}
   $$('[data-count="online"]').forEach(n=>n.textContent=onlineItems.length);
   $$('[data-school-name]').forEach(n=>n.textContent=L(META.school?.name));
   $$('[data-school-lib]').forEach(n=>n.textContent=L(META.school?.libraryOf));
@@ -857,6 +858,7 @@ function renderFavorites(){
 let reader=null,readerReturn=null;
 const VIEWABLE=/\.(pdf|html?)$/i;
 function readerCandidates(b){
+  if(b.drive)return ['drive:'+b.drive];
   const list=[b.file,...(b.files||[])].filter(f=>f&&VIEWABLE.test(f));
   return [...new Set(list)];
 }
@@ -874,6 +876,8 @@ function openReader(b,startFile){
   document.body.append(el);reader=el;document.body.classList.add('no-scroll');
   requestAnimationFrame(()=>el.classList.add('is-open'));
   el.querySelector('button[data-close-reader]').focus();
+  if(b.drive){const fr=document.createElement('iframe');fr.title=b.title;fr.src=`https://drive.google.com/file/d/${encodeURIComponent(b.drive)}/preview`;fr.setAttribute('allow','fullscreen');fr.setAttribute('allowfullscreen','');
+    fr.addEventListener('load',()=>{if(reader!==el)return;el.querySelector('[data-state]').hidden=true;fr.classList.add('is-ready');},{once:true});el.querySelector('.reader-body').append(fr);return;}
   const all=readerCandidates(b);const cands=startFile&&all.includes(startFile)?[startFile,...all.filter(f=>f!==startFile)]:all;let sawFile=false;
   const fail=()=>{if(reader!==el)return;const noText=sawFile;el.querySelector('[data-state]').innerHTML=`${icon('alert','i state-icon')}<h2>${t(noText?'readerNoTextTitle':'readerFailTitle')}</h2><p>${t(noText?'readerNoText':'readerFail')}</p><div class="empty-actions"><a class="btn btn-primary" href="#/book/${b.id}" data-close-reader>${icon('arrow-left')}<span>${t('toCard')}</span></a><button type="button" class="btn btn-quiet" data-close-reader><span>${t('close')}</span></button></div>`;el.querySelector('[data-state]').hidden=false;el.querySelector('iframe')?.remove();};
   const tryAt=async i=>{
