@@ -2132,3 +2132,18 @@ body.mode-kids .block-head h2,body.mode-kids .page-title,.lvl-junior h2{text-dec
 .news-photo img{aspect-ratio:auto;height:auto;max-height:80vh;object-fit:contain;background:var(--paper)}
 .news-item:hover .news-photo img{transform:none}
 .news-thumb img{object-fit:contain;background:#f3f1ec}
+/* loans: pick several books by typing */
+.ln-pick{display:flex;gap:8px;flex:1 1 100%}
+.ln-pick input{flex:1;min-width:0;border:1.5px solid rgba(28,35,112,.16);border-radius:12px;background:#fff;padding:10px 12px;font:inherit}
+.ln-picked{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+.ln-picked:empty{display:none}
+.ln-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 12px;border-radius:999px;background:#fff;border:1.5px solid rgba(28,35,112,.2);font-weight:700;font-size:.88rem;color:var(--accent)}
+.ln-chip button{display:grid;place-items:center;width:22px;height:22px;border:0;border-radius:50%;background:rgba(28,35,112,.08);cursor:pointer;padding:0}
+.ln-chip .i{width:12px;height:12px}
+.ln-hint{margin:0;font-size:.82rem;color:var(--ink-3);flex:1 1 100%}
+.ln-issue{flex-direction:column;align-items:stretch}
+.ln-issue .ln-actions{display:flex;gap:8px}
+/* posts: what is already attached */
+.pp-now{display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.pp-keep a{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--accent)}
+.pp-keep a .i{width:14px;height:14px}
