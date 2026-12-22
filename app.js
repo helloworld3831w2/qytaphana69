@@ -2936,9 +2936,9 @@ function applyWall(id){
   document.body.dataset.wallGroup=w?w.group:'';
 }
 /* ---------- site version: kids (bright, wallpapers) or adult (calm, no wallpapers) ---------- */
-const MODE_KEY='kitaphana-mode',KIDS_DEFAULT_WALL='a-fox-bakery';
+const MODE_KEY='kitaphana-mode-2',KIDS_DEFAULT_WALL='a-fox-bakery';
 const KIDS_WALL_GROUPS=WALL_GROUPS.filter(g=>g.id!=='s');
-let siteMode=store.get(MODE_KEY,'')==='adult'?'adult':'kids';
+let siteMode=store.get(MODE_KEY,'')==='kids'?'kids':'adult'; // the site opens in the adult version; kids only after it was chosen in «Оформление»
 function applyMode(m){
   siteMode=m==='adult'?'adult':'kids';
   document.body.classList.toggle('mode-kids',siteMode==='kids');document.body.classList.toggle('mode-adult',siteMode==='adult');
