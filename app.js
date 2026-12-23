@@ -3034,8 +3034,13 @@ function renderAboutTree(){
   const tree=$('#libTree');if(!tree||!AB.length)return;
   const count=id=>branchMedia(id).length+branchPosts(id).length;
   const sub=b=>lang!=='kk'&&b.sub&&b.sub[lang]?b.sub[lang]:'';
+  /* labels are in two languages like the school's design; on narrow screens only the current one stays */
+  const two=(kk,ru,en,sep)=>lang==='en'?`<span>${en}</span>`:`<span${lang==='ru'?' class="lt-alt"':''}>${kk}${lang==='ru'?sep:''}</span><span${lang==='kk'?' class="lt-alt"':''}>${lang==='kk'?sep:''}${ru}</span>`;
+  const cap=b=>b.sub?.[lang==='en'?'en':'ru']||'';
+  tree.classList.toggle('is-live',!!tree.firstElementChild);
   tree.innerHTML=`<div class="lt-root"><img src="assets/emblem-69.jpg" alt=""><div><b>Кітапхана 69</b><small>${esc(L(META.school?.libraryOf)||'')}</small></div></div>
-    <div class="lt-branches">${AB.map((b,i)=>`<button type="button" class="lt-node${b.id===aboutBranch?' is-on':''}" data-branch="${b.id}" aria-pressed="${b.id===aboutBranch}" style="--i:${i}"><span class="lt-ico">${icon(b.icon)}</span><span class="lt-txt"><b>${esc(b.name)}</b>${sub(b)?`<small>${esc(sub(b))}</small>`:''}</span>${count(b.id)?`<i class="lt-count">${count(b.id)}</i>`:''}</button>`).join('')}</div>`;
+    <div class="lt-wires" aria-hidden="true"><i class="lt-hub ${(k=>k<3?'on-left':k>3?'on-right':'')(AB.findIndex(b=>b.id===aboutBranch))}"></i>${AB.map((b,i)=>`<i class="lt-wire ${i<3?'is-left':i>3?'is-right':'is-mid'}${b.id===aboutBranch?' is-on':''}" style="--k:${i>3?6-i:i}"></i>`).join('')}</div>
+    <div class="lt-branches">${AB.map((b,i)=>`<button type="button" class="lt-node${b.id===aboutBranch?' is-on':''}" data-branch="${b.id}" aria-pressed="${b.id===aboutBranch}" style="--i:${i}"><span class="lt-ico">${icon(b.icon)}</span><span class="lt-txt"><b>${esc(b.name)}</b>${cap(b)?`<small>${esc(cap(b))}</small>`:''}</span>${b.id===aboutBranch?`<span class="lt-pill lt-top">${icon('star')}${two('Таңдалған','Выбрано','Selected',' / ')}</span><span class="lt-pill lt-bottom"><i></i>${two('Ашық','Открыто','Open',' / ')}</span>`:['school','teacher'].includes(b.id)?`<span class="lt-info">${icon('alert')}${two('Ақпарат','Информация','Information',' • ')}</span>`:''}${count(b.id)?`<i class="lt-count">${count(b.id)}</i>`:''}</button>`).join('')}</div>`;
   AB.forEach(b=>{
     const head=$(`[data-branch-head="${b.id}"]`);
     if(head)head.innerHTML=`<div><h3>${esc(b.name)}${sub(b)?` <span>· ${esc(sub(b))}</span>`:''}</h3><p>${esc(branchText(b))}</p>${isLibrarian()?`<div class="bp-admin"><a class="btn btn-primary btn-sm" href="#/admin/posts?branch=${b.id}">${icon('plus')}<span>${esc(t('bpAdd'))}</span></a><a class="btn btn-quiet btn-sm" href="#/admin/posts?branch=${b.id}&focus=section">${icon('sliders')}<span>${esc(t('bpEditSec'))}</span></a></div>`:''}</div>${b.link?`<a class="btn btn-quiet btn-sm" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer">${icon('insta')}<span>Instagram</span></a>`:''}`;

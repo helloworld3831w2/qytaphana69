@@ -2276,3 +2276,67 @@ a.pw-dest{text-decoration:none}.pw-dest.is-book{border-style:dashed;border-color
 .cat-add{display:none!important}
 body.is-librarian .cat-add{display:inline-flex!important;margin-top:12px;background:#f5b40f;border-color:#f5b40f;color:#1c2370;font-weight:800}
 @media (max-width:760px){.adm-big{grid-template-columns:minmax(0,1fr);gap:10px}.adm-big a{min-height:72px;padding:12px 14px;gap:12px}.adm-big-ico{width:46px;height:46px}.adm-big b{font-size:1.1rem}}
+/* ===== «О библиотеке»: section tree after the school's design (app.js → renderAboutTree) ===== */
+#libTree{--gap:clamp(10px,1.3vw,20px);--wire:#e6cf96;--gold:#c99a35;text-align:center}
+#libTree .lt-root{padding:16px 34px 16px 18px;border:2px solid #fff;border-radius:22px;background:linear-gradient(180deg,#232c86,#1a2069);box-shadow:0 20px 40px -20px rgba(17,21,63,.65)}
+#libTree .lt-root::after,#libTree .lt-branches::before,#libTree .lt-node::before{display:none}
+#libTree .lt-wires{position:relative;height:72px;--col:calc((100% - 6*var(--gap))/7)}
+#libTree .lt-wires i{position:absolute;box-sizing:border-box}
+#libTree .lt-wire{top:34px;bottom:0;border:0 solid var(--wire);border-top-width:2px;--x:calc(var(--k)*(var(--col) + var(--gap)) + var(--col)/2 - 1px)}
+#libTree .lt-wire.is-left{left:var(--x);right:calc(50% + 15px);border-left-width:2px;border-top-left-radius:18px}
+#libTree .lt-wire.is-right{right:var(--x);left:calc(50% + 15px);border-right-width:2px;border-top-right-radius:18px}
+#libTree .lt-wire.is-mid{top:0;left:calc(50% - 1px);width:2px;border-width:0 0 0 2px}
+#libTree .lt-hub{top:0;left:calc(50% - 16px);width:32px;height:36px}
+#libTree .lt-hub::before,#libTree .lt-hub::after{content:"";position:absolute;box-sizing:border-box;top:0;width:17px;height:36px;border:0 solid var(--wire);border-bottom-width:2px}
+#libTree .lt-hub.on-left::before,#libTree .lt-hub.on-right::after{border-color:var(--gold);z-index:2}
+#libTree .lt-hub::before{left:0;border-right-width:2px;border-bottom-right-radius:16px}
+#libTree .lt-hub::after{right:0;border-left-width:2px;border-bottom-left-radius:16px}
+#libTree .lt-wire::after{content:"";position:absolute;bottom:-7px;width:13px;height:13px;border-radius:50%;background:#d9b25a;box-shadow:0 0 0 4px rgba(217,178,90,.2);z-index:3}
+#libTree .is-left::after{left:-7.5px}#libTree .is-right::after{right:-7.5px}#libTree .is-mid::after{left:-7.5px}
+#libTree .lt-wire.is-on{border-color:var(--gold);z-index:1}#libTree .lt-wire.is-on::after{display:none}
+#libTree .lt-wires{z-index:2;pointer-events:none}
+#libTree .lt-branches{gap:var(--gap);margin:0;padding:0}
+#libTree .lt-node{justify-content:flex-start;gap:12px;min-height:214px;padding:24px 10px 20px;border:2px solid #eceef4;border-radius:18px;background:linear-gradient(180deg,#fff,#fbfbfd);box-shadow:0 14px 28px -20px rgba(17,21,63,.45)}
+#libTree.is-live .lt-node{animation:none}
+#libTree .lt-node:hover{border-color:#e3cd95;box-shadow:0 20px 34px -20px rgba(17,21,63,.5)}
+#libTree .lt-node:focus-visible{outline:3px solid #1c2370;outline-offset:4px}
+#libTree .lt-ico{width:68px;height:68px;border-radius:16px;color:#1c2370;box-shadow:0 12px 20px -12px rgba(17,21,63,.45)}
+#libTree .lt-ico .i{width:30px;height:30px}
+#libTree [data-branch=school] .lt-ico{background:linear-gradient(145deg,#4253c4,#1c2370);color:#fff}
+#libTree [data-branch=teacher] .lt-ico{background:linear-gradient(145deg,#c0e0f6,#86bfe6)}
+#libTree [data-branch=student] .lt-ico{background:linear-gradient(145deg,#f7dc9c,#e6b95c)}
+#libTree [data-branch=library] .lt-ico{background:linear-gradient(145deg,#b4e9e4,#7dcbc8)}
+#libTree [data-branch=kids] .lt-ico{background:linear-gradient(145deg,#d9d4fc,#b3abf2)}
+#libTree [data-branch=nation] .lt-ico{background:linear-gradient(145deg,#d5e8b8,#a4cb7d)}
+#libTree [data-branch=parents] .lt-ico{background:linear-gradient(145deg,#fcd9c2,#f3ae93)}
+#libTree .lt-txt b{font-size:clamp(.98rem,1.25vw,1.2rem);line-height:1.2}
+#libTree .lt-txt small{margin-top:5px;font-size:clamp(.8rem,1vw,.95rem);line-height:1.25;color:#6b7086}
+#libTree .lt-count{top:12px;right:12px;min-width:28px;height:28px;padding:0 7px;font-size:.88rem;line-height:28px;box-shadow:0 4px 12px -3px rgba(245,180,15,.8)}
+#libTree .lt-node.is-on{border:3px solid #dcb964;background:linear-gradient(180deg,#fffaf0,#feefd0);box-shadow:0 0 0 5px rgba(231,199,120,.3),0 18px 34px -18px rgba(160,115,20,.55)}
+#libTree .lt-node.is-on .lt-ico{background:#1c2370;color:#f5b40f;box-shadow:0 0 0 3px #fff6e0,0 0 0 5px #f0bf4a,0 12px 22px -8px rgba(201,154,53,.8)}
+#libTree .lt-pill{position:absolute;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;white-space:pre;border-radius:999px;font:700 .74rem/1 var(--sans);z-index:4}
+#libTree .lt-pill .i{width:12px;height:12px;margin-right:5px;fill:currentColor}
+#libTree .lt-top{top:-15px;padding:7px 12px;background:#946a15;color:#fff}
+#libTree .lt-bottom{bottom:-14px;padding:6px 12px;border:1px solid #ecd296;background:#fff1cd;color:#76500a}
+#libTree .lt-bottom>i{width:10px;height:10px;margin-right:6px;border:3px solid #b98a2a;border-radius:50%;box-sizing:border-box;background:#fff}
+#libTree .lt-info{display:inline-flex;align-items:center;margin-top:auto;padding:6px 10px;border-radius:999px;background:#eceef4;color:#4a5070;font:600 .7rem/1 var(--sans);white-space:pre}
+#libTree .lt-info .i{width:12px;height:12px;margin-right:5px}
+@media (max-width:1500px){#libTree .lt-alt{display:none}}
+@media (min-width:1501px){#libTree{width:min(1480px,100vw - 80px);margin-left:50%;translate:-50% 0}}
+@media (min-width:1001px) and (max-width:1500px){#libTree .lt-ico{width:60px;height:60px}#libTree .lt-ico .i{width:27px;height:27px}#libTree .lt-count{top:9px;right:8px;min-width:25px;height:25px;line-height:25px;font-size:.8rem}}
+@media (max-width:1000px){
+  #libTree .lt-wires{display:none}
+  #libTree .lt-branches{grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 14px;margin-top:30px}
+  #libTree .lt-node{grid-column:span 3;min-height:190px}
+  #libTree .lt-node:nth-child(n+5){grid-column:span 4}
+}
+@media (max-width:760px){
+  #libTree .lt-root{display:flex;padding:14px 18px 14px 14px;text-align:left}
+  #libTree .lt-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:26px}
+  #libTree .lt-node,#libTree .lt-node:nth-child(n+5){grid-column:auto;flex-direction:column;justify-content:flex-start;text-align:center;min-height:150px;padding:18px 8px 16px;gap:10px}
+  #libTree .lt-node:last-child{grid-column:1/-1}
+  #libTree .lt-ico{width:54px;height:54px;border-radius:15px}#libTree .lt-ico .i{width:25px;height:25px}
+  #libTree .lt-count{top:9px;right:9px;min-width:25px;height:25px;line-height:25px;font-size:.8rem}
+  #libTree .lt-info{display:none}
+}
+@media (prefers-reduced-motion:reduce){#libTree .lt-node{animation:none;transition:none}}
