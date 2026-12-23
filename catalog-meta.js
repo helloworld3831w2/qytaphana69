@@ -28,6 +28,7 @@ window.CATALOG_META = {
     '002': {ru:'Практическое руководство о том, как готовиться к переговорам, договариваться и находить решения, выгодные обеим сторонам.',kk:'Келіссөзге дайындалу, келісу және екі жаққа да тиімді шешім табу туралы практикалық нұсқаулық.',en:'A practical guide to preparing for negotiations and finding solutions that work for both sides.'},
     '029': {ru:'Знаменитая поэма Жубана Молдагалиева об истории и судьбе казахского народа.',kk:'Жұбан Молдағалиевтің қазақ халқының тарихы мен тағдыры туралы атақты поэмасы.',en:'Zhuban Moldagaliyev’s famous poem about the history and fate of the Kazakh people.'},
     '041': {ru:'Первый том собрания сочинений поэта Магжана Жумабаева.',kk:'Ақын Мағжан Жұмабаев шығармалар жинағының бірінші томы.',en:'Volume one of the collected works of the poet Magzhan Zhumabayev.'},
+    '076': {ru:'Издание «Педагогики» Магжана Жумабаева на русском языке (Петропавловск, 2019).',kk:'Мағжан Жұмабаев «Педагогикасының» орыс тіліндегі басылымы (Петропавл, 2019).',en:'The Russian-language edition of Magzhan Zhumabayev’s “Pedagogy” (Petropavl, 2019).'},
     '054': {ru:'«Педагогика» Магжана Жумабаева (1922) — один из первых учебников педагогики на казахском языке.',kk:'Мағжан Жұмабаевтың «Педагогикасы» (1922) — қазақ тіліндегі алғашқы педагогика оқулықтарының бірі.',en:'Magzhan Zhumabayev’s “Pedagogy” (1922), one of the first pedagogy textbooks in Kazakh.'},
     '056': {ru:'Книга для учителей о рефлексивном обучении: как анализировать уроки и улучшать преподавание.',kk:'Мұғалімдерге арналған рефлексивті оқыту туралы кітап: сабақты талдау және оқытуды жетілдіру.',en:'A book for teachers on reflective teaching: analysing lessons and improving practice.'},
     '061': {ru:'Книга о Томирис — царице массагетов, победившей персидского царя Кира.',kk:'Парсы патшасы Кирді жеңген массагеттер патшайымы Томирис туралы кітап.',en:'A book about Tomyris, queen of the Massagetae, who defeated the Persian king Cyrus.'},
@@ -70,7 +71,7 @@ window.CATALOG_META = {
 
   /* Page counts measured from the PDF files in books/ (only where the count was unambiguous).
      Used by «Что почитать?» to estimate reading time. Books without a count are not guessed. */
-  pages: {'003':15,'004':62,'006':100,'007':407,'017':106,'018':48,'020':18,'021':140,'025':24,'034':103,'036':33,'039':353,'042':111,'046':27,'048':30,'051':5,'057':281,'058':27,'062':24,'063':72,'067':288,'068':365,'069':200},
+  pages: {'076':131,'003':15,'004':62,'006':100,'007':407,'017':106,'018':48,'020':18,'021':140,'025':24,'034':103,'036':33,'039':353,'042':111,'046':27,'048':30,'051':5,'057':281,'058':27,'062':24,'063':72,'067':288,'068':365,'069':200},
 
   /* Genre facet. Default genre comes from the catalog section; these lists refine section II. */
   genreOverride: {
@@ -196,7 +197,7 @@ window.CATALOG_META = {
       "Treasure Island","The Jungle Book","The Secret Garden","Black Beauty","The Call of the Wild","Around the World in Eighty Days","The Wind in the Willows","The Prince and the Pauper","The Railway Children","Little Women","Anne of Green Gables","A Christmas Carol","St. Nicholas Magazine · archive"],
     senior: ['009','010','011','012','013','014','016','017','020','025','029','041','045','048','066','067','068','070','074',
       "Абай жолы · 1-кітап","Абайдың қара сөздері","Міржақып Дулатов шығармалары","Pride and Prejudice","The Adventures of Sherlock Holmes","The Hound of the Baskervilles","The Time Machine","Война и мир","Преступление и наказание","Мёртвые души","Вишнёвый сад","A Short History of the World","The Story of Mankind","Bulfinch’s Mythology"],
-    adult: ['002','003','019','024','028','034','038','044','054','056','057','063',
+    adult: ['002','003','019','024','028','034','038','044','054','076','056','057','063',
       "Анна Каренина","Братья Карамазовы","The Outline of History","A Dictionary of the English Language","A Dictionary of Music and Musicians","Dictionary of Greek and Roman Antiquities","The Century Dictionary","Encyclopaedia Britannica · public-domain editions","The New Student’s Reference Work","The Catholic Encyclopedia","The Nuttall Encyclopaedia","The Atlantic Monthly · archive","Chronicling America · historical newspapers","«Қазақ» газеті · цифрлық топтама"]
   },
 

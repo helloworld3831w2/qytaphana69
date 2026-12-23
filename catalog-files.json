@@ -827,5 +827,16 @@
     "cover": "assets/covers/075-әлемді-80-күнде-шарлау-1.jpg",
     "author": "Жюль Верн",
     "authorNeedsCheck": false
+  },
+  {
+    "file": "076-Педагогика-на-русском-Магжан-Жумабаев.pdf",
+    "originalName": "Жұмабаев М. Педагогика(рус).pdf",
+    "format": ".pdf",
+    "title": "Педагогика · на русском",
+    "group": "III-reference",
+    "openable": true,
+    "cover": "assets/covers/076-Педагогика-на-русском-Магжан-Жумабаев.jpg",
+    "author": "Магжан Жумабаев",
+    "authorNeedsCheck": false
   }
 ]

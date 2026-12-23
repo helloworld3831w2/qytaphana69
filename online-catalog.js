@@ -81,5 +81,6 @@ window.ONLINE_CATALOG=[
   oqu('V-russian','Русская литература · электронные учебники'),
   oqu('V-russian','История Казахстана · на русском языке'),
   oqu('V-russian','Математика · на русском языке'),
-  resourceOnline('V-russian','Официальный перечень электронных учебников · 1–11 классы','Министерство просвещения Республики Казахстан','Gov.kz · официальный список','https://www.gov.kz/org/edu/documents/details/353117?lang=ru','KZ')
+  resourceOnline('V-russian','Официальный перечень электронных учебников · 1–11 классы','Министерство просвещения Республики Казахстан','Gov.kz · официальный список','https://www.gov.kz/org/edu/documents/details/353117?lang=ru','KZ'),
+  onlineBook('II-kazakh','Көшім бала','Ж. Кәрменов','Көшім бала','Қазақстандық Ұлттық Электронды Кітапхана','https://kazneb.kz/kk/bookView/view?brId=1693664&simple=true','KK')
 ];
