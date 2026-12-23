@@ -2264,3 +2264,15 @@ textarea.pw-in{resize:vertical;line-height:1.5}
 .ab-dup{display:flex;gap:10px;margin:-4px 0 14px;padding:10px 14px;border-radius:14px;background:#fff0c4;color:#5b3a00;line-height:1.4}.ab-dup .i{flex:none;width:18px;height:18px;margin-top:2px}.ab-dup a{font-weight:700;color:inherit}
 a.pw-dest{text-decoration:none}.pw-dest.is-book{border-style:dashed;border-color:#f5b40f}.pw-dest.is-book .pw-dest-ico{background:#f5b40f}
 @media (max-width:760px){.ab-grid{grid-template-columns:minmax(0,1fr)}.ab-cover{justify-self:center;width:150px}.ab-pick{padding:16px 14px;gap:14px}.ab-pick b{font-size:1.08rem}}
+/* the two things a librarian does most, always on top of the panel */
+.adm-big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 20px;max-width:920px}
+.adm-big a{display:flex;align-items:center;gap:16px;min-height:88px;padding:16px 20px;border-radius:22px;text-decoration:none;box-shadow:0 16px 30px -22px rgba(17,21,63,.7);transition:transform .15s}
+.adm-big a:hover{transform:translateY(-2px)}
+.adm-big a:focus-visible{outline:3px solid #1c2370;outline-offset:3px}
+.adm-big b{display:block;font:800 1.2rem/1.2 var(--display)}.adm-big small{display:block;margin-top:4px;font-size:.86rem;line-height:1.3}
+.adm-big-ico{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:16px}.adm-big-ico .i{width:26px;height:26px}
+.adm-big .is-book{background:#f5b40f;color:#1c2370}.adm-big .is-book .adm-big-ico{background:#1c2370;color:#f5b40f}
+.adm-big .is-post{background:#1c2370;color:#fff}.adm-big .is-post .adm-big-ico{background:#fff;color:#1c2370}.adm-big .is-post small{color:#d5d9f1}
+.cat-add{display:none!important}
+body.is-librarian .cat-add{display:inline-flex!important;margin-top:12px;background:#f5b40f;border-color:#f5b40f;color:#1c2370;font-weight:800}
+@media (max-width:760px){.adm-big{grid-template-columns:minmax(0,1fr);gap:10px}.adm-big a{min-height:72px;padding:12px 14px;gap:12px}.adm-big-ico{width:46px;height:46px}.adm-big b{font-size:1.1rem}}
