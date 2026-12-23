@@ -2276,67 +2276,73 @@ a.pw-dest{text-decoration:none}.pw-dest.is-book{border-style:dashed;border-color
 .cat-add{display:none!important}
 body.is-librarian .cat-add{display:inline-flex!important;margin-top:12px;background:#f5b40f;border-color:#f5b40f;color:#1c2370;font-weight:800}
 @media (max-width:760px){.adm-big{grid-template-columns:minmax(0,1fr);gap:10px}.adm-big a{min-height:72px;padding:12px 14px;gap:12px}.adm-big-ico{width:46px;height:46px}.adm-big b{font-size:1.1rem}}
-/* ===== «О библиотеке»: section tree after the school's design (app.js → renderAboutTree) ===== */
-#libTree{--gap:clamp(10px,1.3vw,20px);--wire:#e6cf96;--gold:#c99a35;text-align:center}
-#libTree .lt-root{padding:16px 34px 16px 18px;border:2px solid #fff;border-radius:22px;background:linear-gradient(180deg,#232c86,#1a2069);box-shadow:0 20px 40px -20px rgba(17,21,63,.65)}
-#libTree .lt-root::after,#libTree .lt-branches::before,#libTree .lt-node::before{display:none}
-#libTree .lt-wires{position:relative;height:72px;--col:calc((100% - 6*var(--gap))/7)}
-#libTree .lt-wires i{position:absolute;box-sizing:border-box}
-#libTree .lt-wire{top:34px;bottom:0;border:0 solid var(--wire);border-top-width:2px;--x:calc(var(--k)*(var(--col) + var(--gap)) + var(--col)/2 - 1px)}
-#libTree .lt-wire.is-left{left:var(--x);right:calc(50% + 15px);border-left-width:2px;border-top-left-radius:18px}
-#libTree .lt-wire.is-right{right:var(--x);left:calc(50% + 15px);border-right-width:2px;border-top-right-radius:18px}
-#libTree .lt-wire.is-mid{top:0;left:calc(50% - 1px);width:2px;border-width:0 0 0 2px}
-#libTree .lt-hub{top:0;left:calc(50% - 16px);width:32px;height:36px}
-#libTree .lt-hub::before,#libTree .lt-hub::after{content:"";position:absolute;box-sizing:border-box;top:0;width:17px;height:36px;border:0 solid var(--wire);border-bottom-width:2px}
-#libTree .lt-hub.on-left::before,#libTree .lt-hub.on-right::after{border-color:var(--gold);z-index:2}
-#libTree .lt-hub::before{left:0;border-right-width:2px;border-bottom-right-radius:16px}
-#libTree .lt-hub::after{right:0;border-left-width:2px;border-bottom-left-radius:16px}
-#libTree .lt-wire::after{content:"";position:absolute;bottom:-7px;width:13px;height:13px;border-radius:50%;background:#d9b25a;box-shadow:0 0 0 4px rgba(217,178,90,.2);z-index:3}
-#libTree .is-left::after{left:-7.5px}#libTree .is-right::after{right:-7.5px}#libTree .is-mid::after{left:-7.5px}
-#libTree .lt-wire.is-on{border-color:var(--gold);z-index:1}#libTree .lt-wire.is-on::after{display:none}
-#libTree .lt-wires{z-index:2;pointer-events:none}
-#libTree .lt-branches{gap:var(--gap);margin:0;padding:0}
-#libTree .lt-node{justify-content:flex-start;gap:12px;min-height:214px;padding:24px 10px 20px;border:2px solid #eceef4;border-radius:18px;background:linear-gradient(180deg,#fff,#fbfbfd);box-shadow:0 14px 28px -20px rgba(17,21,63,.45)}
-#libTree.is-live .lt-node{animation:none}
-#libTree .lt-node:hover{border-color:#e3cd95;box-shadow:0 20px 34px -20px rgba(17,21,63,.5)}
-#libTree .lt-node:focus-visible{outline:3px solid #1c2370;outline-offset:4px}
-#libTree .lt-ico{width:68px;height:68px;border-radius:16px;color:#1c2370;box-shadow:0 12px 20px -12px rgba(17,21,63,.45)}
-#libTree .lt-ico .i{width:30px;height:30px}
-#libTree [data-branch=school] .lt-ico{background:linear-gradient(145deg,#4253c4,#1c2370);color:#fff}
-#libTree [data-branch=teacher] .lt-ico{background:linear-gradient(145deg,#c0e0f6,#86bfe6)}
-#libTree [data-branch=student] .lt-ico{background:linear-gradient(145deg,#f7dc9c,#e6b95c)}
-#libTree [data-branch=library] .lt-ico{background:linear-gradient(145deg,#b4e9e4,#7dcbc8)}
-#libTree [data-branch=kids] .lt-ico{background:linear-gradient(145deg,#d9d4fc,#b3abf2)}
-#libTree [data-branch=nation] .lt-ico{background:linear-gradient(145deg,#d5e8b8,#a4cb7d)}
-#libTree [data-branch=parents] .lt-ico{background:linear-gradient(145deg,#fcd9c2,#f3ae93)}
-#libTree .lt-txt b{font-size:clamp(.98rem,1.25vw,1.2rem);line-height:1.2}
-#libTree .lt-txt small{margin-top:5px;font-size:clamp(.8rem,1vw,.95rem);line-height:1.25;color:#6b7086}
-#libTree .lt-count{top:12px;right:12px;min-width:28px;height:28px;padding:0 7px;font-size:.88rem;line-height:28px;box-shadow:0 4px 12px -3px rgba(245,180,15,.8)}
-#libTree .lt-node.is-on{border:3px solid #dcb964;background:linear-gradient(180deg,#fffaf0,#feefd0);box-shadow:0 0 0 5px rgba(231,199,120,.3),0 18px 34px -18px rgba(160,115,20,.55)}
-#libTree .lt-node.is-on .lt-ico{background:#1c2370;color:#f5b40f;box-shadow:0 0 0 3px #fff6e0,0 0 0 5px #f0bf4a,0 12px 22px -8px rgba(201,154,53,.8)}
-#libTree .lt-pill{position:absolute;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;white-space:pre;border-radius:999px;font:700 .74rem/1 var(--sans);z-index:4}
-#libTree .lt-pill .i{width:12px;height:12px;margin-right:5px;fill:currentColor}
-#libTree .lt-top{top:-15px;padding:7px 12px;background:#946a15;color:#fff}
-#libTree .lt-bottom{bottom:-14px;padding:6px 12px;border:1px solid #ecd296;background:#fff1cd;color:#76500a}
-#libTree .lt-bottom>i{width:10px;height:10px;margin-right:6px;border:3px solid #b98a2a;border-radius:50%;box-sizing:border-box;background:#fff}
-#libTree .lt-info{display:inline-flex;align-items:center;margin-top:auto;padding:6px 10px;border-radius:999px;background:#eceef4;color:#4a5070;font:600 .7rem/1 var(--sans);white-space:pre}
-#libTree .lt-info .i{width:12px;height:12px;margin-right:5px}
-@media (max-width:1500px){#libTree .lt-alt{display:none}}
-@media (min-width:1501px){#libTree{width:min(1480px,100vw - 80px);margin-left:50%;translate:-50% 0}}
-@media (min-width:1001px) and (max-width:1500px){#libTree .lt-ico{width:60px;height:60px}#libTree .lt-ico .i{width:27px;height:27px}#libTree .lt-count{top:9px;right:8px;min-width:25px;height:25px;line-height:25px;font-size:.8rem}}
-@media (max-width:1000px){
-  #libTree .lt-wires{display:none}
-  #libTree .lt-branches{grid-template-columns:repeat(12,minmax(0,1fr));gap:22px 14px;margin-top:30px}
-  #libTree .lt-node{grid-column:span 3;min-height:190px}
-  #libTree .lt-node:nth-child(n+5){grid-column:span 4}
+/* ===== «О библиотеке»: big rolling photo cards (app.js → renderAboutTree, rollSections; photos: assets/sections) ===== */
+#libTree{text-align:center}
+#libTree .lt-root{display:inline-flex;gap:22px;padding:22px 56px 22px 24px;border:0;border-radius:20px;background:#1a2070;box-shadow:0 22px 44px -22px rgba(17,21,63,.6);text-align:left}
+#libTree .lt-root::after{display:none}
+#libTree .lt-root img{width:84px;height:84px}
+#libTree .lt-root b{font-size:clamp(1.5rem,2.3vw,2rem)}
+#libTree .lt-root small{margin-top:6px;max-width:440px;font-size:1rem;line-height:1.4;opacity:.85}
+.lr-line,.lr-wrap{--wire:#dcb45c}
+.lr-line{position:relative;height:74px;display:grid;place-items:center}
+.lr-line::before{content:"";position:absolute;left:0;right:0;top:calc(50% - 2px);height:4px;border-radius:4px;background:var(--wire)}
+.lr-line::after{content:"";position:absolute;top:0;left:calc(50% - 2px);width:4px;height:50%;background:var(--wire)}
+.lr-pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--wire);border-radius:999px;background:#fff5e2;color:#1c2370;font:800 .86rem/1.2 var(--sans);letter-spacing:.02em;text-transform:uppercase}
+.lr-pill .i{width:18px;height:18px;flex:none}
+.lr-line{z-index:2;pointer-events:none}
+.lr-wrap{position:relative;margin-top:-35px}
+.lr-roll{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:34px}
+.lr-roll::-webkit-scrollbar{display:none}
+.lr-set{display:flex;flex:none;gap:20px;padding:35px 20px 0 0}
+.lr-card{position:relative;flex:none;display:block;width:300px;height:470px;padding:0;border:0;border-radius:28px;background:#fff;color:#1c2370;text-align:left;cursor:pointer;box-shadow:0 18px 30px -18px rgba(17,21,63,.5);transition:box-shadow .25s}
+.lr-card::before{content:"";position:absolute;left:calc(50% - 2px);bottom:100%;width:4px;height:35px;background:var(--wire)}
+.lr-photo{position:absolute;inset:0 0 118px;overflow:hidden;border-radius:28px 28px 0 0;background:#e6e4de}
+.lr-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease-out)}
+.lr-photo::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.lr-tag{position:absolute;top:16px;left:16px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.94);font:800 .74rem/1.2 var(--sans);letter-spacing:.03em;text-transform:uppercase}
+.lr-count{position:absolute;top:11px;right:14px;min-width:40px;height:40px;padding:0 8px;box-sizing:border-box;border-radius:999px;background:#f5b40f;font:800 1.08rem/40px var(--sans);text-align:center;box-shadow:0 6px 14px -6px rgba(90,60,0,.7)}
+.lr-cap{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 18px}
+.lr-cap b{font:800 1.32rem/1.15 var(--display)}
+.lr-cap small{margin-top:3px;font-size:.95rem;color:#5f647c}
+.lr-go{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:12px;padding:0 16px;border-radius:14px;background:#1c2370;color:#fff;font:800 .98rem var(--sans);transition:background .2s,color .2s}
+.lr-go em{font-style:normal}
+.lr-go .i{width:20px;height:20px;transition:transform .2s}
+.lr-on{display:none}
+.lr-card.is-on .lr-open{display:none}
+.lr-card.is-on .lr-on{display:inline}
+.lr-card.is-on::after{content:"";position:absolute;inset:0;border:5px solid #f5b40f;border-radius:28px;pointer-events:none}
+.lr-card.is-on .lr-go{background:#f5b40f;color:#1c2370}
+.lr-card.is-on .lr-go .i{transform:rotate(90deg)}
+.lr-card:focus-visible{outline:4px solid #1c2370;outline-offset:-4px}
+@media (hover:hover){
+  .lr-card:hover{box-shadow:0 24px 36px -16px rgba(17,21,63,.65)}
+  .lr-card:hover .lr-photo img{transform:scale(1.06)}
+  .lr-card:hover .lr-go{background:#f5b40f;color:#1c2370}
+  .lr-card:not(.is-on):hover .lr-go .i{transform:translateX(5px)}
+}
+.lr-nav{position:absolute;z-index:3;top:215px;display:grid;place-items:center;width:54px;height:54px;padding:0;border:0;border-radius:50%;background:#fff;color:#1c2370;box-shadow:0 8px 24px -6px rgba(17,21,63,.55);cursor:pointer}
+.lr-nav .i{width:24px;height:24px}
+.lr-nav.is-prev{left:10px}
+.lr-nav.is-next{right:10px}
+.lr-nav:hover{background:#f5b40f}
+.lr-nav:focus-visible{outline:3px solid #1c2370;outline-offset:3px}
+@media (min-width:1501px){
+  #libTree{width:min(1480px,100vw - 80px);margin-left:50%;translate:-50% 0}
+  .lr-card{width:330px;height:510px}
+  .lr-nav{top:235px}
 }
 @media (max-width:760px){
-  #libTree .lt-root{display:flex;padding:14px 18px 14px 14px;text-align:left}
-  #libTree .lt-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:26px}
-  #libTree .lt-node,#libTree .lt-node:nth-child(n+5){grid-column:auto;flex-direction:column;justify-content:flex-start;text-align:center;min-height:150px;padding:18px 8px 16px;gap:10px}
-  #libTree .lt-node:last-child{grid-column:1/-1}
-  #libTree .lt-ico{width:54px;height:54px;border-radius:15px}#libTree .lt-ico .i{width:25px;height:25px}
-  #libTree .lt-count{top:9px;right:9px;min-width:25px;height:25px;line-height:25px;font-size:.8rem}
-  #libTree .lt-info{display:none}
+  #libTree .lt-root{display:flex;gap:14px;padding:16px}
+  #libTree .lt-root img{width:60px;height:60px}
+  #libTree .lt-root small{font-size:.88rem}
+  .lr-pill{font-size:.76rem;padding:9px 14px}
+  .lr-pill .lr-ru{display:none}
+  .lr-set{gap:14px;padding-right:14px}
+  .lr-card{width:min(72vw,290px);height:430px}
+  .lr-nav{display:none}
 }
-@media (prefers-reduced-motion:reduce){#libTree .lt-node{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.lr-card,.lr-photo img{transition:none}}
+#libTree .lr-go em{color:inherit;background:none}
+.lr-photo{bottom:117px}
+.lr-pill{gap:6px}
+@media (max-width:760px){.lr-wrap{margin-inline:calc(50% - 50vw)}.lr-line::before{left:calc(50% - 50vw);right:calc(50% - 50vw)}}

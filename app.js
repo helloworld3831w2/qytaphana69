@@ -3030,17 +3030,35 @@ function postMediaHTML(p){const imgs=postImages(p);
   const vid=postVideos(p).map((v,i)=>`<video class="bp-video" src="${esc(v)}"${p.video_poster&&!i?` poster="${esc(p.video_poster)}"`:''} controls preload="metadata" playsinline></video>`).join('');
   return vid+gal;}
 function postCard(p){return `<article class="bp-post"><div class="bp-body"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date,{day:'numeric',month:'long',year:'numeric'}))}</time><h4>${esc(p.title)}</h4>${p.text?`<p>${esc(p.text)}</p>`:''}${postMediaHTML(p)}${postDocsHTML(p)}${postLinksHTML(p)}${isLibrarian()?`<a class="bp-edit" href="#/admin/posts?branch=${esc(p.branch)}&edit=${esc(p.id)}">${icon('sliders')}${esc(t('bpEdit'))}</a>`:''}</div></article>`;}
+/* the section cards roll by themselves like «Путь к знаниям»; they stop under the mouse, on touch, on keyboard focus and after a press, and can be swiped */
+let lrHold=0;
+function rollSections(box){
+  let pos=box.scrollLeft,last=0,over=false,seen=false;
+  const hold=ms=>{lrHold=Math.max(lrHold,performance.now()+ms);};
+  box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')over=true;});box.addEventListener('pointerleave',()=>{over=false;});
+  ['touchstart','touchmove','wheel'].forEach(n=>box.addEventListener(n,()=>hold(5000),{passive:true}));
+  new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;}).observe(box);
+  const step=now=>{
+    if(!box.isConnected)return;const dt=Math.min(60,now-last);last=now;const w=seen?box.firstElementChild.offsetWidth:0;
+    if(w){
+      if(now>lrHold&&!over&&!reduced.matches&&!box.querySelector(':focus-visible')){if(Math.abs(box.scrollLeft-pos)>2)pos=box.scrollLeft;pos+=dt*.042;if(pos>=w)pos-=w;box.scrollLeft=pos;}
+      else{if(box.scrollLeft>=w&&now>lrHold)box.scrollLeft-=w;pos=box.scrollLeft;}
+    }
+    requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
 function renderAboutTree(){
   const tree=$('#libTree');if(!tree||!AB.length)return;
   const count=id=>branchMedia(id).length+branchPosts(id).length;
   const sub=b=>lang!=='kk'&&b.sub&&b.sub[lang]?b.sub[lang]:'';
-  /* labels are in two languages like the school's design; on narrow screens only the current one stays */
-  const two=(kk,ru,en,sep)=>lang==='en'?`<span>${en}</span>`:`<span${lang==='ru'?' class="lt-alt"':''}>${kk}${lang==='ru'?sep:''}</span><span${lang==='kk'?' class="lt-alt"':''}>${lang==='kk'?sep:''}${ru}</span>`;
   const cap=b=>b.sub?.[lang==='en'?'en':'ru']||'';
-  tree.classList.toggle('is-live',!!tree.firstElementChild);
-  tree.innerHTML=`<div class="lt-root"><img src="assets/emblem-69.jpg" alt=""><div><b>Кітапхана 69</b><small>${esc(L(META.school?.libraryOf)||'')}</small></div></div>
-    <div class="lt-wires" aria-hidden="true"><i class="lt-hub ${(k=>k<3?'on-left':k>3?'on-right':'')(AB.findIndex(b=>b.id===aboutBranch))}"></i>${AB.map((b,i)=>`<i class="lt-wire ${i<3?'is-left':i>3?'is-right':'is-mid'}${b.id===aboutBranch?' is-on':''}" style="--k:${i>3?6-i:i}"></i>`).join('')}</div>
-    <div class="lt-branches">${AB.map((b,i)=>`<button type="button" class="lt-node${b.id===aboutBranch?' is-on':''}" data-branch="${b.id}" aria-pressed="${b.id===aboutBranch}" style="--i:${i}"><span class="lt-ico">${icon(b.icon)}</span><span class="lt-txt"><b>${esc(b.name)}</b>${cap(b)?`<small>${esc(cap(b))}</small>`:''}</span>${b.id===aboutBranch?`<span class="lt-pill lt-top">${icon('star')}${two('Таңдалған','Выбрано','Selected',' / ')}</span><span class="lt-pill lt-bottom"><i></i>${two('Ашық','Открыто','Open',' / ')}</span>`:['school','teacher'].includes(b.id)?`<span class="lt-info">${icon('alert')}${two('Ақпарат','Информация','Information',' • ')}</span>`:''}${count(b.id)?`<i class="lt-count">${count(b.id)}</i>`:''}</button>`).join('')}</div>`;
+  const T3=(kk,ru,en)=>lang==='en'?en:lang==='kk'?kk:ru;
+  const card=(b,copy)=>`<button type="button" class="lr-card" data-branch="${b.id}"${copy?' aria-hidden="true" tabindex="-1"':''}><span class="lr-photo"><img src="assets/sections/${b.id}.jpg" alt="" width="720" height="960" decoding="async" draggable="false"></span><span class="lr-tag">${T3('Ақпарат','Информация','Information')}</span>${count(b.id)?`<i class="lr-count">${count(b.id)}</i>`:''}<span class="lr-cap"><b>${esc(b.name)}</b><small>${esc(cap(b))}</small><span class="lr-go"><em class="lr-open">${T3('Ашу','Открыть','Open')}</em><em class="lr-on">${T3('Ашық','Открыто','Opened')}</em>${icon('arrow')}</span></span></button>`;
+  const html=`<div class="lt-root"><img src="assets/emblem-69.jpg" alt=""><div><b>Кітапхана 69</b><small>${esc(L(META.school?.libraryOf)||'')}</small></div></div>
+    <div class="lr-line"><span class="lr-pill">${icon('alert')}${lang==='en'?'Information sections':lang==='kk'?'Ақпараттық бөлімдер<span class="lr-ru">• Информационные разделы</span>':'<span class="lr-ru">Ақпараттық бөлімдер •</span>Информационные разделы'}</span></div>
+    <div class="lr-wrap"><button type="button" class="lr-nav is-prev" data-lr="-1" aria-label="${T3('Алдыңғы','Назад','Previous')}">${icon('arrow-left')}</button><div class="lr-roll" id="lrRoll"><div class="lr-set">${AB.map(b=>card(b)).join('')}</div><div class="lr-set">${AB.map(b=>card(b,1)).join('')}</div></div><button type="button" class="lr-nav is-next" data-lr="1" aria-label="${T3('Келесі','Вперёд','Next')}">${icon('arrow')}</button></div>`;
+  if(tree._html!==html){const at=$('#lrRoll')?.scrollLeft||0;tree._html=html;tree.innerHTML=html;const r=$('#lrRoll');r.scrollLeft=at;rollSections(r);}
+  $$('#libTree .lr-card').forEach(n=>{const on=n.dataset.branch===aboutBranch;n.classList.toggle('is-on',on);n.setAttribute('aria-pressed',String(on));});
   AB.forEach(b=>{
     const head=$(`[data-branch-head="${b.id}"]`);
     if(head)head.innerHTML=`<div><h3>${esc(b.name)}${sub(b)?` <span>· ${esc(sub(b))}</span>`:''}</h3><p>${esc(branchText(b))}</p>${isLibrarian()?`<div class="bp-admin"><a class="btn btn-primary btn-sm" href="#/admin/posts?branch=${b.id}">${icon('plus')}<span>${esc(t('bpAdd'))}</span></a><a class="btn btn-quiet btn-sm" href="#/admin/posts?branch=${b.id}&focus=section">${icon('sliders')}<span>${esc(t('bpEditSec'))}</span></a></div>`:''}</div>${b.link?`<a class="btn btn-quiet btn-sm" href="${esc(b.link)}" target="_blank" rel="noopener noreferrer">${icon('insta')}<span>Instagram</span></a>`:''}`;
@@ -3058,8 +3076,10 @@ function viewPhoto(src){
 }
 document.addEventListener('click',e=>{
   const n=e.target.closest('[data-branch]');
-  if(n){aboutBranch=n.dataset.branch;renderAboutTree();
-    if(matchMedia('(max-width:760px)').matches){const p=$('#branchPanes');if(p)scrollTo({top:p.getBoundingClientRect().top+scrollY-120,behavior:reduced.matches?'auto':'smooth'});}
+  const nv=e.target.closest('[data-lr]');
+  if(nv){const r=$('#lrRoll'),w=r.firstElementChild.offsetWidth,d=+nv.dataset.lr;lrHold=performance.now()+6000;if(d<0&&r.scrollLeft<360)r.scrollLeft+=w;else if(d>0&&r.scrollLeft>=w)r.scrollLeft-=w;r.scrollBy({left:d*(r.querySelector('.lr-card').offsetWidth+20),behavior:reduced.matches?'auto':'smooth'});return;}
+  if(n){aboutBranch=n.dataset.branch;lrHold=performance.now()+15000;renderAboutTree();
+    {const p=$('#branchPanes');if(p)scrollTo({top:p.getBoundingClientRect().top+scrollY-120,behavior:reduced.matches?'auto':'smooth'});}
     return;}
   const ve=e.target.closest('.bp-vplay');if(ve){const box=ve.closest('[data-embed]');box.classList.add('is-playing');box.innerHTML=`<iframe src="${esc(box.dataset.embed)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="video"></iframe>`;return;}
   const vp=e.target.closest('.bm-video-play');
