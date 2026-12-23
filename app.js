@@ -286,14 +286,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(
 const ratings = () => store.json(RATE_KEY,{});
 
 /* ================================================================== static text */
+/* book numbers on the page: also count the books the librarian added in the panel */
+function updateCounts(){
+  $$('[data-count="school"]').forEach(n=>n.textContent=schoolItems.length);
+  {const ob=onlineItems.filter(b=>b.kind==='online').length;const pk={school:schoolItems.length,online:ob,res:onlineItems.length-ob,all:schoolItems.length+onlineItems.length};$$('[data-pk-count]').forEach(n=>{const v=pk[n.dataset.pkCount];if(v!=null)n.textContent=v;});}
+}
 function applyText(){
   document.documentElement.lang=lang;
   $$('[data-i18n]').forEach(el=>{const v=T[lang][el.dataset.i18n];if(typeof v==='string')el.innerHTML=v;});
   $$('[data-i18n-placeholder]').forEach(el=>{const v=T[lang][el.dataset.i18nPlaceholder];if(typeof v==='string')el.placeholder=v;});
   $$('[data-i18n-aria]').forEach(el=>{const v=T[lang][el.dataset.i18nAria];if(typeof v==='string')el.setAttribute('aria-label',v);});
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
-  $$('[data-count="school"]').forEach(n=>n.textContent=schoolItems.length);
-  {const ob=onlineItems.filter(b=>b.kind==='online').length;const pk={school:schoolItems.length,online:ob,res:onlineItems.length-ob,all:schoolItems.length+onlineItems.length};$$('[data-pk-count]').forEach(n=>{const v=pk[n.dataset.pkCount];if(v!=null)n.textContent=v;});}
+  updateCounts();
   $$('[data-count="online"]').forEach(n=>n.textContent=onlineItems.length);
   $$('[data-school-name]').forEach(n=>n.textContent=L(META.school?.name));
   $$('[data-school-lib]').forEach(n=>n.textContent=L(META.school?.libraryOf));
@@ -863,7 +867,7 @@ function readerCandidates(b){
   const list=[b.file,...(b.files||[])].filter(f=>f&&VIEWABLE.test(f));
   return [...new Set(list)];
 }
-const bookUrl=f=>/^https?:\/\//.test(f)?f:'books/'+f.split('/').map(encodeURIComponent).join('/');
+const bookUrl=f=>/^(https?:\/\/|blob:)/.test(f)?f:'books/'+f.split('/').map(encodeURIComponent).join('/');
 function openReader(b,startFile){
   if(b)touchHistory(b.id,{});
   if(!b||!(b.kind==='school'||b.localFile)||!b.openable)return;
@@ -897,7 +901,8 @@ function openReader(b,startFile){
       el.querySelector('[data-state]').hidden=true;fr.classList.add('is-ready');
     },{once:true});
     fr.addEventListener('error',()=>tryAt(i+1),{once:true});
-    fr.src=url+(isHTML?'':'#toolbar=0&navpanes=0&scrollbar=1');
+    if(isHTML&&/^(https?|blob):/.test(url)){try{const r=await fetch(url);if(!r.ok)return tryAt(i+1);const txt=new TextDecoder('utf-8').decode(await r.arrayBuffer());if(reader!==el)return;fr.srcdoc=txt;}catch{return fail();}}
+    else fr.src=url+(isHTML?'':'#toolbar=0&navpanes=0&scrollbar=1');
     el.querySelector('.reader-body').append(fr);
   };
   tryAt(0);
@@ -1534,7 +1539,7 @@ const a=(k,...x)=>{const v=ADM[lang][k]??ADM.ru[k];return typeof v==='function'?
 
 /* ---------- librarian data: load from Supabase and merge into the catalog ---------- */
 const BASE={all:ALL.slice(),school:schoolItems.slice(),online:onlineItems.slice(),news:META.news||[],library:META.library||{}};
-const ORIG_KEYS=['title','author','group','section','genre','langs','level','about','cover','file','files','openable','readable','localFile','format','hay'];
+const ORIG_KEYS=['title','author','group','section','genre','langs','level','about','cover','file','files','openable','readable','localFile','format','hay','drive'];
 BASE.all.forEach(b=>{b._orig={};ORIG_KEYS.forEach(k=>{b._orig[k]=Array.isArray(b[k])?b[k].slice():b[k];});});
 const hasText=o=>o&&Object.values(o).some(v=>String(v||'').trim());
 const Lib={books:[],news:[],settings:null,posts:[],branchCfg:{},
@@ -1559,13 +1564,13 @@ const Lib={books:[],news:[],settings:null,posts:[],branchCfg:{},
         Object.assign(b,{title:r.title,author:r.author||'',genre:r.genre||b.genre,langs:[r.lang],level:r.level||null,libEdited:true});
         if(r.section&&r.section!==b.section){b.section=r.section;b.group=r.section;}
         if(hasText(r.about))b.about=r.about;if(r.cover_url)b.cover=r.cover_url;
-        if(r.file_url){Object.assign(b,{file:r.file_url,files:[r.file_url],openable:true,readable:true,format:'PDF'});if(b.kind!=='school')b.localFile=r.file_url;}
+        if(r.file_url){Object.assign(b,{file:r.file_url,files:[r.file_url],openable:true,readable:true,format:'PDF',drive:null});if(b.kind!=='school')b.localFile=r.file_url;}
       }else{
-        const online=!r.in_library;let host='';try{host=r.link_url?new URL(r.link_url).hostname.replace(/^www\./,''):'';}catch{}
+        const online=!r.in_library;const drive=!r.file_url&&r.link_url?(linkInfo(r.link_url)?.embed||'').match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1]||null:null;let host='';try{host=r.link_url?new URL(r.link_url).hostname.replace(/^www\./,''):'';}catch{}
         const b={id:'L'+r.id,libId:r.id,isNew:true,kind:online?'online':'school',num:null,title:r.title,author:r.author||'',authorCheck:false,group:r.section,section:r.section,
-          format:r.file_url?'PDF':online?'ONLINE':'',openable:!!r.file_url,file:r.file_url||'',files:r.file_url?[r.file_url]:[],cover:r.cover_url||null,langs:[r.lang],grades:[],
-          about:hasText(r.about)?r.about:undefined,pages:null,genre:r.genre||genreFor(r.section),level:r.level||null,url:r.link_url||'',source:host,readable:!!r.file_url};
-        if(online&&r.file_url)b.localFile=r.file_url;
+          drive,format:r.file_url||drive?'PDF':online?'ONLINE':'',openable:!!(r.file_url||drive),file:r.file_url||'',files:r.file_url?[r.file_url]:[],cover:r.cover_url||null,langs:[r.lang],grades:[],
+          about:hasText(r.about)?r.about:undefined,pages:null,genre:r.genre||genreFor(r.section),level:r.level||null,url:r.link_url||'',source:host,readable:!!(r.file_url||drive)};
+        if(online&&(r.file_url||drive))b.localFile=r.file_url||'drive';
         if(r.hidden)hidden.add(b.id);
         byId[b.id]=b;added.push(b);
       }
@@ -1586,7 +1591,7 @@ const Lib={books:[],news:[],settings:null,posts:[],branchCfg:{},
   }
 };
 function refreshAll(){
-  renderAll();const editing=(currentRoute.name==='admin'&&['book','newsitem'].includes(currentRoute.arg))||(currentRoute.name==='teacher'&&currentRoute.arg==='edit');if(currentRoute.name!=='home'&&!editing)showView(currentRoute);
+  updateCounts();renderAll();const editing=(currentRoute.name==='admin'&&['book','newsitem'].includes(currentRoute.arg))||(currentRoute.name==='teacher'&&currentRoute.arg==='edit');if(currentRoute.name!=='home'&&!editing)showView(currentRoute);
   syncClassLinks();
   $$('[data-reveal]').forEach(el=>el.classList.add('is-in'));
 }
@@ -1612,7 +1617,7 @@ function renderAdmin(arg,params){
   if(!Account.user){view.innerHTML=gate(a('noUser'));return;}
   if(!isLibrarian()){view.innerHTML=gate(a('noRole'));return;}
   const tab=['news','library','loans','diary','ideas','posts'].includes(arg)?arg:'books';
-  if(arg==='book')return renderBookForm(params?.get('id')||'');
+  if(arg==='book')return params?.get('id')||params?.get('full')?renderBookForm(params?.get('id')||''):renderAddBook();
   if(arg==='newsitem')return renderNewsForm(params?.get('id')||'');
   view.innerHTML=`<div class="wrap page adm">
     <header class="adm-head"><div><p class="eyebrow">qytaphana69</p><h1 class="page-title">${a('title')}</h1><p class="page-lead">${a('lead')}</p></div><button type="button" class="btn btn-quiet btn-sm adm-exit" data-staff-exit>${icon('arrow-left')}<span>${esc(a('staffExit'))}</span></button></header>
@@ -1668,6 +1673,212 @@ const triple=(name,label,val,area,req)=>`<fieldset class="adm-tri"><legend>${lab
   ${[['ru',a('inRu')],['kk',a('inKk')],['en',a('inEn')]].map(([l,ln])=>`<label class="adm-field"><span>${ln}${req&&l==='ru'?' *':''}</span>${area?`<textarea name="${name}_${l}" rows="3">${esc(val?.[l]||'')}</textarea>`:`<input name="${name}_${l}" value="${esc(val?.[l]||'')}">`}</label>`).join('')}</fieldset>`;
 function fileField(name,label,hint,accept,current){
   return `<div class="adm-field adm-file"><span>${label}</span><input type="file" name="${name}" accept="${accept}">${current?`<p class="adm-current">${a('fKeepFile')} <a href="${esc(current)}" target="_blank" rel="noopener">${esc(decodeURIComponent(current.split('/').pop()).slice(0,60))}</a> <label class="adm-inline"><input type="checkbox" name="${name}_remove"> ${a('fRemove')}</label></p>`:''}<small>${hint}</small></div>`;
+}
+/* ---------- «Новая книга»: the librarian drops a file and gets a book in the catalog.
+   PDF is read page by page as it is; Word, EPUB, FB2 and TXT are turned into a reading page in the browser.
+   Cover = first page (or the cover inside an EPUB/FB2). Files over 50 MB stay in Google Drive and open from a link. ---------- */
+const AB2={
+ru:{title:'Новая книга в каталог',lead:'Положите файл книги, остальное сайт заполнит сам. Вам останется проверить.',
+  s1:'Файл книги',pick:'Выбрать файл с книгой',pickSub:'PDF, Word (docx), EPUB, FB2 или TXT, до 50 МБ',or:'или вставьте ссылку, если книга лежит на Google Диске или другом сайте',linkPh:'Вставьте ссылку сюда',linkAdd:'Готово',other:'Выбрать другой файл',
+  reading:'Читаем книгу и делаем обложку…',read:n=>`Книга открылась, страниц: ${n}`,readTxt:'Книга открылась, её можно будет читать на сайте',readDrive:'Книга откроется прямо на сайте из Google Диска',readLink:h=>`Книга откроется на сайте ${h} по кнопке`,
+  s2:'Проверьте',name:'Название',author:'Автор',must:'обязательно',opt:'не обязательно',namePh:'Например: Абай жолы',authorPh:'Например: Мұхтар Әуезов',coverBtn:'Другая обложка',noCover:'Обложку сайт нарисует сам из названия',
+  what:'Какая это книга?',k:{I:'Сказки',II:'Художественная',III:'Научная, справочная',IV:'Журнал, газета',V:'Учебник'},lang:'На каком языке?',about:'О чём книга',aboutPh:'Можно оставить пустым.',
+  more:'Для какого возраста (можно не трогать)',level:'Возраст',
+  go:'Добавить в каталог',needFile:'Сначала выберите файл книги (шаг 1).',needName:'Осталось написать название.',ready:'Всё готово, можно добавлять.',
+  up:'Загружаем книгу… Не закрывайте страницу.',saving:'Сохраняем…',done:'Готово! Книга в каталоге',open:'Открыть книгу',again:'Добавить ещё книгу',
+  dup:t=>`Похоже, такая книга уже есть в каталоге: «${t}». Если это другое издание, просто продолжайте.`,see:'Посмотреть её',
+  big:n=>`Файл ${n} МБ, а сайт принимает до 50. Загрузите книгу на Google Диск, включите доступ «Все, у кого есть ссылка» и вставьте ссылку сюда.`,
+  badType:'Такой файл сайт не сможет показать как книгу. Сохраните его как PDF и попробуйте ещё раз.',oldDoc:'Это старый формат Word (.doc). Откройте его в Word, выберите «Сохранить как → PDF» и загрузите PDF.',djvu:'Формат DjVu браузеры не открывают. Сохраните книгу как PDF и загрузите PDF.',
+  badFile:'Не получилось открыть этот файл. Возможно, он повреждён или защищён паролем.',empty:'В этом файле не нашлось текста. Сохраните книгу как PDF.',noNet:'Не получилось загрузить нужную программу. Проверьте интернет и попробуйте ещё раз, или сохраните книгу как PDF.',
+  badLink:'Это не похоже на ссылку. Скопируйте адрес целиком.',folder:'Это ссылка на папку Google Диска. Откройте саму книгу и скопируйте ссылку на неё.',closed:'Google Диск не показывает эту книгу. Включите у файла доступ «Все, у кого есть ссылка» и вставьте ссылку ещё раз.',
+  net:'Не получилось: похоже, пропал интернет. Ничего не потеряно, нажмите кнопку ещё раз.',fail:'Не получилось сохранить. Ничего не потеряно, нажмите кнопку ещё раз.',tile:'Новая книга',tileSub:'в каталог',full:'Полная форма со всеми полями'},
+kk:{title:'Каталогқа жаңа кітап',lead:'Кітап файлын салыңыз, қалғанын сайт өзі толтырады. Сізге тек тексеру қалады.',
+  s1:'Кітап файлы',pick:'Кітап файлын таңдау',pickSub:'PDF, Word (docx), EPUB, FB2 немесе TXT, 50 МБ-қа дейін',or:'немесе кітап Google Дискіде не басқа сайтта болса, сілтемесін қойыңыз',linkPh:'Сілтемені осында қойыңыз',linkAdd:'Дайын',other:'Басқа файл таңдау',
+  reading:'Кітапты оқып, мұқабасын жасап жатырмыз…',read:n=>`Кітап ашылды, бет саны: ${n}`,readTxt:'Кітап ашылды, оны сайтта оқуға болады',readDrive:'Кітап Google Дискіден сайттың өзінде ашылады',readLink:h=>`Кітап батырма арқылы ${h} сайтында ашылады`,
+  s2:'Тексеріңіз',name:'Атауы',author:'Авторы',must:'міндетті',opt:'міндетті емес',namePh:'Мысалы: Абай жолы',authorPh:'Мысалы: Мұхтар Әуезов',coverBtn:'Басқа мұқаба',noCover:'Мұқабаны сайт атауынан өзі салады',
+  what:'Бұл қандай кітап?',k:{I:'Ертегілер',II:'Көркем әдебиет',III:'Ғылыми, анықтамалық',IV:'Журнал, газет',V:'Оқулық'},lang:'Қай тілде?',about:'Кітап не туралы',aboutPh:'Бос қалдыруға болады.',
+  more:'Қай жасқа арналған (тимесеңіз де болады)',level:'Жасы',
+  go:'Каталогқа қосу',needFile:'Алдымен кітап файлын таңдаңыз (1-қадам).',needName:'Атауын жазу қалды.',ready:'Бәрі дайын, қосуға болады.',
+  up:'Кітап жүктелуде… Бетті жаппаңыз.',saving:'Сақталуда…',done:'Дайын! Кітап каталогта',open:'Кітапты ашу',again:'Тағы кітап қосу',
+  dup:t=>`Мұндай кітап каталогта бар сияқты: «${t}». Басқа басылым болса, жалғастыра беріңіз.`,see:'Оны көру',
+  big:n=>`Файл ${n} МБ, ал сайт 50-ге дейін қабылдайды. Кітапты Google Дискіге жүктеп, «Сілтемесі бар барлық адам» рұқсатын қосып, сілтемесін осында қойыңыз.`,
+  badType:'Мұндай файлды сайт кітап ретінде көрсете алмайды. Оны PDF етіп сақтап, қайталаңыз.',oldDoc:'Бұл Word-тың ескі форматы (.doc). Оны Word-та ашып, «Басқаша сақтау → PDF» таңдап, PDF жүктеңіз.',djvu:'DjVu форматын браузерлер ашпайды. Кітапты PDF етіп сақтап, PDF жүктеңіз.',
+  badFile:'Бұл файл ашылмады. Бүлінген немесе құпиясөзбен қорғалған болуы мүмкін.',empty:'Бұл файлдан мәтін табылмады. Кітапты PDF етіп сақтаңыз.',noNet:'Қажетті бағдарлама жүктелмеді. Интернетті тексеріп қайталаңыз немесе кітапты PDF етіп сақтаңыз.',
+  badLink:'Бұл сілтемеге ұқсамайды. Мекенжайды толық көшіріңіз.',folder:'Бұл Google Диск қалтасының сілтемесі. Кітаптың өзін ашып, соның сілтемесін көшіріңіз.',closed:'Google Диск бұл кітапты көрсетпейді. Файлға «Сілтемесі бар барлық адам» рұқсатын қосып, сілтемені қайта қойыңыз.',
+  net:'Болмады: интернет үзілген сияқты. Ештеңе жоғалған жоқ, батырманы қайта басыңыз.',fail:'Сақталмады. Ештеңе жоғалған жоқ, батырманы қайта басыңыз.',tile:'Жаңа кітап',tileSub:'каталогқа',full:'Барлық өрістері бар толық пішін'},
+en:{title:'New book for the catalog',lead:'Drop the book file and the site fills in the rest. You only need to check it.',
+  s1:'Book file',pick:'Choose the book file',pickSub:'PDF, Word (docx), EPUB, FB2 or TXT, up to 50 MB',or:'or paste a link if the book is in Google Drive or on another site',linkPh:'Paste the link here',linkAdd:'Done',other:'Choose another file',
+  reading:'Reading the book and making a cover…',read:n=>`The book opens, pages: ${n}`,readTxt:'The book opens and can be read on the site',readDrive:'The book will open right on the site from Google Drive',readLink:h=>`The book will open on ${h} with a button`,
+  s2:'Check it',name:'Title',author:'Author',must:'required',opt:'optional',namePh:'For example: Abai Zholy',authorPh:'For example: Mukhtar Auezov',coverBtn:'Another cover',noCover:'The site draws a cover from the title',
+  what:'What kind of book is it?',k:{I:'Fairy tales',II:'Fiction',III:'Science, reference',IV:'Magazine, newspaper',V:'Textbook'},lang:'Which language?',about:'What it is about',aboutPh:'You can leave this empty.',
+  more:'For which age (you can skip this)',level:'Age',
+  go:'Add to the catalog',needFile:'First choose the book file (step 1).',needName:'Only the title is left.',ready:'Everything is ready.',
+  up:'Uploading the book… Keep this page open.',saving:'Saving…',done:'Done! The book is in the catalog',open:'Open the book',again:'Add another book',
+  dup:t=>`This book seems to be in the catalog already: «${t}». If it is another edition, just go on.`,see:'See it',
+  big:n=>`The file is ${n} MB and the site takes up to 50. Put the book in Google Drive, turn on «Anyone with the link» and paste the link here.`,
+  badType:'The site cannot show this file as a book. Save it as PDF and try again.',oldDoc:'This is the old Word format (.doc). Open it in Word, choose «Save as → PDF» and upload the PDF.',djvu:'Browsers cannot open DjVu. Save the book as PDF and upload that.',
+  badFile:'This file could not be opened. It may be damaged or password-protected.',empty:'No text was found in this file. Save the book as PDF.',noNet:'A needed program did not load. Check the internet and try again, or save the book as PDF.',
+  badLink:'This does not look like a link. Copy the whole address.',folder:'This link leads to a Google Drive folder. Open the book itself and copy its link.',closed:'Google Drive does not show this book. Turn on «Anyone with the link» for the file and paste the link again.',
+  net:'It did not work: the internet seems to be off. Nothing is lost, press the button again.',fail:'Could not save. Nothing is lost, press the button again.',tile:'New book',tileSub:'to the catalog',full:'Full form with every field'}};
+const nb=(k,...x)=>{const v=(AB2[lang]||AB2.ru)[k]??AB2.ru[k];return typeof v==='function'?v(...x):v;};
+const loadLib=(src,ok)=>ok()?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';s.onload=()=>ok()?res():rej(new Error('NONET'));s.onerror=()=>rej(new Error('NONET'));document.head.append(s);});
+/* title and author from a file name: «Жұмабаев М. Педагогика(рус).pdf», «Мұхтар Әуезов Абай жолы 1 ТОМ .pdf», «Автор - Название.pdf» */
+function guessBook(file){
+  let s=String(file||'').normalize('NFC').replace(/\.[a-z0-9]{2,5}$/i,'').replace(/[_\u00a0]+/g,' ').replace(/\s*\.?\s*pdf\s*$/i,'').replace(/\s*\(\d+\)\s*$/,'').replace(/\s+/g,' ').trim();
+  let lg='';s=s.replace(/\s*\((рус[^)]*|орыс[^)]*|каз[^)]*|қаз[^)]*|англ?[^)]*|eng[^)]*)\)\s*/i,(m,x)=>{lg=/^(рус|орыс)/i.test(x)?'ru':/^(каз|қаз)/i.test(x)?'kk':'en';return ' ';}).trim();
+  if(!/\s/.test(s)&&(s.match(/-/g)||[]).length>1)s=s.replace(/-+/g,' ');
+  const tidy=x=>{x=x.replace(/^[\s.,:;–—-]+|[\s,:;–—-]+$/g,'').replace(/\s+/g,' ');if(x.length>3&&x===x.toLocaleUpperCase('ru')&&/\p{L}{3}/u.test(x))x=x.charAt(0)+x.slice(1).toLocaleLowerCase('ru');return x.replace(/\.$/,'').replace(/\s(\d+)[\s-]*том$/i,' · $1-том');};
+  const w=s.split(' ');const known=[...new Set(ALL.map(b=>b.author).filter(x=>x&&x.split(' ').length>1&&x.split(' ').length<5))];
+  for(let k=Math.min(4,w.length-1);k>1;k--){const head=norm(w.slice(0,k).join(' ').replace(/[.,]$/,'').replace(/-/g,' '));const au=known.find(x=>norm(x.replace(/-/g,' '))===head);if(au)return {author:au,title:tidy(w.slice(k).join(' ')),lang:lg};}
+  let m=s.match(/^(\p{Lu}[\p{L}-]+\s+(?:\p{Lu}\.\s?){1,2})\s*(.{2,})$/u)||s.match(/^((?:\p{Lu}\.\s?){1,2}\p{Lu}[\p{L}-]+)[\s.,–—-]+(.{2,})$/u)||s.match(/^((?:\p{Lu}[\p{L}-]+\s+){1,2}\p{Lu}[\p{L}-]+)\s+[-–—]\s+(.{2,})$/u);
+  if(m)return {author:m[1].trim(),title:tidy(m[2]),lang:lg};
+  m=s.match(/^(.{2,}?)\s*\(((?:\p{Lu}[\p{L}.-]+\s*){2,3})\)$/u);if(m)return {author:m[2].trim(),title:tidy(m[1]),lang:lg};
+  return {author:'',title:/\p{L}{3}/u.test(s)?tidy(s):'',lang:lg};
+}
+const guessLang=(text,title)=>{const L0=(text.match(/\p{L}/gu)||[]).length;if(L0>200){if((text.match(/[әғқңөұүһі]/gi)||[]).length/L0>.02)return 'kk';if((text.match(/[а-яё]/gi)||[]).length/L0>.5)return 'ru';if((text.match(/[a-z]/gi)||[]).length/L0>.7)return 'en';}return detectLang(title||'');};
+const toJpeg=async src=>{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});const k=Math.min(1,900/im.naturalWidth);const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(ok,'image/jpeg',.85));};
+const inkOf=c=>{const s=document.createElement('canvas');s.width=40;s.height=56;const x=s.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,40,56);const d=x.getImageData(0,0,40,56).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]+d[i+1]+d[i+2]<690)n++;return n/(40*56);};
+async function openPdfBook(file){
+  let lib;try{lib=await loadPdfjs();}catch{throw new Error('NONET');}
+  const port=new Worker(pdfWorkerURL,{type:'module'}),worker=new lib.PDFWorker({port});
+  try{
+    const doc=await lib.getDocument({url:URL.createObjectURL(file),worker,isEvalSupported:false,disableAutoFetch:true}).promise;
+    let best=null;for(let n=1;n<=Math.min(3,doc.numPages);n++){const p=await doc.getPage(n);const v0=p.getViewport({scale:1});const v=p.getViewport({scale:760/v0.width});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);await p.render({canvasContext:c.getContext('2d'),viewport:v,intent:'print'}).promise;if(!best)best=c;if(inkOf(c)>.02){best=c;break;}} // a blank first page is skipped
+    let text='';for(const n of [...new Set([Math.min(5,doc.numPages),Math.ceil(doc.numPages/2)])]){try{text+=(await (await doc.getPage(n)).getTextContent()).items.map(i=>i.str||'').join(' ')+' ';}catch{}}
+    let info={};try{info=(await doc.getMetadata()).info||{};}catch{}
+    return {pages:doc.numPages,text,metaTitle:String(info.Title||''),metaAuthor:String(info.Author||''),cover:best?await new Promise(ok=>best.toBlob(ok,'image/jpeg',.85)):null};
+  }catch(e){throw new Error('BADFILE');}finally{try{worker.destroy();}catch{}try{port.terminate();}catch{}}
+}
+/* only plain reading markup is kept: no scripts, styles, links out or form fields */
+function cleanBookHTML(root){
+  const ok=new Set(['P','H1','H2','H3','H4','H5','H6','B','STRONG','I','EM','U','SUB','SUP','BR','HR','UL','OL','LI','BLOCKQUOTE','TABLE','THEAD','TBODY','TR','TD','TH','IMG','DIV','SPAN','SECTION','FIGURE','FIGCAPTION','PRE']);
+  const walk=n=>{let out='';for(const c of n.childNodes){if(c.nodeType===3){out+=esc(c.nodeValue);continue;}if(c.nodeType!==1)continue;const tag=c.tagName.toUpperCase().replace(/^.*:/,'');if(['SCRIPT','STYLE','HEAD','TITLE','IFRAME','OBJECT','SVG','NAV','TEMPLATE','NOSCRIPT'].includes(tag))continue;
+    if(tag==='IMG'){const s=c.getAttribute('src')||'';if(/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(s))out+=`<img src="${esc(s)}" alt="">`;continue;}
+    const inner=walk(c);out+=tag==='BR'||tag==='HR'?`<${tag.toLowerCase()}>`:ok.has(tag)?`<${tag.toLowerCase()}>${inner}</${tag.toLowerCase()}>`:inner;}return out;};
+  return walk(root);
+}
+const bookPage=(title,html)=>`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{max-width:42rem;margin:0 auto;padding:32px 20px 80px;font:18px/1.7 Georgia,'Times New Roman',serif;color:#22243a;background:#fdf9f3;overflow-wrap:anywhere}h1,h2,h3,h4{line-height:1.3;margin:2em 0 .8em}p{margin:0 0 1em}img{display:block;max-width:100%;height:auto;margin:1.2em auto}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #cbbfae;padding:6px 8px}section+section{margin-top:3em}</style></head><body>${html}</body></html>`;
+const blobURL=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b);});
+async function decodeText(file){const buf=await file.arrayBuffer();const head=new TextDecoder('latin1').decode(buf.slice(0,200));const enc=(head.match(/encoding=["']([\w-]+)["']/i)||[])[1];if(enc){try{return new TextDecoder(enc).decode(buf);}catch{}}try{return new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch{return new TextDecoder('windows-1251').decode(buf);}}
+async function openTextBook(file,ext){
+  let html='',title='',author='',lg='',cover=null;
+  if(ext==='docx'){
+    await loadLib('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js',()=>!!window.mammoth);
+    let r;try{r=await window.mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});}catch{throw new Error('BADFILE');}
+    html=cleanBookHTML(new DOMParser().parseFromString(r.value,'text/html').body);
+  }else if(ext==='epub'){
+    await loadLib('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',()=>!!window.JSZip);
+    try{
+      const zip=await window.JSZip.loadAsync(file);const xml=async p=>new DOMParser().parseFromString(await zip.file(p).async('string'),'application/xml');
+      const opfPath=(await xml('META-INF/container.xml')).getElementsByTagNameNS('*','rootfile')[0].getAttribute('full-path');const opf=await xml(opfPath);const dir=opfPath.includes('/')?opfPath.slice(0,opfPath.lastIndexOf('/')+1):'';
+      const res=(base,href)=>decodeURIComponent(new URL(href,'https://x/'+base).pathname.slice(1));const one=n=>opf.getElementsByTagNameNS('*',n)[0]?.textContent.trim()||'';
+      title=one('title');author=one('creator');lg=one('language').slice(0,2).toLowerCase();
+      const items={};for(const i of opf.getElementsByTagNameNS('*','item'))items[i.getAttribute('id')]={href:res(dir,i.getAttribute('href')),type:i.getAttribute('media-type')||'',prop:i.getAttribute('properties')||''};
+      const pic=async p=>{const f=zip.file(p);if(!f)return '';const e=p.split('.').pop().toLowerCase();const mime={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp'}[e];if(!mime)return '';return `data:${mime};base64,${await f.async('base64')}`;};
+      const cid=[...opf.getElementsByTagNameNS('*','meta')].find(m=>m.getAttribute('name')==='cover')?.getAttribute('content');const ci=Object.values(items).find(i=>/cover-image/.test(i.prop))||items[cid];if(ci)cover=await pic(ci.href);
+      for(const ref of opf.getElementsByTagNameNS('*','itemref')){const it=items[ref.getAttribute('idref')];const f=it&&/html/.test(it.type)&&zip.file(it.href);if(!f)continue;const d=new DOMParser().parseFromString(await f.async('string'),'text/html');
+        for(const im of d.querySelectorAll('img,image')){const src=im.getAttribute('src')||im.getAttribute('xlink:href')||im.getAttribute('href');if(!src||/^data:/.test(src))continue;const data=await pic(res(it.href.includes('/')?it.href.slice(0,it.href.lastIndexOf('/')+1):'',src));const n=d.createElement('img');n.setAttribute('src',data);im.replaceWith(n);}
+        html+=`<section>${cleanBookHTML(d.body)}</section>`;}
+    }catch{throw new Error('BADFILE');}
+  }else if(ext==='fb2'){
+    const d=new DOMParser().parseFromString(await decodeText(file),'application/xml');if(d.querySelector('parsererror'))throw new Error('BADFILE');
+    const q=n=>d.getElementsByTagNameNS('*',n);const ti=q('title-info')[0]||d;const g=n=>ti.getElementsByTagNameNS('*',n)[0]?.textContent.trim()||'';
+    title=g('book-title');author=[g('first-name'),g('last-name')].filter(Boolean).join(' ');lg=g('lang').slice(0,2).toLowerCase();
+    const bin={};for(const b of q('binary'))bin[b.getAttribute('id')]=`data:${b.getAttribute('content-type')||'image/jpeg'};base64,${b.textContent.replace(/\s+/g,'')}`;
+    const href=i=>bin[(i.getAttribute('l:href')||i.getAttribute('xlink:href')||i.getAttribute('href')||'').replace(/^#/,'')]||'';const cp=q('coverpage')[0]?.getElementsByTagNameNS('*','image')[0];if(cp)cover=href(cp);
+    const walk=n=>{let o='';for(const c of n.childNodes){if(c.nodeType===3){o+=esc(c.nodeValue);continue;}if(c.nodeType!==1)continue;const k=c.localName;if(k==='image'){const s=href(c);if(/^data:image\//.test(s))o+=`<img src="${esc(s)}" alt="">`;continue;}const i=walk(c);o+=k==='title'?`<h2>${i.replace(/<\/?p>/g,' ')}</h2>`:k==='subtitle'?`<h3>${i}</h3>`:k==='p'||k==='v'||k==='text-author'?`<p>${i}</p>`:k==='empty-line'?'<br>':k==='emphasis'?`<em>${i}</em>`:k==='strong'?`<strong>${i}</strong>`:k==='section'?`<section>${i}</section>`:k==='epigraph'||k==='cite'?`<blockquote>${i}</blockquote>`:i;}return o;};
+    for(const b of q('body'))html+=walk(b);
+  }else html=(await decodeText(file)).split(/\r?\n\s*\r?\n|\r?\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
+  const text=new DOMParser().parseFromString(html,'text/html').body.textContent.replace(/\s+/g,' ').trim();if(text.length<200)throw new Error('EMPTY');
+  return {html,text:text.slice(0,6000),metaTitle:title,metaAuthor:author,lang:['kk','ru','en'].includes(lg)?lg:'',cover:cover?await toJpeg(cover).catch(()=>null):null};
+}
+const abNew=()=>({file:null,html:null,link:'',drive:'',pages:0,state:'',msg:'',cover:null,coverURL:'',title:'',author:'',section:'II',lang:'',level:'',about:'',busy:false,done:null,touched:{}});
+let abS=null;
+addEventListener('beforeunload',e=>{if(abS?.busy){e.preventDefault();e.returnValue='';}});
+function renderAddBook(){
+  const view=$('#view-admin');document.title=`${nb('title')} — qytaphana69`;if(!abS||abS.done)abS=abNew();const S=abS;
+  const setCover=b=>{if(S.coverURL.startsWith('blob:'))URL.revokeObjectURL(S.coverURL);S.cover=b||null;S.coverURL=b?URL.createObjectURL(b):'';};
+  const dupOf=()=>{const n=norm(S.title.trim());if(n.length<3)return null;const plain=x=>norm(x).replace(/[^\p{L}\p{N}]+/gu,' ').trim();return ALL.find(b=>plain(b.title)===plain(S.title)&&(!S.author.trim()||!b.author||norm(b.author).split(' ').some(w=>w.length>3&&norm(S.author).includes(w))))||null;};
+  const has=()=>!!(S.file||S.link);
+  const fill=m=>{const g=guessBook(S.name||'');const good=x=>/\p{L}{3}/u.test(x)&&!/\.(docx?|indd|pdf|qxd)$|^(microsoft|untitled|document|без имени)/i.test(x);
+    if(!S.touched.title)S.title=(m.html&&good(m.metaTitle||'')?m.metaTitle:g.title||(good(m.metaTitle||'')?m.metaTitle:'')).slice(0,300);
+    if(!S.touched.author)S.author=(m.html&&m.metaAuthor?m.metaAuthor:g.author||'').slice(0,200);
+    if(!S.touched.lang)S.lang=m.lang||(m.text&&m.text.length>400?guessLang(m.text,S.title):'')||g.lang||guessLang('',S.title);
+    if(g.lang&&!m.text?.trim()&&!S.touched.lang)S.lang=g.lang;
+    if(!S.touched.section)S.section=/ертегі|сказк|fairy/i.test(S.title)?'I':/сынып|класс|оқулық|учебник|әліппе|букварь/i.test(S.title)?'V':'II';};
+  const take=async file=>{
+    if(!file||S.busy||S.state==='wait')return;const ext=(file.name.split('.').pop()||'').toLowerCase();const bad=m=>{S.state='bad';S.msg=m;draw();};
+    S.file=null;S.html=null;S.link='';S.drive='';S.pages=0;
+    if(ext==='doc'||ext==='rtf')return bad(nb('oldDoc'));if(ext==='djvu'||ext==='djv')return bad(nb('djvu'));if(!['pdf','docx','epub','fb2','txt'].includes(ext))return bad(nb('badType'));
+    const run=S.run=(S.run||0)+1;S.name=file.name;S.state='wait';S.msg=nb('reading');draw();
+    try{const m=ext==='pdf'?await openPdfBook(file):await openTextBook(file,ext);if(S.run!==run)return;
+      if(!S.touched.cover)setCover(m.cover);fill(m);S.pages=m.pages||0;
+      const out=m.html?new File([bookPage(S.title,m.html)],'book.html',{type:'text/html'}):file;
+      if(out.size>50*1048576){S.state='bad';S.msg=nb('big',Math.round(out.size/1048576));draw();return;}
+      S.file=out;S.state='ok';S.msg=m.pages?nb('read',m.pages):nb('readTxt');draw();
+    }catch(err){if(S.run!==run)return;console.warn('book',err);const k=String(err?.message||'');bad(k==='NONET'?nb('noNet'):k==='EMPTY'?nb('empty'):nb('badFile'));}
+  };
+  const takeLink=async()=>{const inp=$('[data-ab-link]',view);const raw=inp?.value.trim();if(!raw){inp?.focus();return;}const bad=m=>{S.state='bad';S.msg=m;draw(raw);};
+    const i=linkInfo(raw);if(!i)return bad(nb('badLink'));if(/drive\.google\.com\/(drive\/|.*folders)/.test(i.url))return bad(nb('folder'));
+    const id=(i.embed||'').match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1]||'';S.file=null;S.html=null;
+    if(id){S.state='wait';S.msg=nb('reading');draw(raw);const thumb=`https://drive.google.com/thumbnail?id=${id}&sz=w800`;const ok=await new Promise(r=>{const im=new Image();im.referrerPolicy='no-referrer';im.onload=()=>r(im.naturalWidth>40);im.onerror=()=>r(false);im.src=thumb;setTimeout(()=>r(false),12000);});
+      if(!ok)return bad(nb('closed'));S.link=i.url;S.drive=id;if(!S.cover){S.coverURL=thumb;}S.state='ok';S.msg=nb('readDrive');if(!S.lang)S.lang='kk';}
+    else{S.link=i.url;S.drive='';S.state='ok';S.msg=nb('readLink',i.name);if(!S.lang)S.lang='kk';}
+    draw();};
+  const status=()=>{const st=$('.pw-status',view);if(!st||S.busy)return;const r=has()&&S.title.trim();st.textContent=!has()?nb('needFile'):!S.title.trim()?nb('needName'):nb('ready');st.classList.toggle('is-ready',!!r);st.classList.remove('is-bad');
+    $('.pw-step[data-step-n="1"]',view)?.classList.toggle('is-ok',has());$('.pw-step[data-step-n="2"]',view)?.classList.toggle('is-ok',!!r);
+    const d=dupOf(),box=$('.ab-dup',view);if(box){box.hidden=!d;box.innerHTML=d?`${icon('alert')}<span>${esc(nb('dup',d.title+(d.author?' · '+d.author:'')))} <a href="#/book/${d.id}" target="_blank">${esc(nb('see'))}</a></span>`:'';}};
+  const chips=(name,list,cur)=>`<div class="ab-chips" role="group">${list.map(([v,l])=>`<button type="button" data-ab-set="${name}" data-v="${v}" class="${v===cur?'is-on':''}" aria-pressed="${v===cur}">${esc(l)}</button>`).join('')}</div>`;
+  const draw=raw=>{
+    if(S.done){view.innerHTML=`<div class="wrap page adm">${admTabsHTML('books')}<div class="pw pw-done"><span class="pw-done-ico">${icon('check')}</span><h2>${esc(nb('done'))}</h2><p>«${esc(S.done.title)}»</p><div class="pw-done-act"><a class="btn btn-primary" href="#/book/${S.done.id}">${icon('book')}<span>${esc(nb('open'))}</span></a><button type="button" class="btn btn-quiet" data-ab-again>${icon('plus')}<span>${esc(nb('again'))}</span></button></div></div></div>`;return;}
+    const show=has()||S.title||S.cover;
+    view.innerHTML=`<div class="wrap page adm"><a class="back-link" href="#/admin">${icon('arrow-left')}<span>${a('tabBooks')}</span></a><h1 class="page-title">${esc(nb('title'))}</h1><p class="page-lead">${esc(nb('lead'))}</p>
+      <div class="pw">
+        <section class="pw-step" data-step-n="1" data-ab-drop><h2><i>1</i>${esc(nb('s1'))}</h2>
+          <button type="button" class="ab-pick${has()?' is-small':''}" data-ab-pick${S.state==='wait'?' disabled':''}><span class="pw-tile-ico">${icon(has()?'reset':'plus')}</span><span><b>${esc(nb(has()?'other':'pick'))}</b><small>${esc(nb('pickSub'))}</small></span></button>
+          <input type="file" hidden data-ab-file accept=".pdf,.docx,.epub,.fb2,.txt,.doc,.djvu,application/pdf,application/epub+zip">
+          ${S.msg?`<p class="ab-state is-${S.state}" role="status">${icon(S.state==='ok'?'check':S.state==='bad'?'alert':'clock')}<span>${S.name&&S.state!=='bad'&&!S.link?`<b>${esc(S.name)}</b> `:''}${esc(S.msg)}</span></p>`:''}
+          ${S.file?'':`<p class="ab-or">${esc(nb('or'))}</p><div class="pw-linkrow"><input type="text" inputmode="url" class="pw-in" data-ab-link placeholder="${esc(nb('linkPh'))}" aria-label="${esc(nb('linkPh'))}" value="${esc(raw||S.link)}" autocomplete="off"><button type="button" class="btn btn-quiet" data-ab-linkadd>${esc(nb('linkAdd'))}</button></div>`}</section>
+        <section class="pw-step" data-step-n="2"${show?'':' hidden'}><h2><i>2</i>${esc(nb('s2'))}</h2><div class="ab-grid">
+          <div class="ab-cover">${S.coverURL?`<img src="${esc(S.coverURL)}" alt="" referrerpolicy="no-referrer">`:`<span class="ab-nocover">${esc(nb('noCover'))}</span>`}<button type="button" class="btn btn-quiet btn-sm" data-ab-coverpick>${icon('image')}<span>${esc(nb('coverBtn'))}</span></button><input type="file" hidden data-ab-cover accept="image/*"></div>
+          <div class="ab-fields"><label class="pw-field"><span>${esc(nb('name'))} <em class="is-must">${esc(nb('must'))}</em></span><input class="pw-in" data-ab-f="title" maxlength="300" placeholder="${esc(nb('namePh'))}" value="${esc(S.title)}" autocomplete="off"></label><p class="ab-dup" hidden></p>
+            <label class="pw-field"><span>${esc(nb('author'))} <em>${esc(nb('opt'))}</em></span><input class="pw-in" data-ab-f="author" maxlength="200" placeholder="${esc(nb('authorPh'))}" value="${esc(S.author)}" autocomplete="off"></label>
+            <div class="pw-field"><span>${esc(nb('what'))}</span>${chips('section',ROMANS.map(r=>[r,nb('k')[r]]),S.section)}</div>
+            <div class="pw-field"><span>${esc(nb('lang'))}</span>${chips('lang',[['kk',t('langKk')],['ru',t('langRu')],['en',t('langEn')]],S.lang)}</div>
+            <label class="pw-field"><span>${esc(nb('about'))} <em>${esc(nb('opt'))}</em></span><textarea class="pw-in" data-ab-f="about" rows="3" maxlength="1500" placeholder="${esc(nb('aboutPh'))}">${esc(S.about)}</textarea></label>
+            <details class="pw-more"${S.level?' open':''}><summary>${esc(nb('more'))}</summary><div class="pw-field" style="padding-top:10px">${chips('level',[['',a('fLevelNone')],...LEVELS.map(l=>[l,t('lvl_'+l)])],S.level)}</div></details></div></div></section>
+        <div class="pw-go"><button type="button" class="btn btn-primary pw-go-btn" data-ab-go${S.state==='wait'?' disabled':''}>${icon('check')}<span>${esc(nb('go'))}</span></button><p class="pw-status" role="status" aria-live="polite"></p></div>
+      </div></div>`;
+    status();
+  };
+  const save=async()=>{
+    if(S.busy)return;const st=()=>$('.pw-status',view);const bad=(m,n)=>{st().textContent=m;st().classList.add('is-bad');toast(m);const c=n&&$(`.pw-step[data-step-n="${n}"]`,view);if(c){c.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'center'});c.classList.remove('is-nudge');void c.offsetWidth;c.classList.add('is-nudge');}};
+    if(!has())return bad(nb('needFile'),1);if(!S.title.trim()){bad(nb('needName'),2);$('[data-ab-f="title"]',view)?.focus({preventScroll:true});return;}
+    S.busy=true;$('[data-ab-go]',view).disabled=true;const say=m=>{const s=st();if(s){s.textContent=m;s.classList.remove('is-bad');}};
+    try{
+      say(nb('up'));if(S.file&&!S.fileURL)S.fileURL=await libUpload(S.file,'books',50);
+      let cover=S.cover?S.savedCover||(S.savedCover=await libUpload(new File([S.cover],'cover.jpg',{type:'image/jpeg'}),'covers',5)):S.drive?S.coverURL:null;
+      say(nb('saving'));const about=S.about.trim();
+      const row={title:S.title.trim(),author:S.author.trim(),section:S.section,genre:genreFor(S.section),lang:S.lang||'kk',level:S.level||null,about:about?{[detectLang(about)]:about}:{},cover_url:cover,file_url:S.fileURL||null,link_url:S.link||null,in_library:!!(S.file||S.drive),updated_at:new Date().toISOString()};
+      const res=await Account.sb.from('lib_books').insert(row).select();if(res.error)throw res.error;const saved=res.data?.[0];if(!saved)throw new Error('empty');
+      if(S.coverURL.startsWith('blob:'))URL.revokeObjectURL(S.coverURL);Object.assign(S,abNew(),{done:{id:'L'+saved.id,title:row.title}});
+      Lib.books.unshift(saved);Lib.apply();updateCounts();renderAll();draw();scrollTo({top:0,behavior:'auto'});
+    }catch(err){console.warn('book',err);S.busy=false;$('[data-ab-go]',view).disabled=false;const m=String(err?.message||err);bad(/МБ|MB/.test(m)?m:/fetch|network|load failed/i.test(m)?nb('net'):nb('fail'));}
+  };
+  draw();
+  view.firstElementChild.dataset.ab='1';
+  view.onclick=e=>{let x;const g=s=>(x=e.target.closest(s));if(!abS||currentRoute.arg!=='book'||S!==abS)return;
+    if(g('[data-ab-again]')){abS=null;return renderAddBook();}if(S.busy)return;
+    if(g('[data-ab-pick]'))return $('[data-ab-file]',view).click();if(g('[data-ab-coverpick]'))return $('[data-ab-cover]',view).click();
+    if(g('[data-ab-linkadd]'))return void takeLink();if(g('[data-ab-go]'))return void save();
+    if(g('[data-ab-set]')){S[x.dataset.abSet]=x.dataset.v;S.touched[x.dataset.abSet]=1;x.parentElement.querySelectorAll('button').forEach(b=>{const on=b===x;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));});}};
+  view.oninput=e=>{const f=e.target.dataset?.abF;if(f&&S===abS){S[f]=e.target.value;S.touched[f]=1;status();}};
+  view.onchange=async e=>{if(S!==abS)return;if(e.target.matches('[data-ab-file]')){const f=e.target.files[0];e.target.value='';take(f);}
+    if(e.target.matches('[data-ab-cover]')){const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f);try{setCover(await toJpeg(u));S.savedCover=null;S.touched.cover=1;draw();}catch{toast(pw('badPhoto'));}finally{URL.revokeObjectURL(u);}}};
+  view.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('[data-ab-link]')){e.preventDefault();takeLink();}};
+  view.ondragover=e=>{const z=e.target.closest('[data-ab-drop]');if(z){e.preventDefault();z.classList.add('is-drag');}};
+  view.ondragleave=e=>{const z=e.target.closest('[data-ab-drop]');if(z&&!z.contains(e.relatedTarget))z.classList.remove('is-drag');};
+  view.ondrop=e=>{const z=e.target.closest('[data-ab-drop]');if(!z)return;e.preventDefault();z.classList.remove('is-drag');take(e.dataTransfer.files[0]);};
 }
 function renderBookForm(id){
   const view=$('#view-admin');
@@ -2469,7 +2680,7 @@ async function admPosts(body,params){
     body.innerHTML=`<div class="pw${S.id?' is-edit':''}">
       <div class="pw-how" aria-label="${esc(pw('how'))}"><p>${esc(pw('lead'))}</p><ol>${[1,2,3,4].map(n=>`<li data-how="${n}"><i>${n}</i><span>${esc(pw('h'+n))}</span></li>`).join('')}</ol></div>
       ${S.id?`<div class="pw-editing"><span>${icon('sliders')}${esc(pw('editing',S.title))}</span><button type="button" class="btn btn-quiet btn-sm" data-pw-cancel>${esc(pw('cancel'))}</button></div>`:''}
-      <section class="pw-step" data-step-n="1"${S.id?' hidden':''}><h2><i>1</i>${esc(pw('s1'))}</h2><div class="pw-dests">${pwDests().map(d=>`<button type="button" class="pw-dest is-${d.id}" data-pw-dest="${d.id}"><span class="pw-dest-ico">${icon(d.icon)}</span><span><b>${esc(d.name)}</b><small>${esc(d.sub)}</small></span></button>`).join('')}</div></section>
+      <section class="pw-step" data-step-n="1"${S.id?' hidden':''}><h2><i>1</i>${esc(pw('s1'))}</h2><div class="pw-dests">${pwDests().map(d=>`<button type="button" class="pw-dest is-${d.id}" data-pw-dest="${d.id}"><span class="pw-dest-ico">${icon(d.icon)}</span><span><b>${esc(d.name)}</b><small>${esc(d.sub)}</small></span></button>`).join('')}<a class="pw-dest is-book" href="#/admin/book"><span class="pw-dest-ico">${icon('plus')}</span><span><b>${esc(nb('tile'))}</b><small>${esc(nb('tileSub'))}</small></span></a></div></section>
       <section class="pw-step" data-step-n="2" data-pw-drop><h2><i>2</i>${esc(pw('s2'))}</h2><p class="pw-sub">${esc(pw('s2sub'))}</p>
         <div class="pw-tiles">${tile('photo','image')}${tile('video','play')}${tile('file','book')}${tile('link','link')}${tile('text','menu')}</div>
         <input type="file" hidden data-pw-file="photo" accept="image/*" multiple><input type="file" hidden data-pw-file="video" accept="video/*"><input type="file" hidden data-pw-file="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,application/pdf" multiple>

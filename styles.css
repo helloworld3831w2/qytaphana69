@@ -2243,3 +2243,24 @@ textarea.pw-in{resize:vertical;line-height:1.5}
 .pw-how li span{min-width:0}
 @media (max-width:760px){.pw-dests{grid-template-columns:repeat(2,minmax(0,1fr))}.pw-how ol{grid-template-columns:repeat(2,minmax(0,1fr))}.pw-dest b{font-size:.93rem}}
 @media (max-width:760px){.pw-how{padding:16px 14px}.pw-how li{padding:9px 8px;gap:8px;font-size:.82rem}.pw-how li i{width:26px;height:26px;font-size:.85rem}}
+/* ===== «Новая книга» (app.js → renderAddBook) ===== */
+.ab-pick{display:flex;align-items:center;gap:18px;width:100%;padding:24px;border:2.5px dashed rgba(28,35,112,.3);border-radius:20px;background:#f7f8fd;color:var(--accent);font:inherit;text-align:left;cursor:pointer}
+.ab-pick:hover{border-color:#1c2370;background:#eef1fb}
+.ab-pick b{display:block;font-size:1.2rem}.ab-pick small{display:block;margin-top:3px;color:var(--ink-2)}
+.ab-pick .pw-tile-ico{flex:none;background:#f5b40f;color:#1c2370}
+.ab-pick.is-small{padding:12px 16px;border-style:solid;border-width:2px}.ab-pick.is-small b{font-size:1rem}.ab-pick.is-small .pw-tile-ico{width:42px;height:42px;border-radius:12px;background:#e8eaf3}.ab-pick.is-small .pw-tile-ico .i{width:18px;height:18px}
+.ab-pick:disabled{opacity:.6;cursor:progress}
+.ab-state{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#eef1fb;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.ab-state .i{flex:none;width:20px;height:20px;margin-top:2px}.ab-state b{display:block}
+.ab-state.is-ok{background:#e4f3ea;color:#1c5a3f}.ab-state.is-bad{background:#fdecee;color:#8a2431}
+.ab-or{margin:18px 0 0;color:var(--ink-2)}.ab-or+.pw-linkrow{margin-top:8px}
+.ab-grid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:start}
+.ab-cover{display:grid;gap:10px;justify-items:center}
+.ab-cover img,.ab-nocover{width:100%;aspect-ratio:3/4;object-fit:contain;border-radius:12px;background:#f3f1ec;box-shadow:0 14px 28px -20px rgba(17,21,63,.7)}
+.ab-nocover{display:grid;place-items:center;padding:16px;box-sizing:border-box;text-align:center;color:var(--ink-3)}
+.ab-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ab-chips button{min-height:44px;padding:8px 16px;border:2px solid rgba(28,35,112,.16);border-radius:999px;background:#fff;color:var(--accent);font:700 .95rem var(--sans);cursor:pointer}
+.ab-chips button.is-on{background:#1c2370;border-color:#1c2370;color:#fff}
+.ab-dup{display:flex;gap:10px;margin:-4px 0 14px;padding:10px 14px;border-radius:14px;background:#fff0c4;color:#5b3a00;line-height:1.4}.ab-dup .i{flex:none;width:18px;height:18px;margin-top:2px}.ab-dup a{font-weight:700;color:inherit}
+a.pw-dest{text-decoration:none}.pw-dest.is-book{border-style:dashed;border-color:#f5b40f}.pw-dest.is-book .pw-dest-ico{background:#f5b40f}
+@media (max-width:760px){.ab-grid{grid-template-columns:minmax(0,1fr)}.ab-cover{justify-self:center;width:150px}.ab-pick{padding:16px 14px;gap:14px}.ab-pick b{font-size:1.08rem}}
