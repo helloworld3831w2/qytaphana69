@@ -52,7 +52,7 @@ ru:{
   favAdd:'В избранное',favOn:'В избранном',favAdded:'Добавлено в избранное',favRemoved:'Убрано из избранного',favTitle:'Избранное',favLead:'Книги, которые ты отметил. Список хранится только на этом устройстве.',favEmpty:'Здесь пока пусто. Открой любую книгу и нажми «В избранное».',favRemove:'Убрать',
   rateTitle:'Твоя оценка',rateNote:'Оценка сохраняется только на этом устройстве и никому не отправляется. Общие отзывы появятся, когда школа подключит сервер с модерацией.',rateClear:'Сбросить оценку',rateSaved:n=>`Оценка ${n} из 5 сохранена на этом устройстве`,
   searchPlaceholder:'Название или автор',searchAll:n=>`Все результаты в каталоге · ${n}`,searchEmpty:'Ничего не нашлось. Попробуй написать иначе.',searchTry:'Попробуй',searchHint:'↑↓ — выбрать · Enter — открыть · Esc — закрыть',
-  readerLoading:'Загружаем книгу…',readerNote:'Скачивание на сайте не предусмотрено, но браузер может позволить сохранить открытый документ.',readerMobile:'На некоторых телефонах PDF не показывается внутри страницы. Тогда открой книгу на компьютере или спроси бумажную версию в библиотеке.',readerFailTitle:'Не получилось открыть книгу',readerFail:'Файл не загрузился. Попробуй позже или вернись к карточке книги.',readerNoTextTitle:'Онлайн-версии пока нет',readerNoText:'Электронный текст этой книги ещё не добавлен на сайт. Её можно спросить в библиотеке.',modeTitle:'Оформление',modeChoose:'Выберите версию сайта',modeKids:'Детская версия',modeKidsSub:'Яркие обои и весёлое оформление',modeAdult:'Взрослая версия',modeAdultSub:'Строго и спокойно, без обоев',modeAdultNote:'Во взрослой версии обоев нет: спокойный фон и строгое оформление.',wallTitle:'Обои',wallSub:'Выберите фон для сайта — он сохранится на этом устройстве.',wallNone:'Без обоев',vidEyebrow:'Видео',vidTitle:'Библиотека в кадре',vidPlay:'Смотреть видео',vid1Title:'Детская библиотека — центр воспитания читателя',vid1Sub:'Презентация библиотеки',vid2Title:'Будни и события библиотеки',vid2Sub:'Видео из библиотеки',navClasses:'Списки для класса',navClassesShort:'Списки',quickClassesHint:'Книги от учителей',bmWatch:'Смотреть',bpMore:'Подробнее',bpDoc:'Открыть документ (PDF)',bpEmpty:'Здесь скоро появятся новости.',bpAdd:'Добавить запись',bpEditSec:'Изменить раздел',bpEdit:'Изменить',bmOpenIg:'Открыть в Instagram',cleaningNote:'Последний день каждого месяца — санитарный день, библиотека закрыта.',cleaningToday:'Сегодня санитарный день',pkTitle:'Путь<br>к знаниям',pkLead:'Библиотека мектеп-гимназии №69 имени Кемеля Акишева: книги фонда, чтение онлайн, буккроссинг и литературные встречи.',pkPhotoAria:'Библиотека школы: стена с надписью, витрина с книгами и пуфы с казахским орнаментом',pkC1:'Книг<br>в школьном<br>фонде',pkT1:'ЕСТЬ В БИБЛИОТЕКЕ',pkC2:'Онлайн-<br>книги',pkT2:'ЧИТАЙ НА САЙТЕ',pkC3:'Цифровых<br>ресурсов',pkT3:'УЧИМСЯ И РАСТЁМ',pkC4:'Книги<br>в каталоге',pkT4:'НАЙДИ СВОЮ КНИГУ',pkC5:'Разделов<br>библиотеки',pkT5:'ОТ СКАЗОК ДО УЧЕБНИКОВ',toCard:'Вернуться к карточке книги',close:'Закрыть',notFound:'Книга не найдена',notFoundText:'Возможно, ссылка устарела. Найди книгу в каталоге.',
+  readerLoading:'Загружаем книгу…',readerNote:'Скачивание на сайте не предусмотрено, но браузер может позволить сохранить открытый документ.',readerMobile:'На некоторых телефонах PDF не показывается внутри страницы. Тогда открой книгу на компьютере или спроси бумажную версию в библиотеке.',readerFailTitle:'Не получилось открыть книгу',readerFail:'Файл не загрузился. Попробуй позже или вернись к карточке книги.',readerNoTextTitle:'Онлайн-версии пока нет',readerNoText:'Электронный текст этой книги ещё не добавлен на сайт. Её можно спросить в библиотеке.',modeTitle:'Оформление',modeChoose:'Выберите версию сайта',modeKids:'Детская версия',modeKidsSub:'Яркие обои и весёлое оформление',modeAdult:'Взрослая версия',modeAdultSub:'Строго и спокойно, без обоев',modeAdultNote:'Во взрослой версии обоев нет: спокойный фон и строгое оформление.',wallTitle:'Обои',wallSub:'Выберите фон для сайта — он сохранится на этом устройстве.',wallNone:'Без обоев',vidEyebrow:'Видео',vidTitle:'Библиотека в кадре',vidPlay:'Смотреть видео',vid1Title:'Детская библиотека — центр воспитания читателя',vid1Sub:'Презентация библиотеки',vid2Title:'Будни и события библиотеки',vid2Sub:'Видео из библиотеки',navClasses:'Списки для класса',navClassesShort:'Списки',quickClassesHint:'Книги от учителей',bmWatch:'Смотреть',bpMore:'Подробнее',bpOpen:'Открыть',bpHere:'Открыть здесь',bpDoc:'Открыть документ (PDF)',bpEmpty:'Здесь скоро появятся новости.',bpAdd:'Добавить запись',bpEditSec:'Изменить раздел',bpEdit:'Изменить',bmOpenIg:'Открыть в Instagram',cleaningNote:'Последний день каждого месяца — санитарный день, библиотека закрыта.',cleaningToday:'Сегодня санитарный день',pkTitle:'Путь<br>к знаниям',pkLead:'Библиотека мектеп-гимназии №69 имени Кемеля Акишева: книги фонда, чтение онлайн, буккроссинг и литературные встречи.',pkPhotoAria:'Библиотека школы: стена с надписью, витрина с книгами и пуфы с казахским орнаментом',pkC1:'Книг<br>в школьном<br>фонде',pkT1:'ЕСТЬ В БИБЛИОТЕКЕ',pkC2:'Онлайн-<br>книги',pkT2:'ЧИТАЙ НА САЙТЕ',pkC3:'Цифровых<br>ресурсов',pkT3:'УЧИМСЯ И РАСТЁМ',pkC4:'Книги<br>в каталоге',pkT4:'НАЙДИ СВОЮ КНИГУ',pkC5:'Разделов<br>библиотеки',pkT5:'ОТ СКАЗОК ДО УЧЕБНИКОВ',toCard:'Вернуться к карточке книги',close:'Закрыть',notFound:'Книга не найдена',notFoundText:'Возможно, ссылка устарела. Найди книгу в каталоге.',
   units:n=>plural(n,['книга','книги','книг'])
 },
 kk:{
@@ -102,7 +102,7 @@ kk:{
   favAdd:'Таңдаулыға',favOn:'Таңдаулыда',favAdded:'Таңдаулыға қосылды',favRemoved:'Таңдаулыдан алынды',favTitle:'Таңдаулы',favLead:'Сен белгілеген кітаптар. Тізім тек осы құрылғыда сақталады.',favEmpty:'Әзірге бос. Кез келген кітапты ашып, «Таңдаулыға» батырмасын бас.',favRemove:'Алып тастау',
   rateTitle:'Сенің бағаң',rateNote:'Баға тек осы құрылғыда сақталады және ешкімге жіберілмейді. Ортақ пікірлер мектеп модерациясы бар серверді қосқанда пайда болады.',rateClear:'Бағаны тазарту',rateSaved:n=>`${n}/5 баға осы құрылғыда сақталды`,
   searchPlaceholder:'Атауы немесе авторы',searchAll:n=>`Каталогтағы барлық нәтиже · ${n}`,searchEmpty:'Ештеңе табылмады. Басқаша жазып көр.',searchTry:'Байқап көр',searchHint:'↑↓ — таңдау · Enter — ашу · Esc — жабу',
-  readerLoading:'Кітап жүктелуде…',readerNote:'Сайтта жүктеп алу қарастырылмаған, бірақ браузер ашылған құжатты сақтауға рұқсат беруі мүмкін.',readerMobile:'Кейбір телефондарда PDF бет ішінде көрсетілмейді. Онда кітапты компьютерден аш немесе кітапханадан қағаз нұсқасын сұра.',readerFailTitle:'Кітап ашылмады',readerFail:'Файл жүктелмеді. Кейінірек көр немесе кітап парақшасына орал.',readerNoTextTitle:'Онлайн нұсқасы әзірге жоқ',readerNoText:'Бұл кітаптың электрондық мәтіні сайтқа әлі қосылмаған. Оны кітапханадан сұрауға болады.',modeTitle:'Безендіру',modeChoose:'Сайт нұсқасын таңдаңыз',modeKids:'Балаларға арналған',modeKidsSub:'Жарқын тұсқағаздар мен көңілді безендіру',modeAdult:'Ересектерге арналған',modeAdultSub:'Қатаң әрі сабырлы, тұсқағазсыз',modeAdultNote:'Ересектер нұсқасында тұсқағаз жоқ: сабырлы фон және қатаң безендіру.',wallTitle:'Тұсқағаз',wallSub:'Сайтқа фон таңдаңыз — ол осы құрылғыда сақталады.',wallNone:'Тұсқағазсыз',vidEyebrow:'Бейне',vidTitle:'Кітапхана кадрда',vidPlay:'Бейнені көру',vid1Title:'Балалар кітапханасы — оқырман тәрбиесінің орталығы',vid1Sub:'Кітапхана таныстырылымы',vid2Title:'Кітапхана күнделігі мен шаралары',vid2Sub:'Кітапханадан бейне',navClasses:'Сыныпқа тізімдер',navClassesShort:'Тізімдер',quickClassesHint:'Мұғалімдерден кітаптар',bmWatch:'Көру',bpMore:'Толығырақ',bpDoc:'Құжатты ашу (PDF)',bpEmpty:'Мұнда жақында жаңалықтар шығады.',bpAdd:'Жазба қосу',bpEditSec:'Бөлімді өзгерту',bpEdit:'Өзгерту',bmOpenIg:'Instagram-да ашу',cleaningNote:'Әр айдың соңғы күні — тазалық күні, кітапхана жабық.',cleaningToday:'Бүгін тазалық күні',pkTitle:'Білімге<br>бастар жол',pkLead:'Кемел Ақышев атындағы №69 мектеп-гимназияның кітапханасы: қордағы кітаптар, онлайн оқу, буккроссинг және әдеби кездесулер.',pkPhotoAria:'Мектеп кітапханасы: жазуы бар қабырға, кітап сөресі және қазақ оюлы пуфтар',pkC1:'Мектеп<br>қорындағы<br>кітап',pkT1:'КІТАПХАНАДА БАР',pkC2:'Онлайн<br>кітаптар',pkT2:'САЙТТА ОҚЫ',pkC3:'Цифрлық<br>ресурстар',pkT3:'ОҚИМЫЗ, ӨСЕМІЗ',pkC4:'Каталогтағы<br>кітаптар',pkT4:'ӨЗ КІТАБЫҢДЫ ТАП',pkC5:'Кітапхана<br>бөлімі',pkT5:'ЕРТЕГІДЕН ОҚУЛЫҚҚА ДЕЙІН',toCard:'Кітап парақшасына оралу',close:'Жабу',notFound:'Кітап табылмады',notFoundText:'Сілтеме ескірген болуы мүмкін. Кітапты каталогтан ізде.',
+  readerLoading:'Кітап жүктелуде…',readerNote:'Сайтта жүктеп алу қарастырылмаған, бірақ браузер ашылған құжатты сақтауға рұқсат беруі мүмкін.',readerMobile:'Кейбір телефондарда PDF бет ішінде көрсетілмейді. Онда кітапты компьютерден аш немесе кітапханадан қағаз нұсқасын сұра.',readerFailTitle:'Кітап ашылмады',readerFail:'Файл жүктелмеді. Кейінірек көр немесе кітап парақшасына орал.',readerNoTextTitle:'Онлайн нұсқасы әзірге жоқ',readerNoText:'Бұл кітаптың электрондық мәтіні сайтқа әлі қосылмаған. Оны кітапханадан сұрауға болады.',modeTitle:'Безендіру',modeChoose:'Сайт нұсқасын таңдаңыз',modeKids:'Балаларға арналған',modeKidsSub:'Жарқын тұсқағаздар мен көңілді безендіру',modeAdult:'Ересектерге арналған',modeAdultSub:'Қатаң әрі сабырлы, тұсқағазсыз',modeAdultNote:'Ересектер нұсқасында тұсқағаз жоқ: сабырлы фон және қатаң безендіру.',wallTitle:'Тұсқағаз',wallSub:'Сайтқа фон таңдаңыз — ол осы құрылғыда сақталады.',wallNone:'Тұсқағазсыз',vidEyebrow:'Бейне',vidTitle:'Кітапхана кадрда',vidPlay:'Бейнені көру',vid1Title:'Балалар кітапханасы — оқырман тәрбиесінің орталығы',vid1Sub:'Кітапхана таныстырылымы',vid2Title:'Кітапхана күнделігі мен шаралары',vid2Sub:'Кітапханадан бейне',navClasses:'Сыныпқа тізімдер',navClassesShort:'Тізімдер',quickClassesHint:'Мұғалімдерден кітаптар',bmWatch:'Көру',bpMore:'Толығырақ',bpOpen:'Ашу',bpHere:'Осында ашу',bpDoc:'Құжатты ашу (PDF)',bpEmpty:'Мұнда жақында жаңалықтар шығады.',bpAdd:'Жазба қосу',bpEditSec:'Бөлімді өзгерту',bpEdit:'Өзгерту',bmOpenIg:'Instagram-да ашу',cleaningNote:'Әр айдың соңғы күні — тазалық күні, кітапхана жабық.',cleaningToday:'Бүгін тазалық күні',pkTitle:'Білімге<br>бастар жол',pkLead:'Кемел Ақышев атындағы №69 мектеп-гимназияның кітапханасы: қордағы кітаптар, онлайн оқу, буккроссинг және әдеби кездесулер.',pkPhotoAria:'Мектеп кітапханасы: жазуы бар қабырға, кітап сөресі және қазақ оюлы пуфтар',pkC1:'Мектеп<br>қорындағы<br>кітап',pkT1:'КІТАПХАНАДА БАР',pkC2:'Онлайн<br>кітаптар',pkT2:'САЙТТА ОҚЫ',pkC3:'Цифрлық<br>ресурстар',pkT3:'ОҚИМЫЗ, ӨСЕМІЗ',pkC4:'Каталогтағы<br>кітаптар',pkT4:'ӨЗ КІТАБЫҢДЫ ТАП',pkC5:'Кітапхана<br>бөлімі',pkT5:'ЕРТЕГІДЕН ОҚУЛЫҚҚА ДЕЙІН',toCard:'Кітап парақшасына оралу',close:'Жабу',notFound:'Кітап табылмады',notFoundText:'Сілтеме ескірген болуы мүмкін. Кітапты каталогтан ізде.',
   units:()=> 'кітап'
 },
 en:{
@@ -152,7 +152,7 @@ en:{
   favAdd:'Add to favourites',favOn:'In favourites',favAdded:'Added to favourites',favRemoved:'Removed from favourites',favTitle:'Favourites',favLead:'Books you saved. The list is stored only on this device.',favEmpty:'Nothing here yet. Open any book and press “Add to favourites”.',favRemove:'Remove',
   rateTitle:'Your rating',rateNote:'Your rating is saved only on this device and is not sent anywhere. Shared reviews will appear once the school connects a moderated server.',rateClear:'Clear rating',rateSaved:n=>`Rating ${n}/5 saved on this device`,
   searchPlaceholder:'Title or author',searchAll:n=>`All results in the catalog · ${n}`,searchEmpty:'Nothing found. Try spelling it differently.',searchTry:'Try',searchHint:'↑↓ to select · Enter to open · Esc to close',
-  readerLoading:'Loading the book…',readerNote:'The site has no download button, but your browser may still let you save the open document.',readerMobile:'Some phones can’t show PDFs inside a page. If so, open the book on a computer or ask for the paper copy in the library.',readerFailTitle:'The book couldn’t be opened',readerFail:'The file didn’t load. Try again later or go back to the book page.',readerNoTextTitle:'No online version yet',readerNoText:'The digital text of this book hasn’t been added to the site yet. You can ask for it in the library.',modeTitle:'Appearance',modeChoose:'Choose the site version',modeKids:'Kids version',modeKidsSub:'Bright wallpapers and a playful look',modeAdult:'Adult version',modeAdultSub:'Calm and strict, no wallpapers',modeAdultNote:'The adult version has no wallpapers: a calm background and a strict look.',wallTitle:'Wallpaper',wallSub:'Pick a background for the site — it is saved on this device.',wallNone:'No wallpaper',vidEyebrow:'Video',vidTitle:'The library on camera',vidPlay:'Play video',vid1Title:'The children’s library — where readers grow',vid1Sub:'Library presentation',vid2Title:'Everyday life and events in the library',vid2Sub:'Video from the library',navClasses:'Class lists',navClassesShort:'Lists',quickClassesHint:'Books from teachers',bmWatch:'Watch',bpMore:'Read more',bpDoc:'Open the document (PDF)',bpEmpty:'News will appear here soon.',bpAdd:'Add a post',bpEditSec:'Edit section',bpEdit:'Edit',bmOpenIg:'Open in Instagram',cleaningNote:'The last day of each month is a cleaning day: the library is closed.',cleaningToday:'Today is a cleaning day',pkTitle:'The path<br>to knowledge',pkLead:'The library of Kemel Akishev School-Gymnasium No. 69: the book collection, online reading, book-crossing and literary meetings.',pkPhotoAria:'The school library: a wall with a motto, a bookcase and poufs with Kazakh ornaments',pkC1:'Books<br>in the school<br>collection',pkT1:'IN THE LIBRARY',pkC2:'Online<br>books',pkT2:'READ ON THE SITE',pkC3:'Digital<br>resources',pkT3:'LEARN AND GROW',pkC4:'Books<br>in the catalog',pkT4:'FIND YOUR BOOK',pkC5:'Library<br>sections',pkT5:'FROM FAIRY TALES TO TEXTBOOKS',toCard:'Back to the book page',close:'Close',notFound:'Book not found',notFoundText:'The link may be outdated. Find the book in the catalog.',
+  readerLoading:'Loading the book…',readerNote:'The site has no download button, but your browser may still let you save the open document.',readerMobile:'Some phones can’t show PDFs inside a page. If so, open the book on a computer or ask for the paper copy in the library.',readerFailTitle:'The book couldn’t be opened',readerFail:'The file didn’t load. Try again later or go back to the book page.',readerNoTextTitle:'No online version yet',readerNoText:'The digital text of this book hasn’t been added to the site yet. You can ask for it in the library.',modeTitle:'Appearance',modeChoose:'Choose the site version',modeKids:'Kids version',modeKidsSub:'Bright wallpapers and a playful look',modeAdult:'Adult version',modeAdultSub:'Calm and strict, no wallpapers',modeAdultNote:'The adult version has no wallpapers: a calm background and a strict look.',wallTitle:'Wallpaper',wallSub:'Pick a background for the site — it is saved on this device.',wallNone:'No wallpaper',vidEyebrow:'Video',vidTitle:'The library on camera',vidPlay:'Play video',vid1Title:'The children’s library — where readers grow',vid1Sub:'Library presentation',vid2Title:'Everyday life and events in the library',vid2Sub:'Video from the library',navClasses:'Class lists',navClassesShort:'Lists',quickClassesHint:'Books from teachers',bmWatch:'Watch',bpMore:'Read more',bpOpen:'Open',bpHere:'Open here',bpDoc:'Open the document (PDF)',bpEmpty:'News will appear here soon.',bpAdd:'Add a post',bpEditSec:'Edit section',bpEdit:'Edit',bmOpenIg:'Open in Instagram',cleaningNote:'The last day of each month is a cleaning day: the library is closed.',cleaningToday:'Today is a cleaning day',pkTitle:'The path<br>to knowledge',pkLead:'The library of Kemel Akishev School-Gymnasium No. 69: the book collection, online reading, book-crossing and literary meetings.',pkPhotoAria:'The school library: a wall with a motto, a bookcase and poufs with Kazakh ornaments',pkC1:'Books<br>in the school<br>collection',pkT1:'IN THE LIBRARY',pkC2:'Online<br>books',pkT2:'READ ON THE SITE',pkC3:'Digital<br>resources',pkT3:'LEARN AND GROW',pkC4:'Books<br>in the catalog',pkT4:'FIND YOUR BOOK',pkC5:'Library<br>sections',pkT5:'FROM FAIRY TALES TO TEXTBOOKS',toCard:'Back to the book page',close:'Close',notFound:'Book not found',notFoundText:'The link may be outdated. Find the book in the catalog.',
   units:n=>n===1?'book':'books'
 }};
 function plural(n,f){const a=Math.abs(n)%100,b=a%10;if(a>10&&a<20)return f[2];if(b>1&&b<5)return f[1];if(b===1)return f[0];return f[2];}
@@ -196,7 +196,7 @@ const localeTag = () => lang==='kk'?'kk-KZ':lang==='en'?'en-GB':'ru-RU';
 /* Kazakh month names written out: some browsers print «2026 M12 18» for kk */
 const KK_MONTHS=['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
 function fmtDate(iso,opts={day:'numeric',month:'long'}){try{const d=new Date(String(iso).slice(0,10)+'T12:00:00');
-  if(lang==='kk'&&opts.month==='long'){const m=KK_MONTHS[d.getMonth()];return (opts.year?d.getFullYear()+' жылғы ':'')+(opts.day?d.getDate()+' ':'')+m;}
+  if(lang==='kk'&&opts.month){const m=KK_MONTHS[d.getMonth()];return (opts.year?d.getFullYear()+' жылғы ':'')+(opts.day?d.getDate()+' ':'')+m;}
   return new Intl.DateTimeFormat(localeTag(),opts).format(d);}catch{return iso;}}
 
 /* ================================================================== catalog model */
@@ -491,15 +491,16 @@ $('#picker').addEventListener('click',e=>{const c=e.target.closest('[data-pk]');
 let newsFilter='all';
 const NEWS_TYPES=['library','school','meeting','contest'];
 const newsFile=n=>n.file?`<a class="bp-doc btn btn-quiet btn-sm" href="${esc(n.file)}" target="_blank" rel="noopener">${icon('book')}<span>${esc(t('bpDoc').replace(' (PDF)',''))}</span></a>`:'';
+const newsExtra=n=>n.media?`<div class="news-extra">${postMediaHTML({images:n.media.images||[],videos:n.media.videos||[]})}${postDocsHTML({docs:n.media.docs||[]})}${postLinksHTML({links:n.media.links||[]})}</div>`:'';
 function renderNews(){
-  const all=(META.news||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const all=(META.news||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
   $('#newsFilters').innerHTML=['all',...NEWS_TYPES.filter(ty=>all.some(n=>n.type===ty))].map(ty=>`<button type="button" class="chip ${ty===newsFilter?'is-active':''}" aria-pressed="${ty===newsFilter}" data-news="${ty}">${t(ty==='all'?'newsAll':'news_'+ty)}</button>`).join('');
   const items=all.filter(n=>newsFilter==='all'||n.type===newsFilter);
   const lead=items.find(n=>n.image);const rest=items.filter(n=>n!==lead);
   const meta=n=>`<p class="news-meta"><span>${t('news_'+n.type)}</span><time datetime="${esc(n.date)}">${esc(fmtDate(n.date,{day:'numeric',month:'long',year:'numeric'}))}</time>${n.demo?`<span class="tag-sample">${t('sample')}</span>`:''}</p>`;
   const title=n=>n.link?`<a href="${esc(n.link)}">${esc(L(n.title))}</a>`:esc(L(n.title));
-  $('#newsList').innerHTML=(lead?`<article class="news-item has-photo" data-reveal>${lead.link?`<a class="news-photo" href="${esc(lead.link)}">`:`<div class="news-photo" data-photo="${esc(lead.image)}">`}<img src="${esc(lead.image)}" alt="" loading="lazy" decoding="async">${lead.link?'</a>':'</div>'}<div class="news-text">${meta(lead)}<h3>${title(lead)}</h3><p>${esc(L(lead.text))}</p>${newsFile(lead)}</div></article>`:'')+
-    rest.map((n,i)=>`<article class="news-item${n.image?' has-thumb':''}" data-reveal style="--i:${i}">${n.image?`<button type="button" class="news-thumb" data-photo="${esc(n.image)}"><img src="${esc(n.image)}" alt="" loading="lazy" decoding="async"></button>`:''}<div>${meta(n)}<h3>${title(n)}</h3><p>${esc(L(n.text))}</p>${newsFile(n)}</div></article>`).join('');
+  $('#newsList').innerHTML=(lead?`<article class="news-item has-photo" data-reveal>${lead.link?`<a class="news-photo" href="${esc(lead.link)}">`:`<div class="news-photo" data-photo="${esc(lead.image)}">`}<img src="${esc(lead.image)}" alt="" loading="lazy" decoding="async">${lead.link?'</a>':'</div>'}<div class="news-text">${meta(lead)}<h3>${title(lead)}</h3><p>${esc(L(lead.text))}</p>${newsFile(lead)}${newsExtra(lead)}</div></article>`:'')+
+    rest.map((n,i)=>`<article class="news-item${n.image?' has-thumb':''}" data-reveal style="--i:${i}">${n.image?`<button type="button" class="news-thumb" data-photo="${esc(n.image)}"><img src="${esc(n.image)}" alt="" loading="lazy" decoding="async"></button>`:''}<div>${meta(n)}<h3>${title(n)}</h3><p>${esc(L(n.text))}</p>${newsFile(n)}${newsExtra(n)}</div></article>`).join('');
   $('#newsEmpty').hidden=items.length>0;
 }
 $('#newsFilters').addEventListener('click',e=>{const b=e.target.closest('[data-news]');if(!b)return;newsFilter=b.dataset.news;renderNews();$$('#newsList [data-reveal]').forEach(el=>el.classList.add('is-in'));if(!reduced.matches)$('#newsList').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});});
@@ -1471,7 +1472,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&authEl)closeAuth();
    Real protection is on the server (Supabase Row Level Security, supabase/schema.sql §5):
    only accounts with profiles.role = 'librarian' can write. This code only hides the buttons. */
 const ADM={
-ru:{title:'Панель библиотекаря',staff:'Для сотрудников:',tabPosts:'Разделы',secTitle:'Описание и материалы раздела',secDesc:'Описание раздела (видят все)',secMedia:'Видео и фото раздела — снимите галочку, чтобы скрыть с сайта',secSave:'Сохранить раздел',secSaved:'Раздел сохранён',postsLead:'Записи в разделах «О библиотеке». Выберите раздел и напишите новость — она сразу появится на сайте в этом разделе.',postAdd:'Новая запись',postEdit:'Изменить запись',postTitle:'Заголовок',postText:'Текст',postImage:'Фото — можно выбрать несколько (до 8, каждое до 5 МБ)',postVideo:'Видео файлом (MP4 с телефона или компьютера, до 50 МБ)',postDoc:'Документ PDF (план, положение, гайд — до 50 МБ)',postFiles:'Файлы: фото, видео, PDF, Word, презентации — можно сразу несколько. Сайт сам разберёт, что есть что.',postFilesNote:'Фото — до 5 МБ, видео и документы — до 50 МБ.',postNow:'Уже прикреплено:',postDropDoc:'Убрать документ',postVideoLink:'или ссылка на видео (YouTube или Instagram)',postDropVideo:'Убрать видео',postMedia:n=>`Фото: ${n}`,badVideoLink:'Ссылка на видео должна быть с YouTube или Instagram.',postLink:'Ссылка (необязательно)',postDate:'Дата',postShow:'Показать на сайте',postsEmpty:'В этом разделе пока нет записей.',postDelAsk:'Удалить запись «%s»?',postsFail:'Разделы ещё не подключены: в Supabase нужно запустить supabase/schema.sql (раздел 12).',postSaved:'Запись сохранена',postHidden:'Скрыта',tabIdeas:'Предложения',ideasLead:'Что читатели предлагают через форму «Предложи книгу или идею» на главной странице.',ideasEmpty:'Предложений пока нет.',ideaDone:'Сделано',ideaUndo:'Вернуть',ideaDelAsk:'Удалить это предложение?',ideasFail:'Предложения ещё не подключены: в Supabase нужно запустить supabase/schema.sql (раздел 11).',ideaIsDone:'Сделано',staffBtn:'Панель библиотекаря',staffLead:'Введите код библиотекаря, чтобы открыть панель: журнал выдачи, дневник работы, книги, новости и списки для класса.',staffCode:'Код библиотекаря',staffEnter:'Войти в панель',staffWrong:'Неверный код. Попробуйте ещё раз.',staffBack:'Назад ко входу',staffExit:'Выйти из панели',lead:'Изменения сразу видны всем читателям сайта.',tabBooks:'Книги',tabNews:'Новости',tabLib:'О библиотеке',
+ru:{title:'Панель библиотекаря',staff:'Для сотрудников:',tabPosts:'Выложить',secTitle:'Описание и материалы раздела',secDesc:'Описание раздела (видят все)',secMedia:'Видео и фото раздела — снимите галочку, чтобы скрыть с сайта',secSave:'Сохранить раздел',secSaved:'Раздел сохранён',postsLead:'Записи в разделах «О библиотеке». Выберите раздел и напишите новость — она сразу появится на сайте в этом разделе.',postAdd:'Новая запись',postEdit:'Изменить запись',postTitle:'Заголовок',postText:'Текст',postImage:'Фото — можно выбрать несколько (до 8, каждое до 5 МБ)',postVideo:'Видео файлом (MP4 с телефона или компьютера, до 50 МБ)',postDoc:'Документ PDF (план, положение, гайд — до 50 МБ)',postFiles:'Файлы: фото, видео, PDF, Word, презентации — можно сразу несколько. Сайт сам разберёт, что есть что.',postFilesNote:'Фото — до 5 МБ, видео и документы — до 50 МБ.',postNow:'Уже прикреплено:',postDropDoc:'Убрать документ',postVideoLink:'или ссылка на видео (YouTube или Instagram)',postDropVideo:'Убрать видео',postMedia:n=>`Фото: ${n}`,badVideoLink:'Ссылка на видео должна быть с YouTube или Instagram.',postLink:'Ссылка (необязательно)',postDate:'Дата',postShow:'Показать на сайте',postsEmpty:'В этом разделе пока нет записей.',postDelAsk:'Удалить запись «%s»?',postsFail:'Разделы ещё не подключены: в Supabase нужно запустить supabase/schema.sql (раздел 12).',postSaved:'Запись сохранена',postHidden:'Скрыта',tabIdeas:'Предложения',ideasLead:'Что читатели предлагают через форму «Предложи книгу или идею» на главной странице.',ideasEmpty:'Предложений пока нет.',ideaDone:'Сделано',ideaUndo:'Вернуть',ideaDelAsk:'Удалить это предложение?',ideasFail:'Предложения ещё не подключены: в Supabase нужно запустить supabase/schema.sql (раздел 11).',ideaIsDone:'Сделано',staffBtn:'Панель библиотекаря',staffLead:'Введите код библиотекаря, чтобы открыть панель: журнал выдачи, дневник работы, книги, новости и списки для класса.',staffCode:'Код библиотекаря',staffEnter:'Войти в панель',staffWrong:'Неверный код. Попробуйте ещё раз.',staffBack:'Назад ко входу',staffExit:'Выйти из панели',lead:'Изменения сразу видны всем читателям сайта.',tabBooks:'Книги',tabNews:'Новости',tabLib:'О библиотеке',
   addBook:'Добавить книгу',search:'Найти по названию или автору',fAll:'Все книги',fNew:'Добавленные',fEdited:'Изменённые',fHidden:'Скрытые',
   bNew:'Добавлена',bEdited:'Изменена',bHidden:'Скрыта',edit:'Изменить',hide:'Скрыть',show:'Показать',del:'Удалить',revert:'Вернуть как было',
   newBook:'Новая книга',editBook:'Изменить книгу',fTitle:'Название',fAuthor:'Автор',fSection:'Раздел',fGenre:'Жанр',fLang:'Язык книги',fLevel:'Для кого',
@@ -1490,7 +1491,7 @@ ru:{title:'Панель библиотекаря',staff:'Для сотрудни
   noConfig:'Панель заработает, когда школа подключит Supabase (инструкция — в файле SETUP_LOGIN.md). Сейчас книги и новости меняются в файлах сайта.',
   noUser:'Войдите в аккаунт библиотекаря.',noRole:'У этого аккаунта нет прав библиотекаря. Права выдаёт администратор школы в Supabase: таблица profiles → role = librarian.',
   loadFail:'Не удалось сохранить. Проверьте интернет и права библиотекаря.',panel:'Панель',editOnSite:'Изменить в панели',inRu:'на русском',inKk:'на казахском',inEn:'на английском',optional:'необязательно',count:n=>`${n} ${plural(n,['книга','книги','книг'])}`},
-kk:{title:'Кітапханашы панелі',staff:'Қызметкерлерге:',tabPosts:'Бөлімдер',secTitle:'Бөлімнің сипаттамасы мен материалдары',secDesc:'Бөлім сипаттамасы (барлығы көреді)',secMedia:'Бөлімнің бейне мен суреттері — сайттан жасыру үшін белгіні алыңыз',secSave:'Бөлімді сақтау',secSaved:'Бөлім сақталды',postsLead:'«Кітапхана туралы» бөлімдеріндегі жазбалар. Бөлімді таңдап, жаңалық жазыңыз — ол сайтта сол бөлімде бірден шығады.',postAdd:'Жаңа жазба',postEdit:'Жазбаны өзгерту',postTitle:'Тақырып',postText:'Мәтін',postImage:'Сурет — бірнешеуін таңдауға болады (8-ге дейін, әрқайсысы 5 МБ-қа дейін)',postVideo:'Бейне файл (телефоннан не компьютерден MP4, 50 МБ-қа дейін)',postDoc:'PDF құжат (жоспар, ереже, гайд — 50 МБ-қа дейін)',postFiles:'Файлдар: сурет, бейне, PDF, Word, презентация — бірден бірнешеуін таңдауға болады. Сайт қайсысы не екенін өзі ажыратады.',postFilesNote:'Сурет — 5 МБ-қа дейін, бейне мен құжат — 50 МБ-қа дейін.',postNow:'Тіркелген:',postDropDoc:'Құжатты алып тастау',postVideoLink:'немесе бейне сілтемесі (YouTube не Instagram)',postDropVideo:'Бейнені алып тастау',postMedia:n=>`Сурет: ${n}`,badVideoLink:'Бейне сілтемесі YouTube не Instagram-нан болуы керек.',postLink:'Сілтеме (міндетті емес)',postDate:'Күні',postShow:'Сайтта көрсету',postsEmpty:'Бұл бөлімде әзірге жазба жоқ.',postDelAsk:'«%s» жазбасын өшіру керек пе?',postsFail:'Бөлімдер әлі қосылмаған: Supabase-те supabase/schema.sql іске қосу керек (12-бөлім).',postSaved:'Жазба сақталды',postHidden:'Жасырын',tabIdeas:'Ұсыныстар',ideasLead:'Оқырмандар басты беттегі «Кітап немесе идея ұсын» пішіні арқылы не ұсынады.',ideasEmpty:'Әзірге ұсыныс жоқ.',ideaDone:'Орындалды',ideaUndo:'Қайтару',ideaDelAsk:'Бұл ұсынысты өшіру керек пе?',ideasFail:'Ұсыныстар әлі қосылмаған: Supabase-те supabase/schema.sql іске қосу керек (11-бөлім).',ideaIsDone:'Орындалды',staffBtn:'Кітапханашы панелі',staffLead:'Панельді ашу үшін кітапханашы кодын енгізіңіз: кітап беру журналы, жұмыс күнделігі, кітаптар, жаңалықтар және сынып тізімдері.',staffCode:'Кітапханашы коды',staffEnter:'Панельге кіру',staffWrong:'Код қате. Қайталап көріңіз.',staffBack:'Кіруге оралу',staffExit:'Панельден шығу',lead:'Өзгерістер сайттың барлық оқырманына бірден көрінеді.',tabBooks:'Кітаптар',tabNews:'Жаңалықтар',tabLib:'Кітапхана туралы',
+kk:{title:'Кітапханашы панелі',staff:'Қызметкерлерге:',tabPosts:'Жариялау',secTitle:'Бөлімнің сипаттамасы мен материалдары',secDesc:'Бөлім сипаттамасы (барлығы көреді)',secMedia:'Бөлімнің бейне мен суреттері — сайттан жасыру үшін белгіні алыңыз',secSave:'Бөлімді сақтау',secSaved:'Бөлім сақталды',postsLead:'«Кітапхана туралы» бөлімдеріндегі жазбалар. Бөлімді таңдап, жаңалық жазыңыз — ол сайтта сол бөлімде бірден шығады.',postAdd:'Жаңа жазба',postEdit:'Жазбаны өзгерту',postTitle:'Тақырып',postText:'Мәтін',postImage:'Сурет — бірнешеуін таңдауға болады (8-ге дейін, әрқайсысы 5 МБ-қа дейін)',postVideo:'Бейне файл (телефоннан не компьютерден MP4, 50 МБ-қа дейін)',postDoc:'PDF құжат (жоспар, ереже, гайд — 50 МБ-қа дейін)',postFiles:'Файлдар: сурет, бейне, PDF, Word, презентация — бірден бірнешеуін таңдауға болады. Сайт қайсысы не екенін өзі ажыратады.',postFilesNote:'Сурет — 5 МБ-қа дейін, бейне мен құжат — 50 МБ-қа дейін.',postNow:'Тіркелген:',postDropDoc:'Құжатты алып тастау',postVideoLink:'немесе бейне сілтемесі (YouTube не Instagram)',postDropVideo:'Бейнені алып тастау',postMedia:n=>`Сурет: ${n}`,badVideoLink:'Бейне сілтемесі YouTube не Instagram-нан болуы керек.',postLink:'Сілтеме (міндетті емес)',postDate:'Күні',postShow:'Сайтта көрсету',postsEmpty:'Бұл бөлімде әзірге жазба жоқ.',postDelAsk:'«%s» жазбасын өшіру керек пе?',postsFail:'Бөлімдер әлі қосылмаған: Supabase-те supabase/schema.sql іске қосу керек (12-бөлім).',postSaved:'Жазба сақталды',postHidden:'Жасырын',tabIdeas:'Ұсыныстар',ideasLead:'Оқырмандар басты беттегі «Кітап немесе идея ұсын» пішіні арқылы не ұсынады.',ideasEmpty:'Әзірге ұсыныс жоқ.',ideaDone:'Орындалды',ideaUndo:'Қайтару',ideaDelAsk:'Бұл ұсынысты өшіру керек пе?',ideasFail:'Ұсыныстар әлі қосылмаған: Supabase-те supabase/schema.sql іске қосу керек (11-бөлім).',ideaIsDone:'Орындалды',staffBtn:'Кітапханашы панелі',staffLead:'Панельді ашу үшін кітапханашы кодын енгізіңіз: кітап беру журналы, жұмыс күнделігі, кітаптар, жаңалықтар және сынып тізімдері.',staffCode:'Кітапханашы коды',staffEnter:'Панельге кіру',staffWrong:'Код қате. Қайталап көріңіз.',staffBack:'Кіруге оралу',staffExit:'Панельден шығу',lead:'Өзгерістер сайттың барлық оқырманына бірден көрінеді.',tabBooks:'Кітаптар',tabNews:'Жаңалықтар',tabLib:'Кітапхана туралы',
   addBook:'Кітап қосу',search:'Атауы не авторы бойынша іздеу',fAll:'Барлық кітап',fNew:'Қосылғандар',fEdited:'Өзгертілгендер',fHidden:'Жасырылғандар',
   bNew:'Қосылған',bEdited:'Өзгертілген',bHidden:'Жасырылған',edit:'Өзгерту',hide:'Жасыру',show:'Көрсету',del:'Жою',revert:'Бастапқы күйге қайтару',
   newBook:'Жаңа кітап',editBook:'Кітапты өзгерту',fTitle:'Атауы',fAuthor:'Авторы',fSection:'Бөлім',fGenre:'Жанр',fLang:'Кітап тілі',fLevel:'Кімге арналған',
@@ -1509,7 +1510,7 @@ kk:{title:'Кітапханашы панелі',staff:'Қызметкерлер�
   noConfig:'Панель мектеп Supabase-ті қосқанда жұмыс істейді (нұсқаулық — SETUP_LOGIN.md файлында). Әзірге кітаптар мен жаңалықтар сайт файлдарында өзгертіледі.',
   noUser:'Кітапханашы аккаунтына кіріңіз.',noRole:'Бұл аккаунтта кітапханашы құқығы жоқ. Құқықты мектеп әкімшісі Supabase-те береді: profiles кестесі → role = librarian.',
   loadFail:'Сақтау мүмкін болмады. Интернетті және кітапханашы құқығын тексеріңіз.',panel:'Панель',editOnSite:'Панельде өзгерту',inRu:'орысша',inKk:'қазақша',inEn:'ағылшынша',optional:'міндетті емес',count:n=>`${n} кітап`},
-en:{title:'Librarian panel',staff:'For staff:',tabPosts:'Sections',secTitle:'Section description and media',secDesc:'Section description (everyone sees it)',secMedia:'Section videos and photos — untick to hide from the site',secSave:'Save section',secSaved:'Section saved',postsLead:'Posts in the «About the library» sections. Pick a section and write news — it appears on the site in that section right away.',postAdd:'New post',postEdit:'Edit post',postTitle:'Title',postText:'Text',postImage:'Photos — you can pick several (up to 8, each up to 5 MB)',postVideo:'Video file (MP4 from a phone or computer, up to 50 MB)',postDoc:'PDF document (plan, rules, guide — up to 50 MB)',postFiles:'Files: photos, videos, PDF, Word, slides — several at once. The site sorts them out by itself.',postFilesNote:'Photos up to 5 MB, videos and documents up to 50 MB.',postNow:'Attached:',postDropDoc:'Remove document',postVideoLink:'or a video link (YouTube or Instagram)',postDropVideo:'Remove video',postMedia:n=>`Photos: ${n}`,badVideoLink:'The video link must be from YouTube or Instagram.',postLink:'Link (optional)',postDate:'Date',postShow:'Show on the site',postsEmpty:'No posts in this section yet.',postDelAsk:'Delete the post «%s»?',postsFail:'Sections are not connected yet: run supabase/schema.sql in Supabase (section 12).',postSaved:'Post saved',postHidden:'Hidden',tabIdeas:'Suggestions',ideasLead:'What readers suggest through the «Suggest a book or idea» form on the home page.',ideasEmpty:'No suggestions yet.',ideaDone:'Done',ideaUndo:'Undo',ideaDelAsk:'Delete this suggestion?',ideasFail:'Suggestions are not connected yet: run supabase/schema.sql in Supabase (section 11).',ideaIsDone:'Done',staffBtn:'Librarian panel',staffLead:'Enter the librarian code to open the panel: loans journal, work diary, books, news and class lists.',staffCode:'Librarian code',staffEnter:'Open the panel',staffWrong:'Wrong code. Please try again.',staffBack:'Back to sign in',staffExit:'Leave the panel',lead:'Changes are visible to every reader of the site right away.',tabBooks:'Books',tabNews:'News',tabLib:'About the library',
+en:{title:'Librarian panel',staff:'For staff:',tabPosts:'Publish',secTitle:'Section description and media',secDesc:'Section description (everyone sees it)',secMedia:'Section videos and photos — untick to hide from the site',secSave:'Save section',secSaved:'Section saved',postsLead:'Posts in the «About the library» sections. Pick a section and write news — it appears on the site in that section right away.',postAdd:'New post',postEdit:'Edit post',postTitle:'Title',postText:'Text',postImage:'Photos — you can pick several (up to 8, each up to 5 MB)',postVideo:'Video file (MP4 from a phone or computer, up to 50 MB)',postDoc:'PDF document (plan, rules, guide — up to 50 MB)',postFiles:'Files: photos, videos, PDF, Word, slides — several at once. The site sorts them out by itself.',postFilesNote:'Photos up to 5 MB, videos and documents up to 50 MB.',postNow:'Attached:',postDropDoc:'Remove document',postVideoLink:'or a video link (YouTube or Instagram)',postDropVideo:'Remove video',postMedia:n=>`Photos: ${n}`,badVideoLink:'The video link must be from YouTube or Instagram.',postLink:'Link (optional)',postDate:'Date',postShow:'Show on the site',postsEmpty:'No posts in this section yet.',postDelAsk:'Delete the post «%s»?',postsFail:'Sections are not connected yet: run supabase/schema.sql in Supabase (section 12).',postSaved:'Post saved',postHidden:'Hidden',tabIdeas:'Suggestions',ideasLead:'What readers suggest through the «Suggest a book or idea» form on the home page.',ideasEmpty:'No suggestions yet.',ideaDone:'Done',ideaUndo:'Undo',ideaDelAsk:'Delete this suggestion?',ideasFail:'Suggestions are not connected yet: run supabase/schema.sql in Supabase (section 11).',ideaIsDone:'Done',staffBtn:'Librarian panel',staffLead:'Enter the librarian code to open the panel: loans journal, work diary, books, news and class lists.',staffCode:'Librarian code',staffEnter:'Open the panel',staffWrong:'Wrong code. Please try again.',staffBack:'Back to sign in',staffExit:'Leave the panel',lead:'Changes are visible to every reader of the site right away.',tabBooks:'Books',tabNews:'News',tabLib:'About the library',
   addBook:'Add a book',search:'Find by title or author',fAll:'All books',fNew:'Added',fEdited:'Edited',fHidden:'Hidden',
   bNew:'Added',bEdited:'Edited',bHidden:'Hidden',edit:'Edit',hide:'Hide',show:'Show',del:'Delete',revert:'Restore original',
   newBook:'New book',editBook:'Edit book',fTitle:'Title',fAuthor:'Author',fSection:'Section',fGenre:'Genre',fLang:'Book language',fLevel:'Who it is for',
@@ -1579,7 +1580,7 @@ const Lib={books:[],news:[],settings:null,posts:[],branchCfg:{},
     hidden.forEach(id=>{delete byId[id];});
     this.hiddenIds=hidden;this.added=added;
     const isPic=u=>/\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(u||'');
-    const news=this.news.map(n=>({id:n.id,type:n.type,date:n.date,title:n.title,text:n.text||{},image:isPic(n.image_url)?n.image_url:undefined,file:n.image_url&&!isPic(n.image_url)?n.image_url:undefined,link:n.link||undefined,published:n.published}));
+    const news=this.news.map(n=>({id:n.id,type:n.type,date:n.date,title:n.title,text:n.text||{},media:n.text?._m,updated_at:n.updated_at,image:isPic(n.image_url)?n.image_url:undefined,file:n.image_url&&!isPic(n.image_url)?n.image_url:undefined,link:n.link||undefined,published:n.published}));
     META.news=news.filter(n=>n.published).length?news.filter(n=>n.published):BASE.news;
     META.library={...BASE.library,...(this.settings||{})};
   }
@@ -1590,7 +1591,7 @@ function refreshAll(){
   $$('[data-reveal]').forEach(el=>el.classList.add('is-in'));
 }
 const isLibrarian=()=>!!(Account.user&&Account.profile?.role==='librarian');
-const admTabsHTML=cur=>`<nav class="adm-tabs">${[['loans',ln('tab'),'#/admin/loans'],['diary',dy('tab'),'#/admin/diary'],['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['posts',a('tabPosts'),'#/admin/posts'],['ideas',a('tabIdeas'),'#/admin/ideas'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']].map(([k,l,h])=>`<a href="${h}" class="${k===cur?'is-on':''}" ${k===cur?'aria-current="page"':''}>${k==='loans'?icon('book'):k==='diary'?icon('clock'):''}${esc(l)}</a>`).join('')}</nav>`;
+const admTabsHTML=cur=>`<nav class="adm-tabs">${[['posts',a('tabPosts'),'#/admin/posts'],['loans',ln('tab'),'#/admin/loans'],['diary',dy('tab'),'#/admin/diary'],['books',a('tabBooks'),'#/admin'],['news',a('tabNews'),'#/admin/news'],['ideas',a('tabIdeas'),'#/admin/ideas'],['library',a('tabLib'),'#/admin/library'],['classes',c('title'),'#/teacher']].map(([k,l,h])=>`<a href="${h}" class="${k===cur?'is-on':''}" ${k===cur?'aria-current="page"':''}>${k==='posts'?icon('plus'):k==='loans'?icon('book'):k==='diary'?icon('clock'):''}${esc(l)}</a>`).join('')}</nav>`;
 
 /* ---------- uploads ---------- */
 async function libUpload(file,folder,maxMB){
@@ -1722,11 +1723,11 @@ function renderBookForm(id){
 }
 function admNews(body){
   const list=Lib.news;
-  body.innerHTML=`<div class="adm-bar"><span></span><a class="btn btn-primary" href="#/admin/newsitem">${icon('plus')}<span>${a('addNews')}</span></a></div>
+  body.innerHTML=`<div class="adm-bar"><span></span><a class="btn btn-primary" href="#/admin/posts?branch=news">${icon('plus')}<span>${a('addNews')}</span></a></div>
     ${list.length?'':`<p class="adm-note">${a('newsDemo')}</p>`}
     <ul class="adm-list">${list.length?list.map(n=>`<li class="adm-row${n.published?'':' is-hidden'}"><span class="adm-date">${esc(fmtDate(n.date,{day:'numeric',month:'short',year:'numeric'}))}</span>
       <span class="adm-main"><b>${esc(L(n.title))}</b><small>${esc(t('news_'+n.type))}${n.published?'':' · '+a('draft')}</small></span>
-      <span class="adm-actions"><a class="btn btn-quiet btn-sm" href="#/admin/newsitem?id=${n.id}">${a('edit')}</a><button type="button" class="btn btn-quiet btn-sm is-danger" data-del-news="${n.id}">${a('del')}</button></span></li>`).join(''):`<li class="adm-empty">${a('newsEmpty')}</li>`}</ul>`;
+      <span class="adm-actions"><a class="btn btn-quiet btn-sm" href="${newsLangs(n).length>1?`#/admin/newsitem?id=${n.id}`:`#/admin/posts?branch=news&edit=${n.id}`}">${a('edit')}</a><button type="button" class="btn btn-quiet btn-sm is-danger" data-del-news="${n.id}">${a('del')}</button></span></li>`).join(''):`<li class="adm-empty">${a('newsEmpty')}</li>`}</ul>`;
   body.addEventListener('click',async e=>{const btn=e.target.closest('[data-del-news]');if(!btn)return;const n=Lib.news.find(x=>x.id===btn.dataset.delNews);if(!n||!confirm(a('confirmDelNews').replace('%s',L(n.title))))return;
     const res=await Account.sb.from('lib_news').delete().eq('id',n.id);if(res.error){toast(a('loadFail'));return;}await Lib.load();toast(a('deleted'));});
 }
@@ -1754,7 +1755,7 @@ function renderNewsForm(id){
       let image=f.get('image_remove')?null:(n.image_url||null);const img=f.get('image');
       if(img&&img.size){msg.textContent=a('uploading');image=await libUpload(img,'news',5);}
       msg.textContent=a('saving');
-      const row={type:f.get('type'),date:f.get('date')||todayKey(),title,text:pick('text'),image_url:image,link:link||null,published:!!f.get('published'),updated_at:new Date().toISOString()};
+      const row={type:f.get('type'),date:f.get('date')||todayKey(),title,text:{...pick('text'),...(n.text?._m?{_m:n.text._m}:{})},image_url:image,link:link||null,published:!!f.get('published'),updated_at:new Date().toISOString()};
       const res=n.id?await Account.sb.from('lib_news').update(row).eq('id',n.id):await Account.sb.from('lib_news').insert(row);
       if(res.error)throw res.error;
       await Lib.load();toast(a('saved'));location.hash='#/admin/news';
@@ -2336,79 +2337,230 @@ async function dySubmit(e,body){
   Diary.rows.push(row);toast(dy('saved'));dyDraw(body);
 }
 
-/* ---------- «Разделы»: news the librarian writes into the «О библиотеке» sections.
-   Stored in lib_settings, key 'posts' ({items:[...]}): readable by everyone, writable only by the librarian. ---------- */
-async function savePosts(rows){const res=await Account.sb.from('lib_settings').upsert({key:'posts',value:{items:rows},updated_at:new Date().toISOString()});if(res.error)throw res.error;}
-let postBranch='school',postEditId='';
+/* ---------- «Выложить»: one simple screen for everything the librarian publishes.
+   1) where (news or a section of «О библиотеке») → 2) what (photo, video, file, link or just text) → 3) a title, then «Опубликовать».
+   Section posts live in lib_settings, key 'posts' ({items:[...]}): readable by everyone, writable only by the librarian.
+   News go to lib_news; their extra photos, videos, files and links are kept in text._m. ---------- */
+const PW={
+ru:{lead:'Здесь можно выложить на сайт что угодно. Просто идите по шагам:',how:'Как это работает',
+  h1:'Выберите, куда',h2:'Выберите, что',h3:'Напишите заголовок',h4:'Нажмите «Опубликовать»',
+  s1:'Куда выложить?',s2:'Что хотите выложить?',s2sub:'Выберите одно или несколько. Например, и фото, и файл.',s3:'Подпишите',
+  news:'Новости',newsSub:'на главной странице',secSub:'раздел',
+  photo:'Фото',photoSub:'одно или сразу несколько',video:'Видео',videoSub:'с телефона или компьютера, до 50 МБ',file:'Файл',fileSub:'PDF, Word, презентация, Excel',link:'Ссылка',linkSub:'YouTube, Instagram, TikTok, любой сайт',text:'Только текст',textSub:'объявление без фото',
+  drop:'Файлы можно просто перетащить сюда мышкой.',linkPh:'Вставьте ссылку сюда',linkAdd:'Добавить',linkBad:'Это не похоже на ссылку. Скопируйте адрес целиком, он начинается с https://',
+  linkHere:'откроется прямо на сайте',linkBtn:'будет кнопкой «Открыть»',added:'Добавлено:',remove:'Убрать',
+  title:'Заголовок',must:'обязательно',opt:'не обязательно',titlePh:'Например: Мақал-мәтелдер сайысы',body:'Текст',bodyPh:'Можно оставить пустым. Или напишите пару слов: что, где, когда.',
+  more:'Дата и другие настройки (можно не трогать)',date:'Дата',type:'Рубрика новости',hide:'Пока не показывать на сайте (черновик)',
+  publish:'Опубликовать',save:'Сохранить изменения',cancel:'Отменить изменения',
+  needDest:'Сначала выберите, куда выложить (шаг 1).',needTitle:'Остался заголовок: напишите его в шаге 3.',ready:'Всё готово, можно публиковать.',
+  up:(i,n)=>`Загружаем ${i} из ${n}…`,saving:'Сохраняем…',stay:'Не закрывайте страницу, пока идёт загрузка.',
+  doneT:'Готово! Уже на сайте',doneDraft:'Сохранено как черновик',see:'Посмотреть на сайте',again:'Выложить ещё',
+  editing:t=>`Вы меняете запись «${t}»`,already:d=>`Уже выложено: ${d}`,pickDest:'Выберите раздел в шаге 1, и здесь появится то, что в нём уже выложено.',
+  bigVideo:'Видео больше 50 МБ, сайт его не примет. Выложите его на YouTube и вставьте сюда ссылку.',bigFile:'Файл больше 50 МБ. Уменьшите его или вставьте ссылку на Google Диск.',badPhoto:'Это фото не открывается. Сохраните его как JPG и попробуйте ещё раз.',maxPhoto:'Можно не больше 8 фото в одной записи.',
+  net:'Не получилось: похоже, пропал интернет. Ничего не потеряно, нажмите кнопку ещё раз.',fail:'Не получилось сохранить. Ничего не потеряно, нажмите кнопку ещё раз.',draft:'Черновик',langs:'Эта новость на нескольких языках, открываем полную форму.'},
+kk:{lead:'Мұнда сайтқа кез келген нәрсені жариялауға болады. Қадамдармен жүріңіз:',how:'Бұл қалай жұмыс істейді',
+  h1:'Қайда екенін таңдаңыз',h2:'Не екенін таңдаңыз',h3:'Тақырыбын жазыңыз',h4:'«Жариялау» батырмасын басыңыз',
+  s1:'Қайда жариялаймыз?',s2:'Не жариялағыңыз келеді?',s2sub:'Біреуін немесе бірнешеуін таңдаңыз. Мысалы, сурет те, файл да.',s3:'Тақырып жазыңыз',
+  news:'Жаңалықтар',newsSub:'басты бетте',secSub:'бөлім',
+  photo:'Сурет',photoSub:'біреу немесе бірден бірнешеу',video:'Бейне',videoSub:'телефоннан не компьютерден, 50 МБ-қа дейін',file:'Файл',fileSub:'PDF, Word, презентация, Excel',link:'Сілтеме',linkSub:'YouTube, Instagram, TikTok, кез келген сайт',text:'Тек мәтін',textSub:'суретсіз хабарландыру',
+  drop:'Файлдарды тінтуірмен осында сүйреп әкелуге де болады.',linkPh:'Сілтемені осында қойыңыз',linkAdd:'Қосу',linkBad:'Бұл сілтемеге ұқсамайды. Мекенжайды толық көшіріңіз, ол https:// деп басталады',
+  linkHere:'сайттың өзінде ашылады',linkBtn:'«Ашу» батырмасы болады',added:'Қосылды:',remove:'Алып тастау',
+  title:'Тақырып',must:'міндетті',opt:'міндетті емес',titlePh:'Мысалы: Мақал-мәтелдер сайысы',body:'Мәтін',bodyPh:'Бос қалдыруға болады. Немесе бірнеше сөз жазыңыз: не, қайда, қашан.',
+  more:'Күні және басқа баптаулар (тимесеңіз де болады)',date:'Күні',type:'Жаңалық айдары',hide:'Әзірге сайтта көрсетпеу (жоба)',
+  publish:'Жариялау',save:'Өзгерістерді сақтау',cancel:'Өзгерістерден бас тарту',
+  needDest:'Алдымен қайда жариялайтыныңызды таңдаңыз (1-қадам).',needTitle:'Тақырып қалды: оны 3-қадамда жазыңыз.',ready:'Бәрі дайын, жариялауға болады.',
+  up:(i,n)=>`Жүктелуде: ${i} / ${n}…`,saving:'Сақталуда…',stay:'Жүктеліп біткенше бетті жаппаңыз.',
+  doneT:'Дайын! Сайтта шықты',doneDraft:'Жоба ретінде сақталды',see:'Сайттан көру',again:'Тағы жариялау',
+  editing:t=>`Сіз «${t}» жазбасын өзгертіп жатырсыз`,already:d=>`Жарияланғандар: ${d}`,pickDest:'1-қадамда бөлімді таңдаңыз, сонда жарияланғандары осында шығады.',
+  bigVideo:'Бейне 50 МБ-тан үлкен, сайт қабылдамайды. Оны YouTube-ке салып, сілтемесін осында қойыңыз.',bigFile:'Файл 50 МБ-тан үлкен. Кішірейтіңіз немесе Google Диск сілтемесін қойыңыз.',badPhoto:'Бұл сурет ашылмайды. Оны JPG етіп сақтап, қайталап көріңіз.',maxPhoto:'Бір жазбада 8 суреттен артық болмайды.',
+  net:'Болмады: интернет үзілген сияқты. Ештеңе жоғалған жоқ, батырманы қайта басыңыз.',fail:'Сақталмады. Ештеңе жоғалған жоқ, батырманы қайта басыңыз.',draft:'Жоба',langs:'Бұл жаңалық бірнеше тілде, толық пішінді ашамыз.'},
+en:{lead:'Publish anything on the site. Just follow the steps:',how:'How it works',
+  h1:'Choose where',h2:'Choose what',h3:'Write a title',h4:'Press «Publish»',
+  s1:'Where should it go?',s2:'What do you want to publish?',s2sub:'Pick one or several, for example a photo and a file.',s3:'Add a title',
+  news:'News',newsSub:'on the home page',secSub:'section',
+  photo:'Photo',photoSub:'one or several at once',video:'Video',videoSub:'from a phone or computer, up to 50 MB',file:'File',fileSub:'PDF, Word, slides, Excel',link:'Link',linkSub:'YouTube, Instagram, TikTok, any site',text:'Text only',textSub:'a notice without a photo',
+  drop:'You can also drag files here.',linkPh:'Paste the link here',linkAdd:'Add',linkBad:'This does not look like a link. Copy the whole address, it starts with https://',
+  linkHere:'opens right on the site',linkBtn:'shown as an «Open» button',added:'Added:',remove:'Remove',
+  title:'Title',must:'required',opt:'optional',titlePh:'For example: Proverbs contest',body:'Text',bodyPh:'You can leave this empty. Or write a few words: what, where, when.',
+  more:'Date and other settings (you can skip this)',date:'Date',type:'News category',hide:'Do not show on the site yet (draft)',
+  publish:'Publish',save:'Save changes',cancel:'Discard changes',
+  needDest:'First choose where to publish (step 1).',needTitle:'Only the title is left: write it in step 3.',ready:'Everything is ready to publish.',
+  up:(i,n)=>`Uploading ${i} of ${n}…`,saving:'Saving…',stay:'Keep this page open until the upload finishes.',
+  doneT:'Done! It is on the site',doneDraft:'Saved as a draft',see:'See it on the site',again:'Publish something else',
+  editing:t=>`You are editing «${t}»`,already:d=>`Already published: ${d}`,pickDest:'Choose a section in step 1 to see what is already there.',
+  bigVideo:'The video is over 50 MB, the site cannot take it. Put it on YouTube and paste the link here.',bigFile:'The file is over 50 MB. Make it smaller or paste a Google Drive link.',badPhoto:'This photo cannot be opened. Save it as JPG and try again.',maxPhoto:'No more than 8 photos in one post.',
+  net:'It did not work: the internet seems to be off. Nothing is lost, press the button again.',fail:'Could not save. Nothing is lost, press the button again.',draft:'Draft',langs:'This news item has several languages, opening the full form.'}};
+const pw=(k,...x)=>{const v=(PW[lang]||PW.ru)[k]??PW.ru[k];return typeof v==='function'?v(...x):v;};
+/* change the saved posts on top of the newest server copy, so two devices do not erase each other's posts */
+async function changePosts(fn){
+  const r=await Account.sb.from('lib_settings').select('*').eq('key','posts').maybeSingle();if(r.error)throw r.error;
+  const next=fn((r.data?.value?.items||[]).slice());
+  const res=await Account.sb.from('lib_settings').upsert({key:'posts',value:{items:next},updated_at:new Date().toISOString()});if(res.error)throw res.error;
+  Lib.posts=next.slice();renderAboutTree();return next;
+}
+/* photos of any size: made smaller in the browser, which also removes the shooting place saved inside the photo */
+async function shrinkPhoto(file){
+  if(/gif$/i.test(file.type)&&file.size<5e6)return file;
+  const url=URL.createObjectURL(file);
+  try{
+    const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url;});
+    const k=Math.min(1,2000/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.86));if(!b)throw new Error('photo');
+    return new File([b],'photo.jpg',{type:'image/jpeg'});
+  }finally{URL.revokeObjectURL(url);}
+}
+const pwNew=dest=>({dest:dest||'',id:'',title:'',text:'',date:lnToday(),hidden:false,type:'library',items:[],linkOpen:false,busy:false,done:null,keep:null});
+let pwS=null,pwRoute='';
+addEventListener('beforeunload',e=>{if(pwS?.busy){e.preventDefault();e.returnValue='';}});
+const pwDests=()=>[{id:'news',name:pw('news'),sub:pw('newsSub'),icon:'star'},...AB.map(b=>({id:b.id,name:b.name,sub:lang!=='kk'&&b.sub?.[lang]||pw('secSub'),icon:b.icon}))];
+const pwItemsOf=p=>[...postImages(p).map(url=>({k:'image',url})),...postVideos(p).map(url=>({k:'video',url})),...postDocs(p).map(d=>({k:'doc',url:d.url,name:d.name||''})),...postLinks(p).map(url=>({k:'link',url}))];
+const newsAsPost=n=>{const m=n.text?._m||{};const pic=n.image_url&&fileKind(n.image_url)==='image';return {images:[...(pic?[n.image_url]:[]),...(m.images||[])],videos:m.videos||[],docs:[...(n.image_url&&!pic?[{url:n.image_url,name:''}]:[]),...(m.docs||[])],links:[...(/^https?:/i.test(n.link||'')?[n.link]:[]),...(m.links||[])]};};
+const newsLangs=n=>['ru','kk','en'].filter(l=>String(n.title?.[l]||n.text?.[l]||'').trim());
 async function admPosts(body,params){
-  if(params?.get('branch'))postBranch=params.get('branch');postEditId=params?.get('edit')||'';const focusSec=params?.get('focus')==='section';
+  const key=location.hash;
+  if(!pwS||pwRoute!==key||pwS.done){if(!(pwS?.busy)){const b=params?.get('branch')||'';pwS=pwNew(pwDests().some(d=>d.id===b)?b:'');pwRoute=key;pwS.wantId=params?.get('edit')||'';}}
+  const focusSec=params?.get('focus')==='section';
   body.innerHTML=`<p class="adm-count">…</p>`;
-  const r=await Account.sb.from('lib_settings').select('*').eq('key','posts').maybeSingle();
-  if(r.error){console.warn('posts',r.error);body.innerHTML=`<p class="ln-note">${esc(ln('fail'))}</p>`;return;}
-  let rows=(r.data?.value?.items||[]).slice();
-  if(!AB.some(b=>b.id===postBranch))postBranch=AB[0]?.id||'school';
-  const sync=()=>{Lib.posts=rows.slice();renderAboutTree();};
+  const [pr,nr]=await Promise.all([Account.sb.from('lib_settings').select('*').eq('key','posts').maybeSingle(),Account.sb.from('lib_news').select('*').order('date',{ascending:false})]);
+  if(pr.error||nr.error){console.warn('posts',pr.error||nr.error);body.innerHTML=`<p class="ln-note">${esc(pw('net'))}</p>`;return;}
+  let posts=(pr.data?.value?.items||[]).slice(),news=nr.data||[];
+  const S=pwS,destName=()=>pwDests().find(d=>d.id===S.dest)?.name||'';
+
+  const startEdit=(dest,id)=>{
+    const p=dest==='news'?news.find(n=>n.id===id):posts.find(x=>x.id===id);if(!p)return false;
+    if(dest==='news'&&newsLangs(p).length>1){toast(pw('langs'));location.hash='#/admin/newsitem?id='+id;return false;}
+    const l=dest==='news'?(newsLangs(p)[0]||'kk'):null;
+    Object.assign(S,pwNew(dest),{id,keep:p,date:p.date,hidden:p.published===false,title:l?p.title?.[l]||'':p.title||'',text:l?p.text?.[l]||'':p.text||'',type:p.type||'library',items:pwItemsOf(l?newsAsPost(p):p)});return true;};
+  if(S.wantId){const id=S.wantId;S.wantId='';startEdit(S.dest,id);}
+
+  const stepOk=()=>({1:!!S.dest,2:S.items.length>0||!!S.title.trim(),3:!!S.title.trim()});
+  const itemHTML=(it,i)=>{const info=it.k==='link'?linkInfo(it.url):null;const src=it.url||it.preview;
+    return `<li class="pw-item is-${it.k}">${it.k==='image'?`<img src="${esc(src)}" alt="">`:it.k==='video'?`<video src="${esc(src)}" muted playsinline preload="metadata"></video>`:`<span class="pw-item-ico">${icon(it.k==='link'?(info?.embed?'play':'external'):'book')}</span>`}
+      <span class="pw-item-t">${it.k==='link'?`<b>${esc(info?.name||it.url)}</b><small class="${info?.embed?'is-here':''}">${esc(pw(info?.embed?'linkHere':'linkBtn'))}</small>`:`<b>${esc(it.name||(it.k==='image'?pw('photo'):it.k==='video'?pw('video'):docLabel(it.url)))}</b>`}</span>
+      <button type="button" class="pw-x" data-pw-rm="${i}" aria-label="${esc(pw('remove'))}" title="${esc(pw('remove'))}">${icon('close')}</button></li>`;};
+  const tile=(k,ic,cls='')=>`<button type="button" class="pw-tile is-${k} ${cls}" data-pw-add="${k}"><span class="pw-tile-ico">${icon(ic)}</span><b>${esc(pw(k))}</b><small>${esc(pw(k+'Sub'))}</small></button>`;
+
+  const paint=()=>{ // everything except the text fields, so typing is never interrupted
+    const ok=stepOk();
+    [1,2,3].forEach(n=>{const c=$(`.pw-step[data-step-n="${n}"]`,body);if(c)c.classList.toggle('is-ok',ok[n]);const h=$(`.pw-how [data-how="${n}"]`,body);if(h)h.classList.toggle('is-ok',ok[n]);});
+    $$('[data-pw-dest]',body).forEach(b=>{const on=b.dataset.pwDest===S.dest;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on));});
+    const box=$('.pw-items',body);if(box)box.innerHTML=S.items.length?`<b>${esc(pw('added'))}</b><ul>${S.items.map(itemHTML).join('')}</ul>`:'';
+    const lr=$('.pw-linkrow',body);if(lr)lr.hidden=!S.linkOpen;
+    const st=$('.pw-status',body);if(st&&!S.busy){st.textContent=!S.dest?pw('needDest'):!S.title.trim()?pw('needTitle'):pw('ready');st.classList.toggle('is-ready',!!S.dest&&!!S.title.trim());st.classList.remove('is-bad');}
+    const ty=$('.pw-type',body);if(ty)ty.hidden=S.dest!=='news';
+    const go=$('[data-pw-go]',body);if(go)go.disabled=S.busy;
+    drawList();
+  };
+  const drawList=()=>{
+    const box=$('.pw-list',body);if(!box)return;if(!S.dest){box.innerHTML=`<p class="ln-empty">${esc(pw('pickDest'))}</p>`;return;}
+    const isN=S.dest==='news';const list=(isN?news:posts.filter(p=>p.branch===S.dest)).slice().sort((x,y)=>(String(y.date).localeCompare(String(x.date))||String(y.updated_at||'').localeCompare(String(x.updated_at||''))));
+    const row=p=>{const q=isN?newsAsPost(p):p;const ttl=isN?L(p.title):p.title,txt=isN?L(p.text):p.text||'';const im=postImages(q)[0];const marks=[postImages(q).length&&'image',postVideos(q).length&&'play',postDocs(q).length&&'book',postLinks(q).length&&'link'].filter(Boolean);
+      return `<li class="adm-row${p.published===false?' is-hidden':''}${p.id===S.id?' is-editing':''}"><span class="pw-thumb">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:icon(marks[0]||'book')}</span><span class="adm-main"><b>${esc(ttl)}</b><small>${esc(lnDate(p.date))} <span class="pw-marks">${marks.map(m=>icon(m)).join('')}</span>${txt?' · '+esc(txt.slice(0,70))+(txt.length>70?'…':''):''}</small>${p.published===false?`<span class="adm-badges"><i class="is-hid">${esc(pw('draft'))}</i></span>`:''}</span><span class="adm-actions"><button type="button" class="btn btn-quiet btn-sm" data-pw-edit="${esc(p.id)}">${esc(a('edit'))}</button><button type="button" class="btn btn-quiet btn-sm is-danger" data-pw-del="${esc(p.id)}">${esc(a('del'))}</button></span></li>`;};
+    const br=AB.find(b=>b.id===S.dest);const all=br?AM.filter(m=>(m.branches||[]).includes(br.id)):[];const hide=new Set(br?branchCfg(br.id).hide||[]:[]);
+    box.innerHTML=`<h2 class="pw-list-h">${esc(pw('already',destName()))}</h2>${list.length?`<ul class="adm-list">${list.map(row).join('')}</ul>`:`<p class="ln-empty">${esc(a('postsEmpty'))}</p>`}
+      ${br?`<details class="pp-sec"${focusSec?' open':''}><summary>${icon('sliders')}<span>${esc(a('secTitle'))} · ${esc(br.name)}</span></summary><form class="ln-form" data-pw-sec>
+        <label>${esc(a('secDesc'))}<textarea name="desc" rows="3" maxlength="600">${esc(branchText(br))}</textarea></label>
+        ${all.length?`<fieldset class="pp-media"><legend>${esc(a('secMedia'))}</legend>${all.map(m=>`<label class="ln-check"><input type="checkbox" name="show" value="${esc(mediaKey(m))}" ${hide.has(mediaKey(m))?'':'checked'}> ${esc(L(m.title))}</label>`).join('')}</fieldset>`:''}
+        <div class="ln-actions"><button class="btn btn-primary btn-sm" type="submit">${icon('check')}<span>${esc(a('secSave'))}</span></button></div></form></details>`:''}`;
+  };
   const draw=()=>{
-    const list=rows.filter(p=>p.branch===postBranch).sort((x,y)=>String(y.date).localeCompare(String(x.date)));
-    const ed=rows.find(p=>p.id===postEditId)||null;const br=AB.find(b=>b.id===postBranch);
-    body.innerHTML=`<p class="ln-lead">${esc(a('postsLead'))}</p>
-      <div class="pp-branches">${AB.map(b=>{const n=rows.filter(p=>p.branch===b.id).length;return `<button type="button" class="ln-class${b.id===postBranch?' is-on':''}" data-pp-branch="${b.id}"><b>${esc(b.name)}</b>${n?`<i>${n}</i>`:''}</button>`;}).join('')}</div>
-      <details class="pp-sec"${focusSec?' open':''}><summary>${icon('sliders')}<span>${esc(a('secTitle'))} · ${esc(br?.name||'')}</span></summary><form class="ln-form" data-pp-sec>
-        <label>${esc(a('secDesc'))}<textarea name="desc" rows="3" maxlength="600">${esc(branchText(br||{}))}</textarea></label>
-        ${(()=>{const all=AM.filter(m=>(m.branches||[]).includes(postBranch));const hide=new Set(branchCfg(postBranch).hide||[]);return all.length?`<fieldset class="pp-media"><legend>${esc(a('secMedia'))}</legend>${all.map(m=>`<label class="ln-check"><input type="checkbox" name="show" value="${esc(mediaKey(m))}" ${hide.has(mediaKey(m))?'':'checked'}> ${esc(L(m.title))}</label>`).join('')}</fieldset>`:'';})()}
-        <div class="ln-actions"><button class="btn btn-primary btn-sm" type="submit">${icon('check')}<span>${esc(a('secSave'))}</span></button></div></form></details>
-      <form class="ln-form is-inline pp-form" data-pp-form>
-        <h3>${esc(ed?a('postEdit'):a('postAdd'))} · ${esc(br?.name||'')}</h3>
-        <div class="ln-row"><label class="is-grow">${esc(a('postTitle'))}<input name="title" maxlength="200" required value="${esc(ed?.title||'')}"></label>
-          <label>${esc(a('postDate'))}<input type="date" name="date" required value="${esc(ed?.date||lnToday())}"></label></div>
-        <label>${esc(a('postText'))}<textarea name="text" rows="5" maxlength="4000">${esc(ed?.text||'')}</textarea></label>
-        <label>${esc(a('postFiles'))}<input type="file" name="files" multiple accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx"><small class="ln-hint">${esc(a('postFilesNote'))}</small></label>
-        ${ed&&(postImages(ed).length||postVideo(ed)||postDocs(ed).length)?`<div class="pp-now"><b>${esc(a('postNow'))}</b><span class="pp-keep-list">${postImages(ed).map(u=>`<span class="pp-keep"><img src="${esc(u)}" alt=""><label class="ln-check"><input type="checkbox" name="dropimg" value="${esc(u)}"> ${esc(a('fRemove'))}</label></span>`).join('')}${postVideo(ed)?`<span class="pp-keep"><video src="${esc(postVideo(ed))}" muted preload="metadata"></video><label class="ln-check"><input type="checkbox" name="dropvideo"> ${esc(a('postDropVideo'))}</label></span>`:''}${postDocs(ed).map(d=>`<span class="pp-keep"><a href="${esc(d.url)}" target="_blank" rel="noopener">${icon('book')} ${esc(d.name||docLabel(d.url))}</a><label class="ln-check"><input type="checkbox" name="dropdoc" value="${esc(d.url)}"> ${esc(a('fRemove'))}</label></span>`).join('')}</span></div>`:''}
-        <div class="ln-row">          <label class="is-grow">${esc(a('postVideoLink'))}<input type="url" name="video_link" maxlength="500" placeholder="https://youtu.be/… / https://www.instagram.com/reel/…" value="${esc(ed?.video_link||'')}"></label></div>
-        <div class="ln-row">
-          <label class="is-grow">${esc(a('postLink'))}<input type="url" name="link" maxlength="500" placeholder="https://" value="${esc(ed?.link||'')}"></label></div>
-        <label class="ln-check"><input type="checkbox" name="published" ${ed?.published===false?'':'checked'}> ${esc(a('postShow'))}</label>
-        <div class="ln-actions"><button class="btn btn-primary" type="submit">${icon('check')}<span>${esc(a('save'))}</span></button>${ed?`<button type="button" class="btn btn-quiet" data-pp-cancel>${esc(a('cancel'))}</button>`:''}</div>
-      </form>
-      ${list.length?`<ul class="adm-list">${list.map(p=>`<li class="adm-row${p.published===false?' is-hidden':''}">${p.image_url?`<span class="adm-cover"><img src="${esc(p.image_url)}" alt="" class="pp-thumb"></span>`:''}<span class="adm-main"><b>${esc(p.title)}</b><small>${esc(lnDate(p.date))}${postImages(p).length>1?' · '+esc(a('postMedia',postImages(p).length)):''}${p.video_url||p.video_link?' · ▶':''}${p.text?' · '+esc(p.text.slice(0,90))+(p.text.length>90?'…':''):''}</small>${p.published===false?`<span class="adm-badges"><i class="is-hid">${esc(a('postHidden'))}</i></span>`:''}</span><span class="adm-actions"><button type="button" class="btn btn-quiet btn-sm" data-pp-edit="${p.id}">${esc(a('edit'))}</button><button type="button" class="btn btn-quiet btn-sm is-danger" data-pp-del="${p.id}">${esc(a('del'))}</button></span></li>`).join('')}</ul>`:`<p class="ln-empty">${esc(a('postsEmpty'))}</p>`}`;
+    if(S.done){body.innerHTML=`<div class="pw pw-done"><span class="pw-done-ico">${icon('check')}</span><h2>${esc(pw(S.done.draft?'doneDraft':'doneT'))}</h2><p>«${esc(S.done.title)}» · ${esc(S.done.where)}</p><div class="pw-done-act"><button type="button" class="btn btn-primary" data-pw-again>${icon('plus')}<span>${esc(pw('again'))}</span></button>${S.done.draft?'':`<button type="button" class="btn btn-quiet" data-pw-see>${icon('arrow')}<span>${esc(pw('see'))}</span></button>`}</div></div><div class="pw-list"></div>`;drawList();return;}
+    body.innerHTML=`<div class="pw${S.id?' is-edit':''}">
+      <div class="pw-how" aria-label="${esc(pw('how'))}"><p>${esc(pw('lead'))}</p><ol>${[1,2,3,4].map(n=>`<li data-how="${n}"><i>${n}</i><span>${esc(pw('h'+n))}</span></li>`).join('')}</ol></div>
+      ${S.id?`<div class="pw-editing"><span>${icon('sliders')}${esc(pw('editing',S.title))}</span><button type="button" class="btn btn-quiet btn-sm" data-pw-cancel>${esc(pw('cancel'))}</button></div>`:''}
+      <section class="pw-step" data-step-n="1"${S.id?' hidden':''}><h2><i>1</i>${esc(pw('s1'))}</h2><div class="pw-dests">${pwDests().map(d=>`<button type="button" class="pw-dest is-${d.id}" data-pw-dest="${d.id}"><span class="pw-dest-ico">${icon(d.icon)}</span><span><b>${esc(d.name)}</b><small>${esc(d.sub)}</small></span></button>`).join('')}</div></section>
+      <section class="pw-step" data-step-n="2" data-pw-drop><h2><i>2</i>${esc(pw('s2'))}</h2><p class="pw-sub">${esc(pw('s2sub'))}</p>
+        <div class="pw-tiles">${tile('photo','image')}${tile('video','play')}${tile('file','book')}${tile('link','link')}${tile('text','menu')}</div>
+        <input type="file" hidden data-pw-file="photo" accept="image/*" multiple><input type="file" hidden data-pw-file="video" accept="video/*"><input type="file" hidden data-pw-file="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,application/pdf" multiple>
+        <div class="pw-linkrow" hidden><input type="text" inputmode="url" class="pw-in" data-pw-link placeholder="${esc(pw('linkPh'))}" aria-label="${esc(pw('linkPh'))}" autocomplete="off"><button type="button" class="btn btn-primary" data-pw-linkadd>${icon('plus')}<span>${esc(pw('linkAdd'))}</span></button></div>
+        <div class="pw-items" aria-live="polite"></div><p class="pw-drop-note">${esc(pw('drop'))}</p></section>
+      <section class="pw-step" data-step-n="3"><h2><i>3</i>${esc(pw('s3'))}</h2>
+        <label class="pw-field"><span>${esc(pw('title'))} <em class="is-must">${esc(pw('must'))}</em></span><input class="pw-in" data-pw-f="title" maxlength="200" placeholder="${esc(pw('titlePh'))}" value="${esc(S.title)}" autocomplete="off"></label>
+        <label class="pw-field"><span>${esc(pw('body'))} <em>${esc(pw('opt'))}</em></span><textarea class="pw-in" data-pw-f="text" rows="4" maxlength="4000" placeholder="${esc(pw('bodyPh'))}">${esc(S.text)}</textarea></label>
+        <details class="pw-more"><summary>${esc(pw('more'))}</summary><div class="pw-more-in"><label class="pw-field"><span>${esc(pw('date'))}</span><input class="pw-in" type="date" data-pw-f="date" value="${esc(S.date)}"></label><label class="pw-field pw-type"><span>${esc(pw('type'))}</span><select class="pw-in" data-pw-f="type">${NEWS_TYPES.map(x=>`<option value="${x}"${x===S.type?' selected':''}>${esc(t('news_'+x))}</option>`).join('')}</select></label><label class="ln-check"><input type="checkbox" data-pw-f="hidden" ${S.hidden?'checked':''}> ${esc(pw('hide'))}</label></div></details></section>
+      <div class="pw-go"><button type="button" class="btn btn-primary pw-go-btn" data-pw-go>${icon('check')}<span>${esc(pw(S.id?'save':'publish'))}</span></button><p class="pw-status" role="status" aria-live="polite"></p></div></div>
+      <div class="pw-list"></div>`;
+    paint();
+    if(focusSec)$('.pp-sec',body)?.scrollIntoView({block:'center'});
+  };
+  const bad=(m,step)=>{const st=$('.pw-status',body);if(st){st.textContent=m;st.classList.add('is-bad');st.classList.remove('is-ready');}toast(m);
+    const c=step&&$(`.pw-step[data-step-n="${step}"]`,body);if(c){c.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'center'});c.classList.remove('is-nudge');void c.offsetWidth;c.classList.add('is-nudge');}};
+  const addFiles=files=>{let msg='';
+    for(const f of files){const k=fileKind(f.name,f.type);
+      if(k==='image'&&S.items.filter(i=>i.k==='image').length>=8){msg=pw('maxPhoto');continue;}
+      if(k==='video'&&f.size>50*1048576){msg=pw('bigVideo');S.linkOpen=true;continue;}
+      if(k==='doc'&&f.size>50*1048576){msg=pw('bigFile');S.linkOpen=true;continue;}
+      const clean=f.name.replace(/\.[a-z0-9]+$/i,'').replace(/_/g,' ').replace(/\s*\(\d+\)\s*$/,'').trim().slice(0,120);
+      S.items.push({k,file:f,name:k==='doc'?clean:'',preview:k==='doc'?'':URL.createObjectURL(f)});
+      if(k==='doc'&&!S.title.trim()&&clean){S.title=clean;const ti=$('[data-pw-f="title"]',body);if(ti)ti.value=clean;}}
+    paint();if(msg)toast(msg);};
+  const addLink=quiet=>{const inp=$('[data-pw-link]',body);const raw=inp?.value.trim();if(!raw)return true;const info=linkInfo(raw);
+    if(!info){if(!quiet)toast(pw('linkBad'));inp.classList.add('is-bad');inp.focus();return false;}
+    inp.classList.remove('is-bad');inp.value='';if(!S.items.some(i=>i.k==='link'&&i.url===info.url))S.items.push({k:'link',url:info.url});paint();return true;};
+  const publish=async()=>{
+    if(S.busy)return;
+    if(!S.dest)return bad(pw('needDest'),1);
+    if(!addLink())return bad(pw('linkBad'),2);
+    if(!S.title.trim()){bad(pw('needTitle'),3);$('[data-pw-f="title"]',body)?.focus({preventScroll:true});return;}
+    S.busy=true;paint();const st=$('.pw-status',body),say=m=>{if(st){st.textContent=m;st.classList.remove('is-bad');}};
+    try{
+      const todo=S.items.filter(i=>i.file);let n=0;
+      for(const it of todo){n++;say(`${pw('up',n,todo.length)} ${pw('stay')}`);
+        if(it.k==='image'){let ph;try{ph=await shrinkPhoto(it.file);}catch{throw new Error('PHOTO');}it.url=await libUpload(ph,'posts',5);}
+        else it.url=await libUpload(it.file,it.k==='video'?'posts-video':'posts-docs',50);
+        delete it.file;} // already uploaded files are not sent again if a later step fails
+      say(pw('saving'));
+      const of=k=>S.items.filter(i=>i.k===k);const images=of('image').map(i=>i.url),videos=of('video').map(i=>i.url),docs=of('doc').map(i=>({url:i.url,name:i.name||''})),links=of('link').map(i=>i.url);
+      const title=S.title.trim().slice(0,200),text=S.text.trim().slice(0,4000),date=S.date||lnToday(),now=new Date().toISOString();
+      if(S.dest==='news'){
+        const old=S.id?S.keep:null;const l=old?(newsLangs(old)[0]||'kk'):/[әғқңөұүһі]/i.test(title+text)?'kk':/[а-яё]/i.test(title+text)?'ru':lang;
+        const m={images:images.slice(1),videos,docs,links};const row={type:S.type,date,title:{[l]:title},text:{...(text?{[l]:text}:{}),_m:m},image_url:images[0]||null,link:/^#/.test(old?.link||'')?old.link:null,published:!S.hidden,updated_at:now};
+        const res=S.id?await Account.sb.from('lib_news').update(row).eq('id',S.id):await Account.sb.from('lib_news').insert(row);if(res.error)throw res.error;
+        const fresh=await Account.sb.from('lib_news').select('*').order('date',{ascending:false});if(!fresh.error){news=fresh.data||[];Lib.news=news;Lib.apply();renderNews();$$('#newsList [data-reveal]').forEach(el=>el.classList.add('is-in'));}
+      }else{
+        const row={branch:S.dest,title,date,text,image_url:images[0]||null,images,videos,video_url:videos[0]||null,video_link:null,link:null,links,docs,doc_url:docs[0]?.url||null,doc_name:docs[0]?.name||null,published:!S.hidden,updated_at:now};
+        if(S.keep?.video_poster&&S.keep.video_url===row.video_url)row.video_poster=S.keep.video_poster;else row.video_poster=null;
+        const id=S.id||(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+        posts=await changePosts(items=>items.some(p=>p.id===id)?items.map(p=>p.id===id?{...p,...row}:p):[...items,{id,...row}]);
+      }
+      const done={title,where:destName(),draft:S.hidden};S.items.forEach(i=>i.preview&&URL.revokeObjectURL(i.preview));
+      Object.assign(S,pwNew(S.dest),{done});draw();$('.pw-done',body)?.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'center'});
+    }catch(err){console.warn('publish',err);S.busy=false;paint();const m=String(err?.message||err);bad(m==='PHOTO'?pw('badPhoto'):/МБ|MB/.test(m)?m:/fetch|network|load failed/i.test(m)?pw('net'):pw('fail'),m==='PHOTO'?2:0);}
   };
   draw();
   body.onclick=async e=>{
-    let x;
-    if((x=e.target.closest('[data-pp-branch]'))){postBranch=x.dataset.ppBranch;postEditId='';return draw();}
-    if(e.target.closest('[data-pp-cancel]')){postEditId='';return draw();}
-    if((x=e.target.closest('[data-pp-edit]'))){postEditId=x.dataset.ppEdit;draw();$('.pp-form',body)?.scrollIntoView({behavior:'smooth',block:'center'});return;}
-    if((x=e.target.closest('[data-pp-del]'))){const p=rows.find(r=>r.id===x.dataset.ppDel);if(!p||!confirm(a('postDelAsk').replace('%s',p.title)))return;
-      const next=rows.filter(r=>r.id!==p.id);try{await savePosts(next);}catch(err){console.warn('post',err);toast(ln('fail'));return;}rows=next;if(postEditId===p.id)postEditId='';sync();draw();toast(a('deleted'));}
+    let x;const g=s=>(x=e.target.closest(s));if(S.busy)return;
+    if(g('[data-pw-dest]')){S.dest=x.dataset.pwDest;return paint();}
+    if(g('[data-pw-add]')){const k=x.dataset.pwAdd;
+      if(k==='link'){S.linkOpen=true;paint();$('[data-pw-link]',body)?.focus();return;}
+      if(k==='text'){const ti=$('[data-pw-f="title"]',body);$('.pw-step[data-step-n="3"]',body).scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'center'});ti?.focus({preventScroll:true});return;}
+      $(`[data-pw-file="${k}"]`,body).click();return;}
+    if(g('[data-pw-linkadd]'))return void addLink();
+    if(g('[data-pw-rm]')){const it=S.items.splice(+x.dataset.pwRm,1)[0];if(it?.preview)URL.revokeObjectURL(it.preview);return paint();}
+    if(g('[data-pw-go]'))return publish();
+    if(g('[data-pw-again]')){S.done=null;draw();body.scrollIntoView({block:'start'});return;}
+    if(g('[data-pw-see]')){if(S.dest==='news')location.hash='#/news';else{aboutBranch=S.dest;renderAboutTree();location.hash='#/about';setTimeout(()=>$('#branchPanes')?.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'start'}),700);}return;}
+    if(g('[data-pw-cancel]')){Object.assign(S,pwNew(S.dest));return draw();}
+    if(g('[data-pw-edit]')){if(startEdit(S.dest,x.dataset.pwEdit)){draw();$('.pw',body).scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'start'});}return;}
+    if(g('[data-pw-del]')){const id=x.dataset.pwDel,isN=S.dest==='news';const p=(isN?news:posts).find(r=>r.id===id);if(!p||!confirm(a('postDelAsk').replace('%s',isN?L(p.title):p.title)))return;
+      try{if(isN){const res=await Account.sb.from('lib_news').delete().eq('id',id);if(res.error)throw res.error;news=news.filter(n=>n.id!==id);Lib.news=news;Lib.apply();renderNews();}
+        else posts=await changePosts(items=>items.filter(r=>r.id!==id));}catch(err){console.warn('post',err);toast(pw('fail'));return;}
+      if(S.id===id){Object.assign(S,pwNew(S.dest));draw();}else drawList();toast(a('deleted'));}
   };
-  body.onsubmit=async e=>{
-    const sf=e.target.closest('[data-pp-sec]');
-    if(sf){e.preventDefault();const fd=new FormData(sf);const br=AB.find(b=>b.id===postBranch);const desc=String(fd.get('desc')||'').trim().slice(0,600);
-      const all=AM.filter(m=>(m.branches||[]).includes(postBranch)).map(mediaKey);const shown=new Set(fd.getAll('show'));
-      const cfg=JSON.parse(JSON.stringify(Lib.branchCfg||{}));cfg[postBranch]={text:desc&&desc!==L(br?.text)?desc:'',hide:all.filter(k=>!shown.has(k))};
-      const res=await Account.sb.from('lib_settings').upsert({key:'branches',value:cfg,updated_at:new Date().toISOString()});if(res.error){console.warn('branches',res.error);toast(ln('fail'));return;}
-      Lib.branchCfg=cfg;renderAboutTree();toast(a('secSaved'));return;}
-    const f=e.target.closest('[data-pp-form]');if(!f)return;e.preventDefault();
-    const fd=new FormData(f),btn=f.querySelector('[type=submit]');
-    const title=String(fd.get('title')||'').trim().slice(0,200);if(!title){toast(a('needTitle'));return;}
-    const link=String(fd.get('link')||'').trim();if(link&&!/^https:\/\//i.test(link)){toast(a('badLink'));return;}
-    btn.disabled=true;
-    try{
-      const ed=rows.find(p=>p.id===postEditId);
-      const vlink=String(fd.get('video_link')||'').trim();if(vlink&&!videoEmbed(vlink)){toast(a('badVideoLink'));btn.disabled=false;return;}
-      const drop=new Set(fd.getAll('dropimg')),dropDocs=new Set(fd.getAll('dropdoc'));
-      let images=postImages(ed).filter(u=>!drop.has(u)),docs=postDocs(ed).filter(d=>!dropDocs.has(d.url)),video_url=fd.get('dropvideo')?null:postVideo(ed);
-      for(const fl of fd.getAll('files').filter(x=>x&&x.size)){const k=fileKind(fl.name,fl.type);toast(a('uploading'));
-        if(k==='image'){if(images.length<8)images.push(await libUpload(fl,'posts',5));}
-        else if(k==='video')video_url=await libUpload(fl,'posts-video',50);
-        else docs.push({url:await libUpload(fl,'posts-docs',50),name:fl.name.replace(/\.[a-z0-9]+$/i,'').slice(0,120)});}
-      const image_url=images[0]||null,doc_url=docs[0]?.url||null,doc_name=docs[0]?.name||null;
-      const row={branch:postBranch,title,date:String(fd.get('date')||lnToday()).slice(0,10),text:String(fd.get('text')||'').trim().slice(0,4000),image_url,images,video_url,video_link:vlink||null,docs,doc_url,doc_name,link:link||null,published:!!fd.get('published'),updated_at:new Date().toISOString()};
-      const next=ed?rows.map(p=>p.id===ed.id?{...p,...row}:p):[...rows,{id:(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)),...row}];
-      await savePosts(next);rows=next;
-      postEditId='';sync();draw();toast(a('postSaved'));
-    }catch(err){console.warn('post',err);toast(String(err?.message||'').includes('МБ')?err.message:ln('fail'));btn.disabled=false;}
-  };
+  body.oninput=e=>{const f=e.target.dataset?.pwF;if(!f)return;S[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(f==='title')paintLight();};
+  const paintLight=()=>{const ok=stepOk();[2,3].forEach(n=>{$(`.pw-step[data-step-n="${n}"]`,body)?.classList.toggle('is-ok',ok[n]);$(`.pw-how [data-how="${n}"]`,body)?.classList.toggle('is-ok',ok[n]);});const st=$('.pw-status',body);if(st){st.textContent=!S.dest?pw('needDest'):!S.title.trim()?pw('needTitle'):pw('ready');st.classList.toggle('is-ready',!!S.dest&&!!S.title.trim());st.classList.remove('is-bad');}};
+  body.onchange=e=>{const i=e.target.closest('[data-pw-file]');if(i){const fs=[...i.files];i.value='';addFiles(fs);}};
+  body.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('[data-pw-link]')){e.preventDefault();addLink();}};
+  body.ondragover=e=>{const z=e.target.closest('[data-pw-drop]');if(z&&[...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();z.classList.add('is-drag');}};
+  body.ondragleave=e=>{const z=e.target.closest('[data-pw-drop]');if(z&&!z.contains(e.relatedTarget))z.classList.remove('is-drag');};
+  body.ondrop=e=>{const z=e.target.closest('[data-pw-drop]');if(!z||!e.dataTransfer?.files?.length)return;e.preventDefault();z.classList.remove('is-drag');if(!S.busy)addFiles([...e.dataTransfer.files]);};
+  body.onsubmit=async e=>{const sf=e.target.closest('[data-pw-sec]');if(!sf)return;e.preventDefault();
+    const fd=new FormData(sf);const br=AB.find(b=>b.id===S.dest);const desc=String(fd.get('desc')||'').trim().slice(0,600);
+    const all=AM.filter(m=>(m.branches||[]).includes(S.dest)).map(mediaKey);const shown=new Set(fd.getAll('show'));
+    const cfg=JSON.parse(JSON.stringify(Lib.branchCfg||{}));cfg[S.dest]={text:desc&&desc!==L(br?.text)?desc:'',hide:all.filter(k=>!shown.has(k))};
+    const res=await Account.sb.from('lib_settings').upsert({key:'branches',value:cfg,updated_at:new Date().toISOString()});if(res.error){console.warn('branches',res.error);toast(pw('fail'));return;}
+    Lib.branchCfg=cfg;renderAboutTree();toast(a('secSaved'));};
 }
 /* ---------- «Предложения»: what readers sent through the idea form (lib_ideas, librarian only) ---------- */
 async function admIdeas(body){
@@ -2632,7 +2784,7 @@ function mediaCard(m,i){
     <figcaption><b>${esc(L(m.title))}</b><a href="${igReelUrl(m.id)}" target="_blank" rel="noopener noreferrer">${t('bmOpenIg')}${icon('external')}</a></figcaption></figure>`;
 }
 /* posts the librarian writes into each section (lib_settings key 'posts', panel tab «Разделы») */
-const branchPosts=id=>(Lib.posts||[]).filter(p=>p.branch===id&&p.published!==false).sort((x,y)=>String(y.date).localeCompare(String(x.date)));
+const branchPosts=id=>(Lib.posts||[]).filter(p=>p.branch===id&&p.published!==false).sort((x,y)=>(String(y.date).localeCompare(String(x.date))||String(y.updated_at||'').localeCompare(String(x.updated_at||''))));
 const mediaKey=m=>m.id||m.src;
 const branchCfg=id=>(Lib.branchCfg||{})[id]||{};
 const branchMedia=id=>{const hide=new Set(branchCfg(id).hide||[]);return AM.filter(m=>(m.branches||[]).includes(id)&&!hide.has(mediaKey(m)));};
@@ -2642,13 +2794,29 @@ function postDocs(p){if(!p)return [];const d=Array.isArray(p.docs)?p.docs.slice(
 const postVideo=p=>p&&p.video_url&&fileKind(p.video_url)==='video'?p.video_url:null;
 const docLabel=u=>{const e=(String(u||'').split('?')[0].split('.').pop()||'').toLowerCase();const k={pdf:'PDF',doc:'Word',docx:'Word',ppt:'PowerPoint',pptx:'PowerPoint',xls:'Excel',xlsx:'Excel'}[e];return t('bpDoc').replace('(PDF)',k?`(${k})`:'').trim();};
 function postImages(p){if(!p)return [];return (Array.isArray(p.images)&&p.images.length?p.images:(p.image_url?[p.image_url]:[])).filter(Boolean);}
-function videoEmbed(u){u=String(u||'');let m=u.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,20})/i);if(m)return `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1`;
-  m=u.match(/^https:\/\/(?:www\.)?instagram\.com\/(?:reel|reels|p)\/([\w-]{5,30})/i);if(m)return `https://www.instagram.com/reel/${m[1]}/embed/`;return null;}
+/* any pasted link → {url, name, embed, shape}: YouTube, Instagram, TikTok, Vimeo and Google Drive/Docs open right on the site, the rest become an «Open» button */
+function linkInfo(raw){
+  raw=String(raw||'').trim();let u=(raw.match(/https?:\/\/[^\s<>"']+/i)||[])[0];if(!u&&/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(raw))u='https://'+raw;if(!u)return null;
+  let x;try{x=new URL(u);}catch{return null;}if(!/^https?:$/.test(x.protocol)||!x.hostname.includes('.'))return null;
+  const h=x.hostname.replace(/^(www|m)\./,''),p=x.pathname;let m;const r=(name,embed,shape)=>({url:x.href,name,embed,shape});
+  if(h==='youtu.be'||/(^|\.)youtube\.com$/.test(h)){const id=h==='youtu.be'?p.slice(1).split('/')[0]:x.searchParams.get('v')||(p.match(/^\/(?:shorts|live|embed)\/([\w-]+)/)||[])[1];if(/^[\w-]{11}$/.test(id||''))return r('YouTube',`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`,/\/shorts\//.test(p)?'tall':'wide');return r('YouTube');}
+  if(h==='instagram.com'){m=p.match(/\/(reels?|p|tv)\/([\w-]{5,40})/);return m?r('Instagram',`https://www.instagram.com/${m[1]==='p'?'p':'reel'}/${m[2]}/embed/`,'tall'):r('Instagram');}
+  if(/(^|\.)tiktok\.com$/.test(h)){m=p.match(/\/video\/(\d{8,25})/);return m?r('TikTok',`https://www.tiktok.com/embed/v2/${m[1]}`,'tall'):r('TikTok');}
+  if(h==='vimeo.com'&&(m=p.match(/^\/(\d{5,12})/)))return r('Vimeo',`https://player.vimeo.com/video/${m[1]}?autoplay=1`,'wide');
+  if(h==='drive.google.com'){const id=(p.match(/\/file\/d\/([\w-]{10,})/)||[])[1]||(/^\/(open|uc)$/.test(p)?x.searchParams.get('id'):'');return /^[\w-]{10,}$/.test(id||'')?r('Google Диск',`https://drive.google.com/file/d/${id}/preview`,'doc'):r('Google Диск');}
+  if(h==='docs.google.com'){m=p.match(/^\/(document|spreadsheets|presentation)\/d\/([\w-]{15,})/);if(m)return r('Google',`https://docs.google.com/${m[1]}/d/${m[2]}/preview`,'doc');m=p.match(/^\/forms\/d\/e\/([\w-]{15,})/);if(m)return r('Google Forms',`https://docs.google.com/forms/d/e/${m[1]}/viewform?embedded=true`,'doc');}
+  return r(h);
+}
+const postVideos=p=>{if(!p)return [];const v=Array.isArray(p.videos)?p.videos.filter(Boolean):[];return v.length?v:postVideo(p)?[postVideo(p)]:[];};
+const postLinks=p=>p?[...new Set([p.video_link,p.link,...(Array.isArray(p.links)?p.links:[])].filter(u=>u&&linkInfo(u)))]:[];
+const postDocsHTML=p=>postDocs(p).map(d=>`<a class="bp-doc btn btn-quiet btn-sm" href="${esc(d.url)}" target="_blank" rel="noopener">${icon('book')}<span>${esc(d.name?d.name+' · '+(docLabel(d.url).match(/\((.*)\)/)||['',''])[1]:docLabel(d.url))}</span></a>`).join('');
+const postLinksHTML=p=>postLinks(p).map(u=>{const i=linkInfo(u);const out=`<a class="bp-out" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${icon('external')}<span>${esc(t('bpOpen'))} · ${esc(i.name)}</span></a>`;
+  return i.embed?`<div class="bp-embed"><div class="bp-vlink is-${i.shape}" data-embed="${esc(i.embed)}"><button type="button" class="bp-vplay">${icon('play')}<b>${esc(t(i.shape==='doc'?'bpHere':'bmWatch'))} · ${esc(i.name)}</b></button></div>${out}</div>`:out;}).join('');
 function postMediaHTML(p){const imgs=postImages(p);
   const gal=imgs.length?`<div class="bp-gallery${imgs.length===1?' is-one':''}">${imgs.map(u=>`<button type="button" class="bp-photo" data-photo="${esc(u)}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>`:'';
-  const vid=postVideo(p)?`<video class="bp-video" src="${esc(postVideo(p))}"${p.video_poster?` poster="${esc(p.video_poster)}"`:''} controls preload="metadata" playsinline></video>`:p.video_link&&videoEmbed(p.video_link)?`<div class="bp-vlink" data-embed="${esc(videoEmbed(p.video_link))}"><button type="button" class="bp-vplay">${icon('play')}<b>${esc(t('bmWatch'))}</b></button></div>`:'';
+  const vid=postVideos(p).map((v,i)=>`<video class="bp-video" src="${esc(v)}"${p.video_poster&&!i?` poster="${esc(p.video_poster)}"`:''} controls preload="metadata" playsinline></video>`).join('');
   return vid+gal;}
-function postCard(p){return `<article class="bp-post"><div class="bp-body"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date,{day:'numeric',month:'long',year:'numeric'}))}</time><h4>${esc(p.title)}</h4>${p.text?`<p>${esc(p.text)}</p>`:''}${postMediaHTML(p)}${postDocs(p).map(d=>`<a class="bp-doc btn btn-quiet btn-sm" href="${esc(d.url)}" target="_blank" rel="noopener">${icon('book')}<span>${esc(d.name?d.name+' · '+(docLabel(d.url).match(/\((.*)\)/)||['',''])[1]:docLabel(d.url))}</span></a>`).join('')}${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${esc(t('bpMore'))}${icon('external')}</a>`:''}${isLibrarian()?`<a class="bp-edit" href="#/admin/posts?branch=${esc(p.branch)}&edit=${esc(p.id)}">${icon('sliders')}${esc(t('bpEdit'))}</a>`:''}</div></article>`;}
+function postCard(p){return `<article class="bp-post"><div class="bp-body"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date,{day:'numeric',month:'long',year:'numeric'}))}</time><h4>${esc(p.title)}</h4>${p.text?`<p>${esc(p.text)}</p>`:''}${postMediaHTML(p)}${postDocsHTML(p)}${postLinksHTML(p)}${isLibrarian()?`<a class="bp-edit" href="#/admin/posts?branch=${esc(p.branch)}&edit=${esc(p.id)}">${icon('sliders')}${esc(t('bpEdit'))}</a>`:''}</div></article>`;}
 function renderAboutTree(){
   const tree=$('#libTree');if(!tree||!AB.length)return;
   const count=id=>branchMedia(id).length+branchPosts(id).length;
