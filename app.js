@@ -937,6 +937,20 @@ function loadPdfjs(){
 /* ---- PDF text mode helpers ----
    Many school PDFs carry a real text layer. We read it with PDF.js and rebuild paragraphs,
    so the book reads like a page of the site. Scans and files with broken old fonts stay as page images. */
+/* web links stored in the PDF (for example on QR codes) can be pressed right on the page */
+async function pdfLinks(page,div){
+  if(div.querySelector('.pdf-link'))return;
+  try{
+    const vp=page.getViewport({scale:1});
+    for(const x of await page.getAnnotations()){
+      if(x.subtype!=='Link'||!/^https?:\/\//i.test(x.url||''))continue;
+      const [x1,y1,x2,y2]=vp.convertToViewportRectangle(x.rect);const a=document.createElement('a');
+      a.className='pdf-link';a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';a.title=new URL(x.url).hostname;a.setAttribute('aria-label',a.title);
+      a.style.cssText=`left:${Math.min(x1,x2)/vp.width*100}%;top:${Math.min(y1,y2)/vp.height*100}%;width:${Math.abs(x2-x1)/vp.width*100}%;height:${Math.abs(y2-y1)/vp.height*100}%`;
+      div.append(a);
+    }
+  }catch{}
+}
 async function pdfTextQuality(doc,b){
   const n=doc.numPages;const idx=[...new Set([Math.min(n,4),Math.max(1,Math.floor(n/2)),Math.max(1,n-2)])];
   let txt='';
@@ -1048,7 +1062,7 @@ async function mountPdf(el,url,b){
       const vp=page.getViewport({scale});const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);
       entry.canvas=c;entry.task=page.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:vp});
       await entry.task.promise;if(rendered.get(k)!==entry)return;
-      div.querySelector('canvas')?.remove();div.append(c);div.classList.add('is-ready');
+      div.querySelector('canvas')?.remove();div.append(c);div.classList.add('is-ready');pdfLinks(page,div);
       if(!el.__pdfShown){el.__pdfShown=true;el.querySelector('[data-state]').hidden=true;}
     }catch(e){if(e?.name!=='RenderingCancelledException')rendered.delete(k);}
   }
@@ -1067,7 +1081,7 @@ async function mountPdf(el,url,b){
   /* ---- text mode: the PDF's own text, reflowed into paragraphs like a normal page of the site ---- */
   const MODE_KEY='kitaphana-pdf-mode';
   const quality=await pdfTextQuality(doc,b);if(reader!==el)return true;
-  let mode=quality.good?(store.json(MODE_KEY,{})[b.id]||'text'):'pages';
+  let mode=quality.good?(store.json(MODE_KEY,{})[b.id]||((META.pagesFirst||[]).includes(b.num)?'pages':'text')):'pages';
   const seg=document.createElement('div');seg.className='pdf-mode';seg.setAttribute('role','group');
   seg.innerHTML=`<button type="button" data-mode="text" ${quality.good?'':`disabled title="${esc(t('pdfNoText'))}"`}>${t('pdfText')}</button><button type="button" data-mode="pages">${t('pdfPages')}</button>`;
   tools.prepend(seg);

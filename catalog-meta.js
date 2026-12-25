@@ -28,6 +28,11 @@ window.CATALOG_META = {
     '002': {ru:'Практическое руководство о том, как готовиться к переговорам, договариваться и находить решения, выгодные обеим сторонам.',kk:'Келіссөзге дайындалу, келісу және екі жаққа да тиімді шешім табу туралы практикалық нұсқаулық.',en:'A practical guide to preparing for negotiations and finding solutions that work for both sides.'},
     '029': {ru:'Знаменитая поэма Жубана Молдагалиева об истории и судьбе казахского народа.',kk:'Жұбан Молдағалиевтің қазақ халқының тарихы мен тағдыры туралы атақты поэмасы.',en:'Zhuban Moldagaliyev’s famous poem about the history and fate of the Kazakh people.'},
     '041': {ru:'Первый том собрания сочинений поэта Магжана Жумабаева.',kk:'Ақын Мағжан Жұмабаев шығармалар жинағының бірінші томы.',en:'Volume one of the collected works of the poet Magzhan Zhumabayev.'},
+    '077': {ru:'Список из 20 книг и сказок для 1 класса на казахском языке, с темой каждой книги и QR-кодами.',kk:'1-сынып оқушыларына арналған 20 кітап пен ертегінің тізімі: әр кітаптың тақырыбы және QR-кодтары бар.',en:'A list of 20 books and tales for Grade 1 in Kazakh, with themes and QR codes.'},
+    '078': {ru:'20 народных сказок в кратком пересказе: у каждой есть вывод «Чему учит» и ссылка на полный текст.',kk:'20 халық ертегісі қысқаша мазмұнмен: әрқайсысында «Неге үйретеді» қорытындысы мен толық мәтінге сілтеме бар (орыс тілінде).',en:'20 folk tales briefly retold in Russian, each with its lesson and a link to the full text.'},
+    '079': {ru:'Список из 50 сказок, книг и комиксов для 2 класса на казахском языке: краткое описание и QR-код для поиска.',kk:'2-сынып оқушыларына арналған 50 ертегі, кітап пен комикстің тізімі: қысқаша сипаттамасы және іздеуге арналған QR-коды бар.',en:'A list of 50 tales, books and comics for Grade 2 in Kazakh, with short descriptions and QR codes for searching.'},
+    '080': {ru:'Список из 50 сказок, книг и комиксов для 3 класса на русском языке: краткое описание и QR-код для поиска.',kk:'3-сынып оқушыларына арналған 50 ертегі, кітап пен комикстің орыс тіліндегі тізімі: қысқаша сипаттамасы және QR-коды бар.',en:'A list of 50 tales, books and comics for Grade 3 in Russian, with short descriptions and QR codes for searching.'},
+    '081': {ru:'Список из 50 сказок, книг и комиксов для 3 класса на английском языке: краткое описание и QR-код для поиска.',kk:'3-сынып оқушыларына арналған 50 ертегі, кітап пен комикстің ағылшын тіліндегі тізімі: қысқаша сипаттамасы және QR-коды бар.',en:'A list of 50 tales, books and comics for Grade 3 in English, with short descriptions and QR codes for searching.'},
     '076': {ru:'Издание «Педагогики» Магжана Жумабаева на русском языке (Петропавловск, 2019).',kk:'Мағжан Жұмабаев «Педагогикасының» орыс тіліндегі басылымы (Петропавл, 2019).',en:'The Russian-language edition of Magzhan Zhumabayev’s “Pedagogy” (Petropavl, 2019).'},
     '054': {ru:'«Педагогика» Магжана Жумабаева (1922) — один из первых учебников педагогики на казахском языке.',kk:'Мағжан Жұмабаевтың «Педагогикасы» (1922) — қазақ тіліндегі алғашқы педагогика оқулықтарының бірі.',en:'Magzhan Zhumabayev’s “Pedagogy” (1922), one of the first pedagogy textbooks in Kazakh.'},
     '056': {ru:'Книга для учителей о рефлексивном обучении: как анализировать уроки и улучшать преподавание.',kk:'Мұғалімдерге арналған рефлексивті оқыту туралы кітап: сабақты талдау және оқытуды жетілдіру.',en:'A book for teachers on reflective teaching: analysing lessons and improving practice.'},
@@ -71,7 +76,9 @@ window.CATALOG_META = {
 
   /* Page counts measured from the PDF files in books/ (only where the count was unambiguous).
      Used by «Что почитать?» to estimate reading time. Books without a count are not guessed. */
-  pages: {'076':131,'003':15,'004':62,'006':100,'007':407,'017':106,'018':48,'020':18,'021':140,'025':24,'034':103,'036':33,'039':353,'042':111,'046':27,'048':30,'051':5,'057':281,'058':27,'062':24,'063':72,'067':288,'068':365,'069':200},
+  /* picture books and lists with QR codes: always open as pages, not as plain text */
+  pagesFirst: ['077','078','079','080','081'],
+  pages: {'077':21,'078':22,'079':9,'080':51,'081':51,'076':131,'003':15,'004':62,'006':100,'007':407,'017':106,'018':48,'020':18,'021':140,'025':24,'034':103,'036':33,'039':353,'042':111,'046':27,'048':30,'051':5,'057':281,'058':27,'062':24,'063':72,'067':288,'068':365,'069':200},
 
   /* Genre facet. Default genre comes from the catalog section; these lists refine section II. */
   genreOverride: {
@@ -91,6 +98,7 @@ window.CATALOG_META = {
     {id:'growth',kind:'theme',title:{ru:'Саморазвитие и нон-фикшн',kk:'Өзін-өзі дамыту және танымдық',en:'Self-growth & non-fiction'},lead:{ru:'Про привычки, цели и то, как устроен мир.',kk:'Әдеттер, мақсаттар және әлемнің құрылысы туралы.',en:'About habits, goals and how the world works.'},books:['034','028','009','002','038']},
     {id:'fairy-tales',kind:'genre',title:{ru:'Сказки',kk:'Ертегілер',en:'Fairy tales'},lead:{ru:'Казахские, русские и зарубежные сказки — в фонде и онлайн.',kk:'Қазақ, орыс және шетел ертегілері — қорда және онлайн.',en:'Kazakh, Russian and world fairy tales — on the shelf and online.'},query:{section:'I'}},
     {id:'world-online',kind:'theme',title:{ru:'Мировая классика онлайн',kk:'Әлем классикасы онлайн',en:'World classics online'},lead:{ru:'Этих книг нет в школьном фонде, но их можно бесплатно прочитать у источника.',kk:'Бұл кітаптар мектеп қорында жоқ, бірақ дереккөзде тегін оқуға болады.',en:'Not in the school collection, but free to read at the source.'},query:{group:'II-foreign',kind:'online'}},
+    {id:'age-1-3',kind:'age',title:{ru:'Для 1–3 классов',kk:'1–3 сыныптарға',en:'For grades 1–3'},lead:{ru:'Сказки и списки книг проекта «Детская библиотека».',kk:'«Балалар кітапханасы» жобасының ертегілері мен кітап тізімдері.',en:'Tales and book lists of the Children’s Library project.'},books:['077','078','079','080','081']},
     {id:'age-5-7',kind:'age',title:{ru:'Для 5–7 классов',kk:'5–7 сыныптарға',en:'For grades 5–7'},lead:{ru:'Ориентировочный список — уточняй у учителя.',kk:'Шамамен берілген тізім — мұғалімнен нақтыла.',en:'An approximate list — check with your teacher.'},query:{grade:'5-7'}},
     {id:'age-8-9',kind:'age',title:{ru:'Для 8–9 классов',kk:'8–9 сыныптарға',en:'For grades 8–9'},lead:{ru:'Ориентировочный список — уточняй у учителя.',kk:'Шамамен берілген тізім — мұғалімнен нақтыла.',en:'An approximate list — check with your teacher.'},query:{grade:'8-9'}},
     {id:'age-10-11',kind:'age',title:{ru:'Для 10–11 классов',kk:'10–11 сыныптарға',en:'For grades 10–11'},lead:{ru:'Ориентировочный список — уточняй у учителя.',kk:'Шамамен берілген тізім — мұғалімнен нақтыла.',en:'An approximate list — check with your teacher.'},query:{grade:'10-11'}},
@@ -191,7 +199,7 @@ window.CATALOG_META = {
      School books are file numbers ('043'), online books are titles from online-catalog.js.
      Books not listed here have no level yet and are shown as such. */
   levels: {
-    junior: ['042','051','064',
+    junior: ['077','078','079','080','081','042','051','064',
       "Қазақ ертегілері","Russian Fairy Tales: A Choice Collection","Russian Fairy Tales from the Skazki of Polevoi","Grimms’ Fairy Tales","The Red Fairy Book","Alice’s Adventures in Wonderland","The Adventures of Pinocchio","The Wonderful Wizard of Oz","Aesop’s Fables","English Fairy Tales"],
     middle: ['006','015','018','021','032','036','043','075',
       "Treasure Island","The Jungle Book","The Secret Garden","Black Beauty","The Call of the Wild","Around the World in Eighty Days","The Wind in the Willows","The Prince and the Pauper","The Railway Children","Little Women","Anne of Green Gables","A Christmas Carol","St. Nicholas Magazine · archive"],

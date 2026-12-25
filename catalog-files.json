@@ -838,5 +838,60 @@
     "cover": "assets/covers/076-Педагогика-на-русском-Магжан-Жумабаев.jpg",
     "author": "Магжан Жумабаев",
     "authorNeedsCheck": false
+  },
+  {
+    "file": "077-1-сыныпқа-арналған-20-кітап.pdf",
+    "originalName": "1-synyp-suretti-kitap.pdf",
+    "format": ".pdf",
+    "title": "1-сыныпқа арналған 20 кітап",
+    "group": "I-kz",
+    "openable": true,
+    "cover": "assets/covers/077-1-сыныпқа-арналған-20-кітап.jpg",
+    "author": "",
+    "authorNeedsCheck": false
+  },
+  {
+    "file": "078-20-сказок-для-1-класса.pdf",
+    "originalName": "1-klass-skazki-QR.pdf",
+    "format": ".pdf",
+    "title": "20 сказок для 1 класса",
+    "group": "I-ru",
+    "openable": true,
+    "cover": "assets/covers/078-20-сказок-для-1-класса.jpg",
+    "author": "",
+    "authorNeedsCheck": false
+  },
+  {
+    "file": "079-2-сыныпқа-арналған-50-кітап.pdf",
+    "originalName": "2_synyp_50_kitap_QR (1).pdf",
+    "format": ".pdf",
+    "title": "2-сыныпқа арналған 50 кітап",
+    "group": "I-world",
+    "openable": true,
+    "cover": "assets/covers/079-2-сыныпқа-арналған-50-кітап.jpg",
+    "author": "",
+    "authorNeedsCheck": false
+  },
+  {
+    "file": "080-Мир-сказок-и-комиксов-3-класс.pdf",
+    "originalName": "50_knig_3_klass_slaidy.pdf",
+    "format": ".pdf",
+    "title": "Мир сказок и комиксов · 50 книг для 3 класса",
+    "group": "I-world",
+    "openable": true,
+    "cover": "assets/covers/080-Мир-сказок-и-комиксов-3-класс.jpg",
+    "author": "",
+    "authorNeedsCheck": false
+  },
+  {
+    "file": "081-The-World-of-Tales-and-Comics-Grade-3.pdf",
+    "originalName": "50_books_grade_3.pdf",
+    "format": ".pdf",
+    "title": "The World of Tales and Comics · 50 books for Grade 3",
+    "group": "I-world",
+    "openable": true,
+    "cover": "assets/covers/081-The-World-of-Tales-and-Comics-Grade-3.jpg",
+    "author": "",
+    "authorNeedsCheck": false
   }
 ]

@@ -2346,3 +2346,5 @@ body.is-librarian .cat-add{display:inline-flex!important;margin-top:12px;backgro
 .lr-photo{bottom:117px}
 .lr-pill{gap:6px}
 @media (max-width:760px){.lr-wrap{margin-inline:calc(50% - 50vw)}.lr-line::before{left:calc(50% - 50vw);right:calc(50% - 50vw)}}
+.pdf-link{position:absolute;z-index:2;border-radius:8px;outline:3px solid rgba(245,180,15,.9);outline-offset:3px}
+.pdf-link:hover,.pdf-link:focus-visible{background:rgba(245,180,15,.22);outline-color:#1c2370}
