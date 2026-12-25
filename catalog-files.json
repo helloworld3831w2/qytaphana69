@@ -1135,5 +1135,60 @@
     "cover": "assets/covers/103-Маленький-Мук.jpg",
     "author": "Вильгельм Гауф",
     "authorNeedsCheck": false
+  },
+  {
+    "file": "104-Балаларға-арналған-әңгімелер.pdf",
+    "originalName": "104-Балаларға-арналған-әңгімелер.pdf",
+    "format": ".pdf",
+    "title": "Балаларға арналған әңгімелер",
+    "group": "I-kz",
+    "openable": true,
+    "cover": "assets/covers/104-Балаларға-арналған-әңгімелер.jpg",
+    "author": "Ыбырай Алтынсарин",
+    "authorNeedsCheck": false
+  },
+  {
+    "file": "105-Бай-мен-жарлы-баласы.pdf",
+    "originalName": "105-Бай-мен-жарлы-баласы.pdf",
+    "format": ".pdf",
+    "title": "Бай мен жарлы баласы",
+    "group": "I-kz",
+    "openable": true,
+    "cover": "assets/covers/105-Бай-мен-жарлы-баласы.jpg",
+    "author": "Ыбырай Алтынсарин",
+    "authorNeedsCheck": false
+  },
+  {
+    "file": "106-Қара-батыр.pdf",
+    "originalName": "106-Қара-батыр.pdf",
+    "format": ".pdf",
+    "title": "Қара батыр",
+    "group": "I-kz",
+    "openable": true,
+    "cover": "assets/covers/106-Қара-батыр.jpg",
+    "author": "Ыбырай Алтынсарин",
+    "authorNeedsCheck": false
+  },
+  {
+    "file": "107-Ер-Төстік.pdf",
+    "originalName": "107-Ер-Төстік.pdf",
+    "format": ".pdf",
+    "title": "Ер Төстік",
+    "group": "I-kz",
+    "openable": true,
+    "cover": "assets/covers/107-Ер-Төстік.jpg",
+    "author": "",
+    "authorNeedsCheck": false
+  },
+  {
+    "file": "108-Алып-қара-құс-Самұрық.pdf",
+    "originalName": "108-Алып-қара-құс-Самұрық.pdf",
+    "format": ".pdf",
+    "title": "Алып қара құс — Самұрық",
+    "group": "I-kz",
+    "openable": true,
+    "cover": "assets/covers/108-Алып-қара-құс-Самұрық.jpg",
+    "author": "",
+    "authorNeedsCheck": false
   }
 ]
